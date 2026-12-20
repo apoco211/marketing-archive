@@ -8,40 +8,173 @@
 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>marketing-archive</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;font-size:16px;line-height:1.65;color:#17202a;background:#f6f7f9}
-header{background:#123524;color:#fff;padding:28px 20px}main{max-width:1180px;margin:auto;padding:20px}
-nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ddd;overflow-x:auto;white-space:nowrap;padding:8px}
-nav button{min-height:44px;padding:10px 16px;margin:2px;border:1px solid #bbb;border-radius:999px;background:#fff;cursor:pointer;font-size:15px}
-nav button[aria-selected=true]{background:#176b45;color:#fff;border-color:#176b45}
-.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid #e2e5e8;border-radius:14px;padding:18px;margin:16px 0}
-.tw{overflow-x:auto;background:#fff;border:1px solid #e2e5e8;border-radius:12px}table{border-collapse:collapse;min-width:860px;width:100%;font-size:14px}th,td{border-bottom:1px solid #eee;padding:10px;text-align:left;vertical-align:top}th{background:#eef5f1}
-.badge{padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap}.ok{background:#dff3e4;color:#146c2e}.warn{background:#fff0d6;color:#8a5200}.bad{background:#ffe0e0;color:#9b1c1c}
-a{color:#0b62b8}summary{min-height:44px;cursor:pointer;font-weight:700;padding:10px}#top{position:fixed;right:16px;bottom:16px;min-height:44px;border-radius:999px;padding:10px 16px}
-@media(max-width:640px){body{font-size:15px}main{padding:12px}header{padding:20px 14px}table{min-width:760px}}
-@media(prefers-color-scheme:dark){body{background:#111;color:#eee}.card,.tw,nav{background:#1c1c1c}nav button{background:#222;color:#eee}th{background:#24352b}th,td{border-color:#333}}
+/* ── 밤낮 테마 토큰 (기본 = ☀️ 낮 · 화이트/민트 라이트) ────────── */
+:root{
+  color-scheme:light;
+  --bg:#f1faf5;
+  --text:#152a20;
+  --muted:#486457;
+  --header-bg:linear-gradient(135deg,#effcf5 0%,#c9f0dd 100%);
+  --header-text:#0e3d29;
+  --header-sub:#2c6a4c;
+  --header-line:#b7e3cd;
+  --header-shadow:0 2px 12px rgba(16,80,52,.08);
+  --card:#ffffff;
+  --card-border:#d3ebdf;
+  --card-shadow:0 2px 10px rgba(16,70,46,.05);
+  --nav-bg:#ffffff;
+  --nav-border:#d3ebdf;
+  --btn-bg:#ffffff;
+  --btn-border:#b3dcc8;
+  --btn-text:#173a2a;
+  --accent:#0f7a4a;
+  --on-accent:#ffffff;
+  --th-bg:#e1f5ea;
+  --th-text:#103b2a;
+  --line:#e2efe8;
+  --row-hover:#f4fcf8;
+  --link:#0b62b8;
+  --summary-bg:#ffffff;
+  --summary-fg:#103b2a;
+  --top-bg:#ffffff;
+  --top-fg:#173a2a;
+  --top-border:#b3dcc8;
+  --focus:#0f7a4a;
+  --switch-bg:rgba(255,255,255,.78);
+  --switch-border:#9fd4b9;
+  --switch-fg:#1f5a40;
+  --switch-on-bg:#0f7a4a;
+  --switch-on-fg:#ffffff;
+  --switch-on-border:#0f7a4a;
+  --lock-bg:linear-gradient(160deg,#eafaf2 0%,#c4eeda 100%);
+  --lock-card:#ffffff;
+  --lock-text:#152a20;
+  --lock-sub:#486457;
+  --lock-note:#5d7969;
+  --lock-shadow:0 18px 50px rgba(15,90,58,.18);
+  --pin-border:#8ec9ad;
+  --pin-on:#0f7a4a;
+  --lock-msg:#a11d1d;
+  --key-bg:#f2fbf6;
+  --key-border:#c9e5d7;
+  --key-text:#152a20;
+  --key-active:#d6f2e4;
+  --ok-bg:#dff3e4;--ok-fg:#146c2e;
+  --warn-bg:#fff0d6;--warn-fg:#8a5200;
+  --bad-bg:#ffe0e0;--bad-fg:#9b1c1c;
+  --shadow:0 8px 24px rgba(15,70,45,.10);
+}
+/* ── 🌙 밤 테마 (눈이 편한 다크) ─────────────────────────────── */
+html[data-theme="night"]{
+  color-scheme:dark;
+  --bg:#0f1613;
+  --text:#e4ede8;
+  --muted:#a4b8ac;
+  --header-bg:linear-gradient(135deg,#1e3a2c 0%,#12251c 100%);
+  --header-text:#eaf7ef;
+  --header-sub:#a6c9b5;
+  --header-line:#2a4938;
+  --header-shadow:0 2px 12px rgba(0,0,0,.35);
+  --card:#18211d;
+  --card-border:#2c3c34;
+  --card-shadow:0 2px 10px rgba(0,0,0,.25);
+  --nav-bg:#141d19;
+  --nav-border:#26342d;
+  --btn-bg:#1c2722;
+  --btn-border:#394c43;
+  --btn-text:#e0ebe5;
+  --accent:#23764f;
+  --on-accent:#ffffff;
+  --th-bg:#21352b;
+  --th-text:#d8eee1;
+  --line:#2a3831;
+  --row-hover:#1b2722;
+  --link:#7cc0ff;
+  --summary-bg:#18211d;
+  --summary-fg:#d8eee1;
+  --top-bg:#1c2722;
+  --top-fg:#e0ebe5;
+  --top-border:#394c43;
+  --focus:#7fe0aa;
+  --switch-bg:#0e1c16;
+  --switch-border:#35584a;
+  --switch-fg:#c4e2d2;
+  --switch-on-bg:#23764f;
+  --switch-on-fg:#ffffff;
+  --switch-on-border:#23764f;
+  --lock-bg:linear-gradient(160deg,#152a20 0%,#09110d 100%);
+  --lock-card:#1b2520;
+  --lock-text:#e8f1ec;
+  --lock-sub:#a4b8ac;
+  --lock-note:#8ea598;
+  --lock-shadow:0 20px 60px rgba(0,0,0,.5);
+  --pin-border:#567a68;
+  --pin-on:#5fd39b;
+  --lock-msg:#ff9d9d;
+  --key-bg:#222e28;
+  --key-border:#394b42;
+  --key-text:#e8f1ec;
+  --key-active:#2c4438;
+  --ok-bg:#163726;--ok-fg:#9be5b4;
+  --warn-bg:#3f3216;--warn-fg:#ffd27d;
+  --bad-bg:#401c1c;--bad-fg:#ffb2b2;
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;font-size:16px;line-height:1.65;color:var(--text);background:var(--bg);transition:background-color .2s ease,color .2s ease}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;background:var(--header-bg);color:var(--header-text);padding:24px 20px;border-bottom:1px solid var(--header-line);box-shadow:var(--header-shadow)}
+header h1{margin:0 0 4px;font-size:1.6rem;line-height:1.3;letter-spacing:-.02em}
+header p{margin:0;color:var(--header-sub);font-size:14px}
+.head-text{min-width:0}
+.theme-switch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--switch-bg);border:1px solid var(--switch-border);flex:0 0 auto}
+.theme-switch button{min-height:44px;min-width:76px;padding:8px 14px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--switch-fg);font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background-color .15s ease,color .15s ease}
+.theme-switch button[aria-pressed=true]{background:var(--switch-on-bg);color:var(--switch-on-fg);border-color:var(--switch-on-border)}
+.theme-switch button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:20px}
+nav{position:sticky;top:0;z-index:10;background:var(--nav-bg);border-bottom:1px solid var(--nav-border);overflow-x:auto;white-space:nowrap;padding:8px}
+nav button{min-height:44px;padding:10px 16px;margin:2px;border:1px solid var(--btn-border);border-radius:999px;background:var(--btn-bg);color:var(--btn-text);cursor:pointer;font-size:15px}
+nav button[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:18px;margin:16px 0;box-shadow:var(--card-shadow)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--card-border);border-radius:12px}
+table{border-collapse:collapse;min-width:860px;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--th-bg);color:var(--th-text);font-weight:700}
+@media(hover:hover){tbody tr:hover td{background:var(--row-hover)}}
+.badge{padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.bad{background:var(--bad-bg);color:var(--bad-fg)}
+a{color:var(--link)}
+details{background:var(--summary-bg);border:1px solid var(--card-border);border-radius:12px;margin:14px 0;overflow:hidden;box-shadow:var(--card-shadow)}
+summary{min-height:44px;cursor:pointer;font-weight:700;padding:12px 14px;color:var(--summary-fg)}
+details>.tw{border:0;border-top:1px solid var(--line);border-radius:0}
+#top{position:fixed;right:16px;bottom:16px;min-height:44px;border-radius:999px;padding:10px 16px;background:var(--top-bg);color:var(--top-fg);border:1px solid var(--top-border);cursor:pointer;box-shadow:var(--shadow)}
+@media(max-width:640px){body{font-size:15px}main{padding:12px}header{padding:18px 14px;gap:10px}header h1{font-size:1.28rem}table{min-width:760px}}
 
 /* ── PIN 잠금 화면 (클라이언트 측 게이트) ─────────────────────── */
 [hidden]{display:none!important}
 body.locked{overflow:hidden}
-#lock{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#123524,#0b2018 70%);font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif}
-.lock-card{width:min(92vw,380px);background:#fff;color:#17202a;border-radius:20px;padding:28px 22px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#lock{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--lock-bg);font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif}
+.lock-card{width:min(92vw,380px);background:var(--lock-card);color:var(--lock-text);border-radius:20px;padding:28px 22px 22px;text-align:center;box-shadow:var(--lock-shadow);border:1px solid var(--card-border)}
 .lock-icon{font-size:34px;line-height:1}
 .lock-card h1{font-size:19px;margin:10px 0 4px;letter-spacing:-.01em}
-.lock-sub{margin:0 0 4px;color:#5b6b62;font-size:14px}
+.lock-sub{margin:0 0 4px;color:var(--lock-sub);font-size:14px}
 .pin-dots{display:flex;justify-content:center;gap:14px;margin:18px 0 8px;height:18px;align-items:center}
-.pin-dot{width:15px;height:15px;border-radius:50%;border:2px solid #9bb3a6;background:transparent;transition:.15s}
-.pin-dot.on{background:#176b45;border-color:#176b45;transform:scale(1.08)}
+.pin-dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--pin-border);background:transparent;transition:.15s}
+.pin-dot.on{background:var(--pin-on);border-color:var(--pin-on);transform:scale(1.08)}
 .pin-dots.shake{animation:pinshake .36s ease}
 @keyframes pinshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
-.lock-msg{min-height:20px;margin:2px 0 8px;font-size:13px;color:#9b1c1c;font-weight:600}
+.lock-msg{min-height:20px;margin:2px 0 8px;font-size:13px;color:var(--lock-msg);font-weight:600}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px auto 12px;max-width:280px}
-.keypad button{min-height:56px;font-size:22px;font-weight:700;border:1px solid #d9e2dc;border-radius:14px;background:#f6f8f7;color:#17202a;cursor:pointer;touch-action:manipulation}
-.keypad button:active{background:#e3efe8}
+.keypad button{min-height:56px;font-size:22px;font-weight:700;border:1px solid var(--key-border);border-radius:14px;background:var(--key-bg);color:var(--key-text);cursor:pointer;touch-action:manipulation}
+.keypad button:active{background:var(--key-active)}
 .keypad button:disabled{opacity:.4;cursor:default}
-.keypad button:focus-visible,.lock-card button:focus-visible{outline:3px solid #176b45;outline-offset:2px}
+.keypad button:focus-visible,.lock-card button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .keypad .spacer{visibility:hidden}
-.lock-note{margin:0;font-size:12px;color:#6b7a72}
-nav button:focus-visible{outline:3px solid #176b45;outline-offset:2px}
+.lock-note{margin:0;font-size:12px;color:var(--lock-note)}
+.lock-theme{display:flex;justify-content:center;margin-top:14px}
+nav button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .tw th{white-space:nowrap}
 .tw td small{white-space:nowrap}
 /* ── 모바일: 표를 카드형으로 전환 (data-label 필수) ── */
@@ -50,28 +183,63 @@ nav button:focus-visible{outline:3px solid #176b45;outline-offset:2px}
   .tw table{min-width:0;width:100%;display:block;font-size:14px}
   .tw tbody{display:block}
   .tw tr:first-child{display:none}
-  .tw tr{display:block;background:#fff;border:1px solid #e2e5e8;border-radius:12px;margin:0 0 10px;padding:6px 12px}
+  .tw tr{display:block;background:var(--card);border:1px solid var(--card-border);border-radius:12px;margin:0 0 10px;padding:6px 12px}
   .tw td{display:flex;gap:10px;border:0;padding:6px 0;align-items:baseline}
-  .tw td::before{content:attr(data-label);flex:0 0 74px;font-weight:700;color:#4b5d54;font-size:13px;line-height:1.5}
+  .tw td::before{content:attr(data-label);flex:0 0 74px;font-weight:700;color:var(--muted);font-size:13px;line-height:1.5}
   .tw td>*{min-width:0}
+  details>.tw{padding:8px 8px 0}
   h2{font-size:1.3rem}
+  .theme-switch button{min-width:70px;padding:8px 12px}
 }
-@media(prefers-color-scheme:dark){
-  .lock-card{background:#1c1c1c;color:#eee}
-  .lock-sub,.lock-note{color:#a9b6ae}
-  .pin-dot{border-color:#5f7a6b}
-  .keypad button{background:#242424;color:#eee;border-color:#3a3a3a}
-  .keypad button:active{background:#2f3d35}
-  .tw tr{background:#1c1c1c;border-color:#333}
-  .tw td::before{color:#a9b6ae}
-  a{color:#7cc0ff}
-}
+
+/* ── PR #2 보강: 구조 요약·아코디언·공식/예시/적용 박스 (밤낮 테마 토큰) ── */
+:root{--soft:#eef8f2;--soft-border:#cfe9db;--soft-fg:#173a2a;--acc-text:#0d6a41;--ex-bg:#fff8e6;--ex-border:#f0dca4;--ex-fg:#5a4300;--we-bg:#e8f2ff;--we-border:#b9d4f5;--we-fg:#123a66;--warnx-bg:#fff1e0;--warnx-border:#f0c38e;--warnx-fg:#7a4200}
+html[data-theme="night"]{--soft:#16241d;--soft-border:#2b4638;--soft-fg:#d6efe1;--acc-text:#8fe6b8;--ex-bg:#2a2415;--ex-border:#54472a;--ex-fg:#ffe6b0;--we-bg:#15243a;--we-border:#2c4a76;--we-fg:#cfe3ff;--warnx-bg:#2e2213;--warnx-border:#5c4523;--warnx-fg:#ffd79a}
+.sec-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:24px 0 4px;font-size:1.22rem;color:var(--text)}
+.sec-h small{font-weight:500;color:var(--muted);font-size:13px}
+details.acc{background:var(--card);border:1px solid var(--card-border);border-radius:14px;margin:12px 0;box-shadow:var(--card-shadow);overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;min-height:48px;font-size:16px;font-weight:700;color:var(--summary-fg);background:var(--soft);cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::before{content:"▸";color:var(--acc-text);font-size:15px;flex:0 0 auto;transition:transform .15s ease}
+details.acc[open]>summary::before{transform:rotate(90deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--card-border)}
+details.acc>summary .tag{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;background:var(--card);border:1px solid var(--card-border);border-radius:999px;padding:2px 9px}
+details.acc>summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.acc-body{padding:4px 16px 16px}
+.acc-body h4{margin:16px 0 4px;font-size:15.5px;color:var(--text)}
+.acc-body ul,.acc-body ol{margin:8px 0;padding-left:22px}
+.acc-body li{margin:4px 0}
+.acc-body code{background:var(--soft);border:1px solid var(--soft-border);border-radius:6px;padding:1px 5px;font-size:13px;color:var(--soft-fg);word-break:break-all}
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.kv{background:var(--soft);border:1px solid var(--soft-border);border-radius:10px;padding:10px 12px;color:var(--soft-fg);font-size:14px}
+.kv>b:first-child{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.formula{background:var(--soft);border:1px solid var(--soft-border);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0;color:var(--soft-fg);font-weight:700}
+.example,.we,.caution{border:1px solid;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14.5px;line-height:1.7}
+.example{background:var(--ex-bg);border-color:var(--ex-border);color:var(--ex-fg)}
+.we{background:var(--we-bg);border-color:var(--we-border);color:var(--we-fg)}
+.caution{background:var(--warnx-bg);border-color:var(--warnx-border);color:var(--warnx-fg)}
+.example::before,.we::before,.caution::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.mini{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:12px 14px}
+.mini h5{margin:0 0 4px;font-size:14px;color:var(--acc-text)}
+.mini p{margin:0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--soft-border);color:var(--soft-fg);font-size:12.5px;font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow .step{background:var(--soft);border:1px solid var(--soft-border);border-radius:10px;padding:8px 12px;color:var(--soft-fg);font-weight:700;font-size:14px}
+.flow .arrow{color:var(--muted);font-weight:700}
+.tablink{min-height:44px;padding:10px 16px;border:1px solid var(--btn-border);border-radius:999px;background:var(--btn-bg);color:var(--btn-text);font-weight:700;cursor:pointer;font-size:14px}
+.tablink:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.acc-body .tw{margin:10px 0}
+@media(min-width:641px){.acc-body table{min-width:680px}}
+@media(max-width:640px){.glance{grid-template-columns:1fr}details.acc>summary{font-size:15px;padding:12px 12px}.acc-body{padding:2px 12px 12px}.flow .step{font-size:13px;padding:6px 10px}}
 </style><link rel="manifest" href="./manifest.json?v=버전 미상-1797803446870">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=버전 미상-1797803446870">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#eafaf2">
 <meta name="apple-mobile-web-app-title" content="marketing-archive">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('ma_theme')==='night'){document.documentElement.setAttribute('data-theme','night');document.querySelector('meta[name="theme-color"]').setAttribute('content','#152a20')}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=버전 미상-1797803446870">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=버전 미상-1797803446870">
 </head><body class="locked">
@@ -89,28 +257,916 @@ nav button:focus-visible{outline:3px solid #176b45;outline-offset:2px}
    <span class="spacer" aria-hidden="true"></span><button type="button" data-key="0" aria-label="0">0</button><button type="button" data-key="back" aria-label="지우기">⌫</button>
   </div>
   <p class="lock-note">PIN은 대표님·박팀장님께 안내받으세요.</p>
+  <div class="lock-theme"><div class="theme-switch" role="group" aria-label="밤낮 테마"><button type="button" data-theme-set="day" aria-pressed="true">☀️ 낮</button><button type="button" data-theme-set="night" aria-pressed="false">🌙 밤</button></div></div>
  </div>
 </div>
 <div id="app" hidden>
-<header><h1>빌더스튜디오랩 마케팅 아카이브</h1><p>스레드로 모으고, 상세페이지로 설득하고, 광고는 검증 뒤에. 확인일 2026-12-21</p></header>
+<header><div class="head-text"><h1>빌더스튜디오랩 마케팅 아카이브</h1><p>스레드로 모으고, 상세페이지로 설득하고, 광고는 검증 뒤에. 확인일 2026-12-21</p></div><div class="theme-switch" role="group" aria-label="밤낮 테마"><button type="button" data-theme-set="day" aria-pressed="true">☀️ 낮</button><button type="button" data-theme-set="night" aria-pressed="false">🌙 밤</button></div></header>
 <nav role="tablist" aria-label="자료 탭" id="tabs"></nav><main>
 <section id="tab-summary" class="panel" role="tabpanel"><h2>5분 요약</h2>
-<div class="card"><p><b>한 줄:</b> 스레드로 사람을 모으고(01·04) → 상세페이지로 설득하고(02) → 필요하면 광고로 키우고(03) → 진단·상담으로 받습니다.</p>
+<div class="card"><p><b>한 줄:</b> 스레드로 사람을 모으고(01·04) → 상세페이지로 설득하고(02) → 필요하면 광고로 키우고(03) → 진단·상담으로 받습니다. 05 유튜브 사연·드라마 채널 제작 자료는 <b>구조만 배우고, 정책 가드레일 상품의 근거</b>로 씁니다.</p>
 <div class="tw"><table><tr><th>자료</th><th>무엇</th><th>우리한테 어디에</th></tr>
 <tr><td>01 플레이북</td><td>질문·이야기·증거→진단</td><td>하루 2편, 선시안·팬덤링크</td></tr>
 <tr><td>02 상세페이지</td><td>고객 주인공 설득 구조</td><td>funnel·랜딩·선시안</td></tr>
 <tr><td>03 메타광고</td><td>유료 세팅·측정·테스트</td><td>자체 유입 검증 뒤 소액</td></tr>
-<tr><td>04 스레드 강의</td><td>패턴 수집·치환·프로필</td><td>후크 소재, 정책은 팩트체크 후</td></tr></table></div>
-<p>쉽게 말하면: 픽셀=방문 기록 장치, 전환 API=서버에서 직접 보내는 방문·구매 기록, 리타게팅=봤던 사람에게 다시 보여주기, 리드마그넷=무료 자료와 연락처 교환, CTR=본 사람 중 누른 비율, CPC=클릭 1번 값, CPM=1,000번 보여준 값, CBO(현 Advantage+ 캠페인 예산)=예산 한 덩어리를 Meta가 나눠 쓰기.</p><p><b>겹치는 것:</b> 첫 줄 후크, 프로필/첫 화면, 증거, 낮은 진입 행동, 꾸준한 테스트.<br><b>다른 것:</b> 01은 브랜드 번역본, 04는 원자료 주장, 02는 구매 직전 페이지, 03은 유료 확산.</p></div>
+<tr><td>04 스레드 강의</td><td>패턴 수집·치환·프로필</td><td>후크 소재, 정책은 팩트체크 후</td></tr>
+<tr><td>05 가나수 문서</td><td>AI 사연 원고·이미지·음성 제작 + 유튜브 정책</td><td>구조만 오리지널 소재에, 정책 가드레일 상품</td></tr></table></div>
+<p>쉽게 말하면: 픽셀=방문 기록 장치, 전환 API=서버에서 직접 보내는 방문·구매 기록, 리타게팅=봤던 사람에게 다시 보여주기, 리드마그넷=무료 자료와 연락처 교환, CTR=본 사람 중 누른 비율, CPC=클릭 1번 값, CPM=1,000번 보여준 값, CBO(현 Advantage+ 캠페인 예산)=예산 한 덩어리를 Meta가 나눠 쓰기. YPP=유튜브 광고 수익 파트너 프로그램, 비진정성=템플릿으로 찍어낸 듯한 양산 영상, 재사용 콘텐츠=독창적 기여 없이 남의 콘텐츠를 다시 쓰기.</p><p><b>겹치는 것:</b> 첫 줄 후크, 프로필/첫 화면, 증거, 낮은 진입 행동, 꾸준한 테스트.<br><b>다른 것:</b> 01은 브랜드 번역본, 04는 원자료 주장, 02는 구매 직전 페이지, 03은 유료 확산, 05는 유튜브 사연·드라마 자동화 제작 자료.</p></div>
+<div class="card"><h3>탭 읽는 법 (8개 탭)</h3><ol><li>탭 <b>맨 위</b>: 이 자료가 뭔지 한눈에 — 원본·답하는 질문·우리에게 어디에·읽는 법</li><li>탭 <b>가운데</b>: 핵심 내용 &amp; 실전 방법 — 아코디언을 누르면 공식·단계·예시가 펼쳐집니다</li><li>탭 <b>맨 아래</b>: 실시간 팩트체크 판정표 — 위 내용 중 무엇이 2026-12-21 기준으로 아직 통하는지</li></ol></div>
 <div class="card"><h3>지금 당장 10개</h3><ol><li>프로필 링크 3개 고정</li><li>주제 태그 1개</li><li>하루 2편 유형 기록</li><li>선택형 질문 댓글</li><li>첫 화면 고객 변화 문장</li><li>페르소나 한 사람</li><li>근거 없는 숫자 삭제</li><li>벤치마킹 구조만</li><li>픽셀+전환 API 점검 전 광고 금지</li><li>진단 완료·카톡 문의 기록</li></ol>
-<p><b>하지 말 것:</b> 스하리·복붙·대량 DM·이메일 공개 수집·크롤링·자작 댓글·없는 후기/마감.</p></div></section>
-<section id="tab-01" class="panel" role="tabpanel"><h2>01 스레드 플레이북</h2><div class="card"><h3>한눈에 3줄 결론</h3><ul><li>질문으로 멈추게 하고 이야기로 신뢰를 만든다</li><li>증거는 선시안·데모 화면이다</li><li>행동은 진단 4문항 하나로 좁힌다</li></ul></div><div class="card"><h3>지금 할 일 체크리스트</h3><ul><li>☐ 프로필 4줄 점검</li><li>☐ 고정글 5요소</li><li>☐ 후크 유형 기록</li></ul></div><details open><summary>기법별 판정</summary><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>01</td><td>프로필 4줄·고정글로 팔로우 결정</td><td><span class="badge ok">유효</span></td><td>지금도 먹힌다</td><td>프로필 링크 최대 5개(2025-05)로 확장</td><td>질문·상품·증거·다음행동 순서로 3개만</td><td><a target="_blank" rel="noopener" href="https://macetric.com/threads-creator-tools-explained/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>벤치마킹 구조 현지화</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>복제·크롤링 단속 강화</td><td>구조만 배우고 소재는 우리 화면으로</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>하루 10개 물량전</td><td><span class="badge warn">변동·주의</span></td><td>우리 계정엔 과하다</td><td>공식 권장은 꾸준함, 가중치 비공개</td><td>하루 2편×후크 유형 검증</td><td><a target="_blank" rel="noopener" href="https://postinstantly.com/guides/threads-algorithm">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>스하리·맞팔 품앗이</td><td><span class="badge bad">구버전·폐기</span></td><td>쓰면 안 된다</td><td>반응 교환은 스팸 정책 금지</td><td>타깃 사장님 글에 진심 댓글</td><td><a target="_blank" rel="noopener" href="https://greediersocialmedia.co.uk/threads-policy-bought-likes/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>댓글에 이메일 공개 수집</td><td><span class="badge bad">구버전·폐기</span></td><td>위험하다</td><td>개인정보 공개·스팸 리스크</td><td>진단 폼·카톡 채널 비공개 동선</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>본문 링크는 도달을 죽인다</td><td><span class="badge warn">변동·주의</span></td><td>단정은 틀렸다</td><td>Meta: 링크 하향 아님, 2025-06 제대로 랭킹</td><td>글 자체 가치+프로필 링크 병행</td><td><a target="_blank" rel="noopener" href="https://replyvero.com/guides/threads-algorithm/#what-reduces-reach-on-threads">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>해시태그 여러 개</td><td><span class="badge warn">변동·주의</span></td><td>1개 주제 태그만</td><td>게시물당 주제 1개·50자, 커뮤니티 연결</td><td>가장 관련 있는 주제 1개</td><td><a target="_blank" rel="noopener" href="https://auuptools.com/blog/threads-tags">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>인식→행동 5단계 배분</td><td><span class="badge ok">유효</span></td><td>고가 상품에 맞다</td><td>팔로우 계정 우대로 낯선 도달은 어려워짐</td><td>관심·신뢰 두껍게, 행동은 진단</td><td><a target="_blank" rel="noopener" href="https://reachbrief.com/articles/threads-hits-500-million-users-as-viewer-controlled-feeds-reshape-reach">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>없는 마감·후기 긴급성</td><td><span class="badge bad">구버전·폐기</span></td><td>법·신뢰 리스크</td><td>거짓·과장 광고는 표시광고법 제재</td><td>실제 일정·수용범위만 사실로</td><td><a target="_blank" rel="noopener" href="https://casenote.kr/%EA%B3%95%EC%A0%95%EA%B1%B0%EB%9E%98%EC%9C%84%EC%9B%90%ED%9A%8C/%EC%95%BD%EC%8B%9D2025-094">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></details></section>
-<section id="tab-02" class="panel" role="tabpanel"><h2>02 상세페이지</h2><div class="card"><h3>한눈에 3줄 결론</h3><ul><li>고객이 주인공, 제품은 조연</li><li>두 대원칙은 독자의 변화와 무조건 쉽게</li><li>구조는 P.A.S.T.O.R, 숫자는 근거 있을 때만</li></ul></div><div class="card"><h3>지금 할 일 체크리스트</h3><ul><li>☐ 페르소나 한 사람</li><li>☐ 인트로 3종 비교</li><li>☐ 근거 없는 수치 삭제</li></ul></div><details open><summary>기법별 판정</summary><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>02</td><td>P.A.S.T.O.R 구조</td><td><span class="badge ok">유효</span></td><td>지금도 뼈대다</td><td>채널별 분량은 달라짐</td><td>선시안 페이지에 문제→증거→진단</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>페르소나·숨은 욕구</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>AI로 빠르게 초안 가능</td><td>사장님 한 사람 장면으로 좁히기</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>무조건 쉽게·짧은 문장</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>모바일 우선 더 강해짐</td><td>40자는 기준 아닌 점검선</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-detail-page-structure">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>희소성·사회적 증명 숫자</td><td><span class="badge warn">변동·주의</span></td><td>근거 있을 때만</td><td>허위 수치 심사·제재</td><td>실제 근거 없으면 삭제</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-detail-page-structure">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>Claude 3.7 Sonnet 화면·요금</td><td><span class="badge bad">구버전·폐기</span></td><td>모델 세대 교체</td><td>2026-12 현재 모델·요금 상이</td><td>현재 공식 요금표 확인 후 사용</td><td><a target="_blank" rel="noopener" href="https://llmpass.app/en/blog/claude-api-pricing">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>Image FX·나노바나나 분업</td><td><span class="badge warn">변동·주의</span></td><td>이름·가격 빠르게 변함</td><td>나노바나나 세대 교체, Flow 통합</td><td>도구명보다 합성/생성 역할로</td><td><a target="_blank" rel="noopener" href="https://www.datastudios.org/post/google-nano-banana-3-layer-editing-api-0-034-per-image">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>860px·135pt 고정 규격</td><td><span class="badge warn">변동·주의</span></td><td>채널 규격 우선</td><td>와디즈 스토리 가로 1024px 이하 안내</td><td>올릴 채널 규격 먼저 확인</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>와디즈 긴 상세페이지 공식</td><td><span class="badge warn">변동·주의</span></td><td>심사 기준 변동</td><td>AI 심사·AI 표기 등 추가</td><td>등록 화면 최신 가이드 확인</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-main-image-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>가치 사다리 무료→프리미엄</td><td><span class="badge ok">유효</span></td><td>구조는 유효</td><td>금액 예시는 강의 주장</td><td>무료 선시안→진단→맞춤 외주</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></details></section>
-<section id="tab-03" class="panel" role="tabpanel"><h2>03 메타광고</h2><div class="card"><h3>한눈에 3줄 결론</h3><ul><li>캠페인→광고세트→광고 3단</li><li>픽셀만으로는 부족, 전환 API 병행</li><li>테스트→복제·증액은 작게 관찰하며</li></ul></div><div class="card"><h3>지금 할 일 체크리스트</h3><ul><li>☐ 자산 3종 점검</li><li>☐ 이벤트 수신 확인</li><li>☐ 중단 기준 사전 결정</li></ul></div><details open><summary>기법별 판정</summary><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>03</td><td>캠페인→광고세트→광고 3단</td><td><span class="badge ok">유효</span></td><td>뼈대는 같다</td><td>목표·Advantage+ 통합 진행</td><td>목표 1개로 단순하게 시작</td><td><a target="_blank" rel="noopener" href="https://www.creahive.com/guides/meta-campaign-vs-ad-set-budget/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>픽셀 단독 설치</td><td><span class="badge warn">변동·주의</span></td><td>부족하다</td><td>Meta는 픽셀+전환 API 병행 권장</td><td>같은 이벤트를 양쪽+중복제거</td><td><a target="_blank" rel="noopener" href="https://kuraib.site/guides/meta-conversions-api">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>관심사 정밀 타깃·제외</td><td><span class="badge warn">변동·주의</span></td><td>많이 줄었다</td><td>2025 상세타깃 제외 제거·관심사 통합</td><td>넓게+소재로 거르기, 맞춤타깃 제외</td><td><a target="_blank" rel="noopener" href="https://powerads.group/hub/meta-detailed-targeting-exclusions-removed/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>CBO 예산 몰아주기</td><td><span class="badge warn">변동·주의</span></td><td>이름 바뀜</td><td>Advantage+ 캠페인 예산으로 개칭·기본값화</td><td>테스트는 광고세트 예산, 확장 시 캠페인 예산</td><td><a target="_blank" rel="noopener" href="https://adsap.ai/blog/abo-vs-cbo">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>연령×타깃×소재 테스트 매트릭스</td><td><span class="badge ok">유효</span></td><td>원리는 유효</td><td>조합 많으면 학습 분산</td><td>조합 줄이고 소재 차이 크게</td><td><a target="_blank" rel="noopener" href="https://ads.expert/guides/meta-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>CPC 100~300원·CTR 3% 기준</td><td><span class="badge warn">변동·주의</span></td><td>절대 기준 아님</td><td>업종·목표별 차이, 강의 스크린샷과도 차이</td><td>우리 계정 기준선 새로 잡기</td><td><a target="_blank" rel="noopener" href="https://ads.expert/guides/meta-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>전환 모수 100개 기준</td><td><span class="badge warn">변동·주의</span></td><td>공식 기준은 약 50/주</td><td>학습 단계: 마지막 큰 수정 후 1주 약 50결과</td><td>이벤트를 더 자주 일어나는 단계로</td><td><a target="_blank" rel="noopener" href="https://www.mockingbirdhouse.com/learning/campaign-structure/what-is-the-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>성과 나오면 20%씩 증액</td><td><span class="badge warn">변동·주의</span></td><td>공식 규칙 아님</td><td>큰 예산 변경은 학습 재시작 가능</td><td>작게 올리고 며칠 관찰</td><td><a target="_blank" rel="noopener" href="https://www.mintec.co/blog/meta-learning-phase-kill-or-keep/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>할인·환불보장 소재</td><td><span class="badge warn">변동·주의</span></td><td>표현 심사 주의</td><td>개인속성 단정·기만 가격 금지</td><td>혜택은 사실·조건과 함께</td><td><a target="_blank" rel="noopener" href="https://powerads.group/hub/personal-attributes-policy/">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></details></section>
-<section id="tab-04" class="panel" role="tabpanel"><h2>04 스레드 강의</h2><div class="card"><h3>한눈에 3줄 결론</h3><ul><li>패턴 수집·치환이 출발점</li><li>프로필과 링크가 전환을 받친다</li><li>정책 단정은 팩트체크 후에만 규칙화</li></ul></div><div class="card"><h3>지금 할 일 체크리스트</h3><ul><li>☐ 벤치마킹 5계정</li><li>☐ 주제 태그 1개</li><li>☐ 자동 댓글·크롤링 금지</li></ul></div><details open><summary>기법별 판정</summary><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>04</td><td>PC로 계정 만들면 무조건 잠김</td><td><span class="badge warn">변동·주의</span></td><td>공식 근거 확인 불가</td><td>공식 도움말에서 해당 규칙 확인 못 함</td><td>공식 가입 경로·폰 인증 보수적으로</td><td><a target="_blank" rel="noopener" href="https://ai.ud.hk/ripple/blog/en/threads-business-account.html">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>링크는 댓글로만</td><td><span class="badge warn">변동·주의</span></td><td>절대 규칙 아님</td><td>링크 하향 부인, 게시물 링크 최대 5개(API)</td><td>본문 가치+댓글/프로필 병행</td><td><a target="_blank" rel="noopener" href="https://postrooster.com/blog/threads-post-limits">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>게시물 삭제하면 도달 급락</td><td><span class="badge warn">변동·주의</span></td><td>공식 근거 확인 불가</td><td>삭제 페널티 공식 안내 확인 못 함</td><td>삭제보다 보관·수정 우선은 보수안</td><td><a target="_blank" rel="noopener" href="https://postinstantly.com/guides/threads-algorithm">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>해시태그 쓰지 마라</td><td><span class="badge warn">변동·주의</span></td><td>주제 태그 1개는 권장</td><td>주제 태그 글 조회수 우세 Meta 내부자료</td><td>주제 1개만 정확히</td><td><a target="_blank" rel="noopener" href="https://www.threadgehog.com/answers/threads-topic-tags">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>예약·자동 게시 무의미</td><td><span class="badge warn">변동·주의</span></td><td>공식 예약 생김</td><td>2025-01 앱 예약 게시 도입</td><td>공식 예약은 사용, 자동 댓글은 금지</td><td><a target="_blank" rel="noopener" href="https://skedsocial.com/blog/schedule-threads-posts">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>크롤링 수집 프로그램</td><td><span class="badge bad">구버전·폐기</span></td><td>쓰면 안 된다</td><td>자동 수집·스크래핑 약관 금지</td><td>링크 수동 저장·구조 메모만</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>부계정 자작 댓글</td><td><span class="badge bad">구버전·폐기</span></td><td>기만 행위</td><td>가짜 참여·반응 교환 금지</td><td>실제 관계 댓글만</td><td><a target="_blank" rel="noopener" href="https://notanai.co/guides/called-a-bot-on-threads">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>하루 3개·짧게·텀 두고</td><td><span class="badge warn">변동·주의</span></td><td>지속 가능성이 핵심</td><td>빈도 가중치 비공개</td><td>우리 운영은 하루 2편 유지</td><td><a target="_blank" rel="noopener" href="https://postify.tech/blog/threads-algorithm-2027">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>프로필 링크 도구(리틀리 등)</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>프로필 링크 5개로 자체 해결 가능</td><td>진단·데모·카톡 3개 우선</td><td><a target="_blank" rel="noopener" href="https://www.thecontentpilotai.com/specs/threads">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></details></section>
+<p><b>하지 말 것:</b> 스하리·복붙·대량 DM·이메일 공개 수집·크롤링·자작 댓글·없는 후기/마감·근거 없는 숫자·픽셀만 믿고 광고·가나수 프롬프트/목록 복제·타 영상 원고 역설계·양산·수익 금액 약속.</p></div></section>
+<section id="tab-01" class="panel" role="tabpanel"><h2>01 스레드 플레이북</h2>
+<div class="card">
+<h3>이 자료가 뭔지 한눈에</h3>
+<p><b>한 줄로:</b> 스레드 전자책 3권의 공식을 <b>빌더스튜디오랩 상품(맞춤 앱·웹 외주, 팬덤링크)</b>에 맞게 번역한 실행 플레이북입니다. 책의 저가 전자책 판매 공식을 그대로 복사하지 않고, <b>질문으로 멈추게 → 이야기로 신뢰 → 눌러볼 화면(선시안·데모)으로 증거 → 진단·카톡 상담</b>으로 이어지게 바꿨습니다.</p>
+<div class="glance">
+ <div class="kv"><b>원본</b>스레드 전자책 3권 — ①『스레드 비밀노트』 ②『스레드 판매 시스템』 ③『스레드 완판의 공식』</div>
+ <div class="kv"><b>이 자료가 답하는 질문</b>“무엇을, 어떤 순서로, 어떤 문장으로 써서 사장님 문의까지 갈까?”</div>
+ <div class="kv"><b>우리에게 어디에</b>@builderstudiolab 하루 2편(10:03·16:23) 운영, 선시안·팬덤링크 데모 연결</div>
+ <div class="kv"><b>읽는 법</b>「책의 주장」은 검증된 통계가 아닙니다. 책에 없는 우리 적용안은 「적용 제안」으로 표시했습니다.</div>
+</div>
+<div class="formula">브랜드 기둥: “당신은 손님에게 무엇을 주고 싶습니까?” · “나의 이야기를, 누구나 경험하는 앱으로.”</div>
+<h3>한눈에 3줄 결론</h3>
+<ul><li>질문으로 멈추게 하고 이야기로 신뢰를 만든다</li><li>증거는 선시안·데모 화면이다</li><li>행동은 진단 4문항 하나로 좁힌다</li></ul>
+<h3>지금 할 일 체크리스트</h3>
+<ul><li>☐ 프로필 4줄 점검</li><li>☐ 고정글 5요소</li><li>☐ 후크 유형 기록</li></ul>
+</div>
+
+<h3 class="sec-h">📖 핵심 내용 &amp; 실전 방법 <small>제목을 누르면 펼쳐집니다</small></h3>
+
+<details class="acc" open><summary>① 브랜드 한 줄 공식 — 팔로워 1000에서 문의까지 <span class="tag">전체 흐름</span></summary>
+<div class="acc-body">
+<p>책의 “팔로워 1000” 공식은 <b>프로필(전환 장치) × 벤치마킹(검증 구조 현지화) × 꾸준한 업로드(확률 누적) + 터지는 글 1개</b>입니다 <small>(책의 주장)</small>. 우리는 여기에 “바로 결제” 대신 <b>증거 체험과 상담</b>을 끼워 넣습니다.</p>
+<div class="formula">발견(후크) → 프로필 이해(4줄) → 고정글 신뢰(5요소) → 증거 체험(선시안·데모) → 낮은 행동(진단 4문항) → 상담(카톡 채널) → 계약·파일럿</div>
+<h4>스레드가 움직이는 6가지 신호</h4>
+<div class="tw"><table><tr><th>신호</th><th>책이 말하는 것</th><th>우리 실행</th></tr>
+<tr><td>첫 줄</td><td>스크롤을 멈추는 통념 파괴·질문</td><td>질문형·통념 뒤집기 후크</td></tr>
+<tr><td>반응 속도·양</td><td>좋아요·댓글·리포스트·공유가 노출 확대 신호</td><td>댓글 답하기 쉬운 선택형 질문</td></tr>
+<tr><td>프로필 전환</td><td>글을 보고 프로필에서 팔로우 결정</td><td>4줄 소개 + 고정글 5요소</td></tr>
+<tr><td>꾸준함</td><td>게시물 누적이 확률과 계정 활성 신호</td><td>하루 2편, 30일 60편</td></tr>
+<tr><td>벤치마킹</td><td>검증된 구조만 현지화</td><td>구조만 차용, 소재는 우리 화면·질문</td></tr>
+<tr><td>리스크</td><td>복붙 댓글·대량 DM·유령 팔로워는 역효과</td><td>전면 금지</td></tr>
+</table></div>
+<div class="we" data-label="우리 적용">스레드는 즉석 판매장이 아니라 <b>입구</b>입니다. 가격을 글마다 반복하기보다 “무엇을 해드리는지(범위)”와 “다음에 누를 것 하나”를 분명히 합니다.</div>
+</div></details>
+
+<details class="acc" open><summary>② 프로필 4줄 공식 + 고정글 5요소 <span class="tag">전환 장치</span></summary>
+<div class="acc-body">
+<p>프로필 사진·소개·첫 스레드가 팔로우 결정을 좌우합니다. 소개는 <b>자기소개가 아니라 ‘이 계정을 팔로우하면 무엇을 얻는가’</b>이고, <b>최대 4줄 · 한 줄에 한 내용 · 모바일에서 한 줄로 끝나게</b> 씁니다.</p>
+<h4>프로필 4줄 공식</h4>
+<div class="tw"><table><tr><th>줄</th><th>역할</th><th>우리 예시 (후보 A)</th></tr>
+<tr><td>1줄</td><td>정체성·약속 한 줄</td><td>나의 이야기를, 누구나 경험하는 앱으로</td></tr>
+<tr><td>2줄</td><td>무엇을 해주는가</td><td>사장님의 진심을 AI와 앱으로 구현합니다</td></tr>
+<tr><td>3줄</td><td>증거·메뉴 (무엇을 눌러볼 수 있나)</td><td>맞춤 앱·웹 선시안 진단 / 팬덤링크 데모</td></tr>
+<tr><td>4줄</td><td>다음 행동 하나</td><td>상담은 프로필 링크에서 시작하세요</td></tr>
+</table></div>
+<div class="example" data-label="프로필 소개 후보 2개">후보 B — 당신은 손님에게 무엇을 주고 싶습니까? / 자부심 있는 가게의 이야기를 앱으로 만듭니다 / 결제 전 선시안 확인 · 단골 지인소개 동선 / 진단과 데모는 프로필 링크에 있습니다
+후보 C — 아무 앱이나 만들지 않습니다 / 손님에게 전할 이야기가 있는 사장님과 일합니다 / 맞춤 앱·웹 · 팬덤링크 파일럿 상담 / 첫 단계는 진단 4문항입니다</div>
+<h4>고정글 5요소 — Who · What · Why · Benefit · Next</h4>
+<div class="tw"><table><tr><th>요소</th><th>묻는 질문</th><th>우리 고정글 예</th></tr>
+<tr><td>Who</td><td>누구의 편인가</td><td>손님에게 전할 자부심과 이야기가 있는 사장님</td></tr>
+<tr><td>What</td><td>무엇을 해주나</td><td>맞춤 앱·웹 선시안 / 팬덤링크 지인소개 동선</td></tr>
+<tr><td>Why</td><td>왜 굳이 우리인가</td><td>아무 앱이나 만들지 않습니다. 결제 전에 화면부터 눌러보고 판단</td></tr>
+<tr><td>Benefit</td><td>고객이 얻는 것</td><td>손님이 첫 대면에서 사장님의 진심과 이야기를 이해</td></tr>
+<tr><td>Next</td><td>다음 행동 하나</td><td>프로필 링크에서 선시안 진단 4문항 또는 팬덤링크 데모</td></tr>
+</table></div>
+<div class="example" data-label="고정글 첫 문장·마무리 예시">“당신은 손님에게 무엇을 주고 싶습니까?”
+빌더스튜디오랩은 아무 앱이나 만들지 않습니다. 손님에게 전할 자부심과 이야기가 있는 사장님의 진심을, AI와 앱으로 구현합니다.
+맞춤 앱·웹은 결제 전에 선시안 화면부터 눌러보고 판단하실 수 있게 준비합니다. 팬덤링크는 식탁 QR에서 시작해 만족한 손님이 친구를 데려오는 동선을 만듭니다. 개인정보는 항상 본인 손으로만 입력합니다.
+나의 이야기를, 누구나 경험하는 앱으로. — 먼저 프로필 링크에서 진단 4문항 또는 데모를 눌러보세요.</div>
+<h4>프로필 링크는 3개만</h4>
+<p>2025-05부터 프로필 링크가 최대 5개로 늘었지만, 우리는 3개만 둡니다 <small>(적용 제안)</small>.</p>
+<ol>
+<li>외주 선시안 진단 — <code>funnel.html?src=threads</code></li>
+<li>팬덤링크 랜딩 — <code>fandomlink.html</code> (데모는 <code>fandomlink-demo</code>)</li>
+<li>1:1 카카오톡 채널 — <code>pf.kakao.com/_NuxbDX/chat</code></li>
+<li>(선택) 네이버 블로그·홈페이지</li>
+</ol>
+<p><b>글별 CTA 배치:</b> 인식 글=댓글 · 관심 글=데모·진단 · 신뢰 글=고정글·홈페이지 · 욕구 글=데모·파일럿 상담 · 행동 글=진단 또는 카톡 중 하나.</p>
+<div class="caution" data-label="금지선">개인 전화번호·직업·근무 스케줄, 과장·매출 보장·업계 1위, 가짜·대가성 리뷰, 아카데미·강의·Builder-a4u·교육 언급, 기술 연동 단정, 경쟁사 비방·가격 공격.</div>
+</div></details>
+
+<details class="acc"><summary>③ 글 유형 5단계(인식·관심·신뢰·욕구·행동)와 후크 공식 10개 <span class="tag">글쓰기</span></summary>
+<div class="acc-body">
+<p>30일 60편 배분은 <b>인식 11 · 관심 18 · 신뢰 17 · 욕구 10 · 행동 4</b>입니다 <small>(적용 제안)</small>. 객단가가 높은 상품이라 즉석 행동보다 관심·신뢰를 두껍게 두고, 2주차부터 실제 반응을 보고 조정합니다.</p>
+<div class="tw"><table><tr><th>단계</th><th>독자 반응</th><th>책의 공식</th><th>우리 글 역할·예시 주제</th></tr>
+<tr><td>인식 A</td><td>어, 이게 뭐지?</td><td>통념 뒤집기, 이미지 한 장</td><td>리뷰·쿠폰·홈페이지 통념을 질문으로 뒤집기 — “예쁜 홈페이지와 문의 오는 홈페이지는 다릅니다”</td></tr>
+<tr><td>관심 I</td><td>오, 흥미로운데?</td><td>선택형 질문, 구체적 숫자</td><td>사장님 상황 선택지, 동선 단계 수 — “첫 손님에서 친구 승격까지 4단계입니다”</td></tr>
+<tr><td>신뢰 T</td><td>이 사람 진짜네</td><td>실패·과정 공개, 전문가 말에 자기 해석</td><td>제작 과정, 개인정보 원칙, 선시안 방식 공개</td></tr>
+<tr><td>욕구 D</td><td>나도 저렇게 되고 싶다</td><td>결과·희소성</td><td>데모·선시안 화면, 파일럿으로 작게 검증하는 장면</td></tr>
+<tr><td>행동 Action</td><td>어디서 신청하지?</td><td>명확한 CTA</td><td>진단, 데모, 카톡 채널 중 하나만</td></tr>
+</table></div>
+<h4>글 한 편의 3단 구조</h4>
+<ol>
+<li><b>첫 줄 = 후크.</b> 기능 설명으로 시작하지 않습니다. “당신은 손님에게 무엇을 주고 싶습니까?” 또는 통념을 뒤집는 질문으로 시작합니다.</li>
+<li><b>본문.</b> 사장님의 장면 하나 → 그 진심이 화면에서 사라지는 지점 → 앱·팬덤링크로 구현하는 동선 순서.</li>
+<li><b>마지막 줄 = 행동 하나만.</b> 댓글 답, 데모 보기, 진단 4문항, 카톡 상담 중 하나만 지시합니다.</li>
+</ol>
+<div class="example" data-label="3단 구조 예시(우리 톤)">① 식탁 위 QR 하나로 소개가 시작됩니다.
+② 손님이 친구를 데려왔을 때 건넬 링크가 없으면 소개는 거기서 멈춥니다. ‘진짜 맛있어요’라는 말 다음에 무엇을 건네는지가 단골을 만듭니다.
+③ QR → 친구 이름 입력 → 혜택 → 누적까지 4단계. 프로필 링크에서 데모 1분만 눌러보세요.</div>
+<h4>후크 공식 10개 — 가격 숫자는 후크에 넣지 않습니다</h4>
+<div class="tw"><table><tr><th>#</th><th>공식</th><th>우리 톤 예시</th></tr>
+<tr><td>1</td><td>기둥 질문형</td><td>당신은 손님에게 무엇을 주고 싶습니까?</td></tr>
+<tr><td>2</td><td>통념 뒤집기형</td><td>리뷰 이벤트를 열수록 단골이 멀어질 수 있습니다.</td></tr>
+<tr><td>3</td><td>장면 제시형</td><td>식탁 위 QR 하나로 소개가 시작됩니다.</td></tr>
+<tr><td>4</td><td>선택형 질문</td><td>첫 버튼은 전화인가요, 신청인가요?</td></tr>
+<tr><td>5</td><td>단계 숫자형</td><td>첫 손님에서 친구 승격까지 4단계입니다.</td></tr>
+<tr><td>6</td><td>기준 선언형</td><td>아무 앱이나 만들지 않습니다.</td></tr>
+<tr><td>7</td><td>손실 지점형</td><td>좋은 재료 이야기가 작은 글씨에 묻히고 있습니다.</td></tr>
+<tr><td>8</td><td>과정 공개형</td><td>선시안 1화면은 이렇게 판단합니다.</td></tr>
+<tr><td>9</td><td>비교 번역형</td><td>쿠폰은 가격을 깎고, 소개는 신뢰를 옮깁니다.</td></tr>
+<tr><td>10</td><td>낮은 행동형</td><td>데모 1분이면 동선이 보입니다.</td></tr>
+</table></div>
+<div class="example" data-label="빈칸 채우기 후크 템플릿 (전체 20개 중 6개)">1. {통념}보다 먼저 물어야 할 질문이 있습니다.
+2. {장면} 하나로 {행동}이 시작됩니다.
+3. {시작}에서 {결과}까지 {숫자}단계입니다.
+4. {좋은 이야기}가 {묻히는 지점}에 묻히고 있습니다.
+5. {A}는 {역할A}, {B}는 {역할B}입니다.
+6. 템플릿은 모양, 맞춤은 동선입니다.</div>
+</div></details>
+
+<details class="acc"><summary>④ 질문 댓글 유도 공식 + 댓글·DM 응대 규칙 <span class="tag">참여</span></summary>
+<div class="acc-body">
+<p>책의 댓글 장치를 그대로 쓰면 스팸·개인정보 위험이 생깁니다. 아래처럼 우리 방식으로 바꿉니다 <small>(적용 제안)</small>.</p>
+<div class="tw"><table><tr><th>책의 장치</th><th>우리 대체안</th><th>이유</th></tr>
+<tr><td>하트라도 부탁</td><td>“사장님 가게의 한 가지를 댓글로 남겨주세요” 같은 답하기 쉬운 질문</td><td>구걸이 아니라 참여</td></tr>
+<tr><td>댓글에 이메일 남기면 발송</td><td>프로필 링크의 진단 페이지(<code>funnel.html?src=threads</code>)로 안내</td><td>개인정보 공개 수집 금지</td></tr>
+<tr><td>DM으로 자료 발송</td><td>카톡 채널 1:1 상담으로 안내, 대량 DM 금지</td><td>스팸·정지 리스크 회피</td></tr>
+<tr><td>스하리·맞팔</td><td>타깃 사장님 글에 진심 댓글, 복붙 금지</td><td>유령 팔로워 방지</td></tr>
+<tr><td>후기 리워드</td><td>실제 후기만 동의 후 공유</td><td>대가성 리뷰 금지</td></tr>
+</table></div>
+<h4>댓글·DM 운영 규칙</h4>
+<ul>
+<li>글당 CTA는 <b>1개</b>.</li>
+<li>본문에 URL 남발하지 않고 프로필 링크로 유도합니다.</li>
+<li>댓글 답글은 사람 말투로 짧게, 같은 문장 복붙 금지.</li>
+<li>논쟁·혐오·경쟁사 공격 금지.</li>
+<li>질문은 “예/아니오”보다 <b>고르거나 한 가지를 적는 선택형</b>이 답하기 쉽습니다.</li>
+</ul>
+<div class="example" data-label="댓글 답글·DM 첫 문장 예시">· 사장님, 그 한 가지가 앱 첫 화면의 중심이 될 수 있습니다.
+· 말씀하신 동선이면 선시안 1화면으로 먼저 확인해보는 쪽이 빠릅니다.
+· 팬덤링크는 친구 정보도 본인이 직접 입력하는 구조라 그 부분은 안심하셔도 됩니다.
+· 범위를 정확히 보려면 프로필 링크 진단 4문항부터 해보시겠어요?
+· 자세한 상담은 1:1 카카오톡 채널에서 이어가겠습니다. 가게 업종과 원하는 첫 행동만 남겨주세요.</div>
+<div class="we" data-label="질문 예시">“사장님 가게가 가장 자신 있는 한 가지는 무엇인가요?” · “첫 버튼은 전화인가요, 신청인가요?” · “쿠폰으로 깎을까요, 소개로 신뢰를 옮길까요?”</div>
+</div></details>
+
+<details class="acc"><summary>⑤ 완판의 공식 5원칙 · 3엔진 · 쓰면 안 되는 것 <span class="tag">신뢰</span></summary>
+<div class="acc-body">
+<div class="tw"><table><tr><th>원칙</th><th>책의 구조</th><th>우리 번역</th></tr>
+<tr><td>스토리텔링</td><td>상품 뒤 사람·과정·이유를 전면에</td><td>사장님의 자부심과 이야기가 앱 첫 화면이 되는 과정</td></tr>
+<tr><td>언더독</td><td>작고 어려운 판매자를 응원하는 심리 (진정성 필수)</td><td>억지 어려움 연출 금지. 기준과 과정을 솔직히 공개</td></tr>
+<tr><td>시각적 증거</td><td>현장·결과물 사진·영상</td><td>선시안 화면, 팬덤링크 데모, QR 동선 화면</td></tr>
+<tr><td>낮은 진입장벽</td><td>구매보다 좋아요 같은 가벼운 행동부터</td><td>댓글 한 줄, 데모 1분, 진단 4문항부터</td></tr>
+<tr><td>한정성·긴급성</td><td>실제 재고·계절·기간 제한</td><td>실제 일정·수용 범위가 있을 때만 사실로 안내. 없는 마감 금지</td></tr>
+</table></div>
+<h4>후기 콘텐츠화 &amp; 시리즈 서사</h4>
+<ul>
+<li><b>후기:</b> 후기 + 감정 + 감사 구조로 구매자 반응을 다음 글의 사회적 증거로 씁니다. 실제 후기만, 동의 후. 대가성·긍정 유도 후기는 금지. 후기가 없으면 후기인 척하지 말고 과정·화면·기준을 증거로 씁니다.</li>
+<li><b>시리즈:</b> 문제 제시 → 작은 변화 → 감사와 진전 → 전환점 → 다음 이야기. 완결이 아니라 미완결로 다음 글을 기다리게 합니다. 우리 버전은 “30일 동안 사장님 질문에 답하며 화면을 만드는 기록”입니다.</li>
+</ul>
+<h4>3엔진</h4>
+<div class="grid">
+ <div class="mini"><h5>알고리즘 엔진</h5><p>책은 논쟁 주제·챌린지를 말하지만, 우리는 논쟁 유도 대신 <b>사장님 선택형 질문과 댓글 답변</b>으로 바꿉니다.</p></div>
+ <div class="mini"><h5>신뢰 엔진</h5><p>후기 리포스트. <b>실제 고객 후기만</b>, 동의와 맥락을 갖춰 씁니다.</p></div>
+ <div class="mini"><h5>감정 엔진</h5><p>실패·노력·진심 공유. 억지 언더독이 아니라 <b>만드는 과정과 기준</b>을 솔직히 보여줍니다.</p></div>
+</div>
+<h4>쓰지 않을 것과 대체안</h4>
+<div class="tw"><table><tr><th>쓰지 않을 것</th><th>대체안</th></tr>
+<tr><td>억지 언더독 연출</td><td>기준·과정·실패 수정 과정을 솔직히 공개</td></tr>
+<tr><td>가짜 후기·대가성 후기</td><td>실제 후기만 동의 후, 없으면 화면 증거 사용</td></tr>
+<tr><td>논쟁 유도·댓글 전쟁</td><td>사장님 선택형 질문으로 의견 수집</td></tr>
+<tr><td>가격 압박·없는 마감</td><td>실제 수용 범위·일정만 사실로 안내</td></tr>
+<tr><td>긴급성 과장</td><td>파일럿·진단 같은 낮은 진입 행동 제시</td></tr>
+<tr><td>댓글 이메일 공개 수집</td><td>퍼널 진단·카톡 채널 비공개 동선</td></tr>
+<tr><td>대량 DM·복붙 댓글</td><td>사람 답글, 하루 2편 집중</td></tr>
+<tr><td>해외 콘텐츠 무단 재업로드</td><td>구조만 벤치마킹, 소재는 우리 화면</td></tr>
+<tr><td>하루 10개 물량전</td><td>하루 2편 × 후크 유형 검증</td></tr>
+<tr><td>매출 보장형 후크</td><td>동선·화면·과정 같은 검증 가능한 주장만</td></tr>
+</table></div>
+</div></details>
+
+<details class="acc"><summary>⑥ 30일 캘린더 &amp; KPI · 주간 점검 <span class="tag">운영</span></summary>
+<div class="acc-body">
+<p>하루 2편(10:03·16:23) × 30일 = <b>60편</b>. 시작일 예시는 2026-12-22이고, 시작일이 바뀌면 날짜만 밀고 순서·단계 배분은 유지합니다.</p>
+<div class="tw"><table><tr><th>날짜</th><th>주제</th><th>단계</th><th>후크</th><th>CTA</th></tr>
+<tr><td>12-22 10:03</td><td>리뷰 이벤트를 열수록 단골이 멀어지는 이유</td><td>A</td><td>별점보다 먼저 물어야 할 질문이 있습니다.</td><td>댓글: 손님에게 주고 싶은 한 가지</td></tr>
+<tr><td>12-22 16:23</td><td>오늘의 질문: 우리 가게가 가장 자신 있는 것</td><td>I</td><td>사장님, 한 가지만 꼽는다면 무엇입니까?</td><td>댓글 참여</td></tr>
+<tr><td>12-23 10:03</td><td>사장님의 이야기가 앱 첫 화면이 되는 순간</td><td>I</td><td>메뉴판보다 먼저 보여줄 것이 있습니다.</td><td>프로필 링크에서 선시안 진단</td></tr>
+<tr><td>12-23 16:23</td><td>팬덤링크 데모를 눌러보는 순서</td><td>D</td><td>식탁 QR부터 친구 입력까지 1분이면 봅니다.</td><td>데모 링크는 프로필</td></tr>
+<tr><td>12-24 10:03</td><td>결제 전에 화면부터 보는 외주 방식</td><td>T</td><td>만들기 전에, 눌러볼 수 있어야 합니다.</td><td>funnel.html?src=threads</td></tr>
+<tr><td>12-24 16:23</td><td>선시안 진단 4문항이 묻는 것</td><td>D</td><td>긴 상담 전에 핵심만 확인합니다.</td><td>funnel.html?src=threads</td></tr>
+<tr><td>12-27 10:03</td><td>홈페이지가 있는데 문의가 없는 가게의 공통점</td><td>A</td><td>예쁜 홈페이지와 문의 오는 홈페이지는 다릅니다.</td><td>4문항 진단</td></tr>
+<tr><td>12-29 10:03</td><td>손님에게 무엇을 주고 싶습니까</td><td>A</td><td>이 질문에 답이 있으면 앱은 쉬워집니다.</td><td>댓글 참여</td></tr>
+<tr><td>01-01 10:03</td><td>할인 쿠폰과 지인소개의 차이</td><td>A</td><td>쿠폰은 가격을 깎고, 소개는 신뢰를 옮깁니다.</td><td>댓글: 어느 쪽이 맞나요</td></tr>
+<tr><td>01-05 10:03</td><td>단골이 친구를 데려오는 장면 설계</td><td>D</td><td>만족한 손님에게 다음 행동을 건네세요.</td><td>실비 파일럿 문의는 카톡 채널</td></tr>
+<tr><td>01-19 10:03</td><td>30일 기록: 질문에서 신청까지</td><td>T</td><td>한 달 동안 같은 질문을 붙들었습니다.</td><td>고정글 보기</td></tr>
+<tr><td>01-20 16:23</td><td>지금 시작하는 가장 작은 단계</td><td>Action</td><td>진단 4문항 또는 데모 1분, 둘 중 하나면 됩니다.</td><td>프로필 링크</td></tr>
+</table></div>
+<h4>측정 KPI</h4>
+<div class="tw"><table><tr><th>KPI</th><th>보는 법</th><th>판단</th></tr>
+<tr><td>노출</td><td>글별 조회수, 후크 유형별 평균</td><td>인식 후크가 멈추게 하는지</td></tr>
+<tr><td>댓글</td><td>댓글 수와 사장님 비율</td><td>타깃이 반응하는지</td></tr>
+<tr><td>리포스트·공유</td><td>저장·공유 성격의 반응</td><td>정보 가치가 있는지</td></tr>
+<tr><td>프로필 방문·링크 클릭</td><td>funnel·fandomlink 클릭</td><td>글에서 행동으로 넘어가는지</td></tr>
+<tr><td>퍼널 완료</td><td>진단 4문항 완료 수</td><td>상담 전 단계가 작동하는지</td></tr>
+<tr><td>카톡 문의</td><td>문의 수와 업종·요청 내용</td><td>실제 상담으로 이어지는지</td></tr>
+<tr><td>파일럿·계약 상담</td><td>팬덤링크 파일럿, 외주 범위 상담</td><td>매출 전환 신호</td></tr>
+</table></div>
+<div class="we" data-label="4주 후 판단 기준">조회수만 높고 링크 클릭이 없으면 → 후크와 CTA 연결을 바꿉니다. 링크 클릭은 있는데 진단 완료가 없으면 → funnel 첫 화면을 점검합니다. 진단 완료는 있는데 카톡 문의가 없으면 → 상담 안내 문구를 바꿉니다. 카톡 문의가 생기면 → 팔로워 수보다 문의 업종에 맞춰 다음 달 주제를 좁힙니다.</div>
+<h4>주간 점검 6문항</h4>
+<ul>
+<li>☐ 14편 발행 완료, 단계 배분이 한쪽으로 쏠리지 않았는가</li>
+<li>☐ 댓글 많은 후크 유형과 링크 클릭 많은 후크 유형이 같은가, 다른가</li>
+<li>☐ 프로필 링크 클릭 후 진단 완료까지 떨어지는 지점은 어디인가</li>
+<li>☐ 카톡 문의에서 반복되는 질문은 무엇인가</li>
+<li>☐ 다음 주에 반복할 주제 3개, 버릴 주제 3개를 정했는가</li>
+<li>☐ 금지선 위반 문구(가격 압박, 없는 후기, 연동 단정)가 없는가</li>
+</ul>
+</div></details>
+<details class="acc" open><summary>📊 기법별 실시간 팩트체크 판정 <span class="tag">확인일 2026-12-21</span></summary><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>01</td><td>프로필 4줄·고정글로 팔로우 결정</td><td><span class="badge ok">유효</span></td><td>지금도 먹힌다</td><td>프로필 링크 최대 5개(2025-05)로 확장</td><td>질문·상품·증거·다음행동 순서로 3개만</td><td><a target="_blank" rel="noopener" href="https://macetric.com/threads-creator-tools-explained/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>벤치마킹 구조 현지화</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>복제·크롤링 단속 강화</td><td>구조만 배우고 소재는 우리 화면으로</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>하루 10개 물량전</td><td><span class="badge warn">변동·주의</span></td><td>우리 계정엔 과하다</td><td>공식 권장은 꾸준함, 가중치 비공개</td><td>하루 2편×후크 유형 검증</td><td><a target="_blank" rel="noopener" href="https://postinstantly.com/guides/threads-algorithm">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>스하리·맞팔 품앗이</td><td><span class="badge bad">구버전·폐기</span></td><td>쓰면 안 된다</td><td>반응 교환은 스팸 정책 금지</td><td>타깃 사장님 글에 진심 댓글</td><td><a target="_blank" rel="noopener" href="https://greediersocialmedia.co.uk/threads-policy-bought-likes/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>댓글에 이메일 공개 수집</td><td><span class="badge bad">구버전·폐기</span></td><td>위험하다</td><td>개인정보 공개·스팸 리스크</td><td>진단 폼·카톡 채널 비공개 동선</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>본문 링크는 도달을 죽인다</td><td><span class="badge warn">변동·주의</span></td><td>단정은 틀렸다</td><td>Meta: 링크 하향 아님, 2025-06 제대로 랭킹</td><td>글 자체 가치+프로필 링크 병행</td><td><a target="_blank" rel="noopener" href="https://replyvero.com/guides/threads-algorithm/#what-reduces-reach-on-threads">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>해시태그 여러 개</td><td><span class="badge warn">변동·주의</span></td><td>1개 주제 태그만</td><td>게시물당 주제 1개·50자, 커뮤니티 연결</td><td>가장 관련 있는 주제 1개</td><td><a target="_blank" rel="noopener" href="https://auuptools.com/blog/threads-tags">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>인식→행동 5단계 배분</td><td><span class="badge ok">유효</span></td><td>고가 상품에 맞다</td><td>팔로우 계정 우대로 낯선 도달은 어려워짐</td><td>관심·신뢰 두껍게, 행동은 진단</td><td><a target="_blank" rel="noopener" href="https://reachbrief.com/articles/threads-hits-500-million-users-as-viewer-controlled-feeds-reshape-reach">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>없는 마감·후기 긴급성</td><td><span class="badge bad">구버전·폐기</span></td><td>법·신뢰 리스크</td><td>거짓·과장 광고는 표시광고법 제재</td><td>실제 일정·수용범위만 사실로</td><td><a target="_blank" rel="noopener" href="https://casenote.kr/%EA%B3%95%EC%A0%95%EA%B1%B0%EB%9E%98%EC%9C%84%EC%9B%90%ED%9A%8C/%EC%95%BD%EC%8B%9D2025-094">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></details></section>
+<section id="tab-02" class="panel" role="tabpanel"><h2>02 상세페이지</h2>
+<div class="card">
+<h3>이 자료가 뭔지 한눈에</h3>
+<p><b>한 줄로:</b> 상세페이지는 제품 설명서가 아니라 <b>고객이 주인공인 설득 장치</b>입니다. 기능이 아니라 “고객의 삶이 어떻게 변하는가”를 먼저 팝니다. 하이클래스 「AI로 만드는 매혹의 상세페이지」 1~4주차(850p 슬라이드)를 핵심 공식·예시 중심으로 정리했습니다.</p>
+<div class="glance">
+ <div class="kv"><b>원본</b>하이클래스 3기 1~4주차 특강 슬라이드 850p (텍스트 추출 + 저텍스트 핵심 페이지 표본 판독)</div>
+ <div class="kv"><b>이 자료가 답하는 질문</b>“첫 화면부터 결제 버튼까지, 어떤 순서로 어떤 문장을 써야 하나?”</div>
+ <div class="kv"><b>우리에게 어디에</b>funnel.html · 팬덤링크 랜딩 · 외주 무료 선시안 · 상세페이지 제작</div>
+ <div class="kv"><b>읽는 법</b>수치·매출·성과 사례는 전부 강의 자료의 주장·예시입니다. 근거 없이 홍보 문구로 옮기지 않습니다.</div>
+</div>
+<div class="formula">두 대원칙 = ① 독자의 인생이 어떻게 변하는가 ② 무조건 쉽게</div>
+<h3>한눈에 3줄 결론</h3>
+<ul><li>고객이 주인공, 제품은 조연</li><li>두 대원칙은 독자의 변화와 무조건 쉽게</li><li>구조는 P.A.S.T.O.R, 숫자는 근거 있을 때만</li></ul>
+<h3>지금 할 일 체크리스트</h3>
+<ul><li>☐ 페르소나 한 사람</li><li>☐ 인트로 3종 비교</li><li>☐ 근거 없는 수치 삭제</li></ul>
+</div>
+
+<h3 class="sec-h">📖 핵심 내용 &amp; 실전 방법 <small>제목을 누르면 펼쳐집니다</small></h3>
+
+<details class="acc" open><summary>① 두 대원칙 — 고객이 주인공 · 무조건 쉽게 <span class="tag">본질</span></summary>
+<div class="acc-body">
+<p><b>고객 여정:</b> 일상 → 문제 직면 → 심각성 인식 → 제품 발견 → 해결 이해 → 혜택·사용법 → 구매 결정. 판매자와 제품은 이 여정의 주인공을 돕는 조연입니다. 문장은 <b>주어 교체</b>부터 시작합니다 — “우리는 무엇을 만들었다”가 아니라 “고객의 어떤 문제가 어떻게 달라진다”.</p>
+<h4>바람 접근법 vs 햇님 접근법</h4>
+<div class="tw"><table><tr><th>구분</th><th>바람 접근법 (쓰지 않음)</th><th>햇님 접근법 (쓰는 방식)</th></tr>
+<tr><td>무엇을 말하나</td><td>자기 노력·비용·스펙 — 학원비·공부 시간, 화면비·픽셀 수 나열</td><td>고객이 원하는 변화와 감정 — “그래서 나에게 무엇이 좋아지는가”</td></tr>
+<tr><td>세제 예시</td><td>세정력·성분 강조</td><td>세탁소에 맡기던 일을 집에서 해결하는 변화</td></tr>
+<tr><td>칫솔 예시</td><td>인증·세균 제거율</td><td>치과에 다시 가지 않아도 되는 미래</td></tr>
+</table></div>
+<div class="caution" data-label="순서를 잊지 않기">후킹(변화 약속) 뒤에는 반드시 궁금증·의심이 생깁니다. <b>변화 약속 → 의심 발생 → 근거 제시(인증·기능·수치·사용법)</b> 순서로 하나씩 풀어야 합니다.</div>
+<h4>대원칙 1 — 독자의 인생이 어떻게 변하는가</h4>
+<div class="formula">기능 → 고객이 얻는 결과 → 달라지는 일상·감정·자기 이미지</div>
+<ul>
+<li>드릴이 아니라 <b>구멍</b>, 회원권이 아니라 <b>멋진 몸과 건강</b>, 컵이 아니라 <b>기분 좋은 하루의 시작</b>.</li>
+<li>욕구 단계(안전·소속·존중·자아실현)를 “예뻐지고 싶음·행복·효율·건강·인정·안정·트렌디함·의미” 같은 일상 언어로 번역합니다.</li>
+<li>카테고리 소구: 뷰티=Before/After·변화 속도 / 홈·테크·전자책=시간 절약·비용 대비·자동화 / 스포츠·굿즈=새로운 경험·즐거움.</li>
+<li><b>자기자랑 금지:</b> 회사 소개·개발 과정·기술력·투입 비용은 고객 혜택보다 앞에 오면 안 됩니다.</li>
+</ul>
+<h4>대원칙 2 — 무조건 쉽게 (쉽게 쓰는 법 8가지)</h4>
+<ol>
+<li>어려운 글을 피한다 — 뇌는 에너지를 아끼려고 어려운 글을 거부한다 <small>(강의 자료의 설명)</small>.</li>
+<li>맞춤법을 지킨다 — 해석 시간을 줄인다.</li>
+<li>불필요한 말을 제거한다 — “~에 관하여”, “~하는 것이다”, “~를 통해서” 류.</li>
+<li>문장을 짧게 쓴다 — 강의 기준 <b>40자</b>는 절대 기준이 아닌 점검선. 한 문장에 아이디어 하나.</li>
+<li>소리 내어 읽어 자연스러운지 확인한다.</li>
+<li>머릿속에 그림이 그려지는 구체적 단어를 쓴다.</li>
+<li>능동태를 쓴다.</li>
+<li>전문용어를 줄이고 고객 언어를 쓴다 — “작업 효율성 향상”보다 고객이 실제로 겪는 밤샘 상황으로.</li>
+</ol>
+<p><b>디자인 기본값:</b> 핵심 카피는 크고 굵게 · 색은 2~3개 · 하이라이트 1개 · 배경과 글자 명암 대비 확실히.</p>
+</div></details>
+
+<details class="acc" open><summary>② P.A.S.T.O.R 6단계 — 각 단계 역할·작성법·예시 <span class="tag">뼈대</span></summary>
+<div class="acc-body">
+<p>영화 주인공의 여정(일상 → 위협 → 심화 → 조력자·무기 → 먼저 이겨본 동료 → 성장 → 최종 행동)을 고객 심리 6단계로 바꾼 구조입니다. 패턴과 기법은 기술일 뿐, 먼저 채워야 하는 것은 <b>고객의 장면</b>입니다.</p>
+<div class="tw"><table><tr><th>단계</th><th>역할 (고객 심리)</th><th>작성법</th><th>우리 예시 (선시안·상세페이지)</th></tr>
+<tr><td><b>P</b> Problem</td><td>페인 포인트 제시 — “이거 내 얘기네”</td><td>고객이 실제로 겪는 장면 하나를 그대로 쓴다. 추상어 대신 시간·행동으로.</td><td>“리뷰 이벤트는 열었는데, 손님은 한 번 오고 끝난다.”</td></tr>
+<tr><td><b>A</b> Amplify</td><td>해결 안 할 때 결과 증폭 — “이대로면 계속 잃는다”</td><td>지금도 손실이 진행 중임을 사실 범위에서 보여준다. 불안 과장·거짓 숫자 금지.</td><td>“문의 버튼이 여러 개면 손님은 결정을 미루고, 결국 다른 가게로 간다.”</td></tr>
+<tr><td><b>S</b> Story &amp; Solution</td><td>스토리와 함께 해결책 — “이 사람은 내 편이네”</td><td>공감되는 인물·상황 → 갈등·도전 → 해결 과정과 변화 → 교훈·가치. 주인공은 고객, 제품은 조연.</td><td>“사장님이 가장 자신 있는 한 가지를 첫 화면에 두고, 손님이 누를 버튼을 하나로 줄였다.”</td></tr>
+<tr><td><b>T</b> Testimonials &amp; Proof</td><td>증언·증거로 신뢰 — “진짜네”</td><td>실제 후기·사례·화면·인증. 수치에는 출처와 조건을 붙인다. 없으면 과정·기준·화면 증거로.</td><td>선시안 화면, 제작 전후 비교, “개인정보는 본인 손으로만 입력” 구조</td></tr>
+<tr><td><b>O</b> Offer</td><td>구체적 제안·혜택 — “무엇을 얼마에 받는지”</td><td>범위·가격·기간·포함/불포함을 분명히. 조건과 사실만.</td><td>“진단 4문항 → 무료 선시안 1화면 → 범위 확정 후 견적”</td></tr>
+<tr><td><b>R</b> Response</td><td>명확한 행동 유도 — “어디를 누르지?”</td><td>버튼 하나, 다음 행동 하나. 선택지를 늘리지 않는다.</td><td>“진단 4문항 시작하기” 또는 “카톡 1:1 상담” 중 하나만</td></tr>
+</table></div>
+<div class="example" data-label="와디즈형 긴 상세페이지 기획 순서 (분량·규격은 등록 화면 최신 가이드 확인)">인트로 → 메이커 스토리 → 단독 혜택 → 패키지·가격 → 리워드 상세 → 와디즈 선택 이유 → 펀딩금 사용 계획 → FAQ</div>
+<div class="we" data-label="우리 적용">funnel.html은 긴급성 압박 페이지가 아니라 <b>4문항 진단으로 불안을 낮추는 페이지</b>, fandomlink.html은 <b>데모와 동선 증거를 보여주는 페이지</b>로 둡니다. 사회적 증거는 실제 사례가 생기기 전에는 만들지 않습니다.</div>
+</div></details>
+
+<details class="acc"><summary>③ 타깃·페르소나 질문법 — 이름 있는 한 사람과 숨은 욕구 <span class="tag">타깃</span></summary>
+<div class="acc-body">
+<p><b>모두를 대상으로 하면 아무도 대상으로 하지 않는 것</b>과 같습니다. 타깃은 3층으로 봅니다.</p>
+<div class="tw"><table><tr><th>층</th><th>무엇을 보나</th><th>예</th></tr>
+<tr><td>인구통계</td><td>나이·성별·소득·직업·교육·지역</td><td>40대, 동네 음식점</td></tr>
+<tr><td>사이코그래픽</td><td>가치관·관심사·생활방식·성격·취미</td><td>손님이 “단골”이 되는 걸 브랜드로 여김</td></tr>
+<tr><td>행동·상황</td><td>구매 습관·의사결정 과정·현재 문제·추구 결과</td><td>바쁜 점심에 QR을 보고, 저녁에 다시 고민함</td></tr>
+</table></div>
+<h4>페르소나 질문법 — 한 사람을 채우는 질문</h4>
+<ul>
+<li><b>이름·배경:</b> 이름을 붙일 수 있는 한 사람. (예: “늘 같은 단골 10명을 늘리고 싶은 김○○ 사장님”)</li>
+<li><b>일상:</b> 오늘 몇 시에 무엇을 하다가 우리 페이지를 볼까?</li>
+<li><b>목표와 동기:</b> 이 문제를 해결하면 무엇이 좋아지나?</li>
+<li><b>고충:</b> 지난주에 이 문제로 누구에게 하소연했을까?</li>
+<li><b>의사결정 요소·반대 의견:</b> 구매를 망설이게 하는 말 3개는? (“효과 있나?”, “비싸지 않나?”, “나중에 관리되나?”)</li>
+<li><b>구매 장벽:</b> 지금까지 무엇 때문에 안 샀나?</li>
+</ul>
+<h4>표면 욕구 뒤의 ‘숨은 욕구’ — 5번의 왜</h4>
+<div class="tw"><table><tr><th>표면 욕구</th><th>왜? 를 다섯 번 묻다 보면 (숨은 욕구)</th></tr>
+<tr><td>빠른 노트북</td><td>인정받는 프로</td></tr>
+<tr><td>체중 감량</td><td>자신감</td></tr>
+<tr><td>정리정돈</td><td>통제감·마음의 평화</td></tr>
+</table></div>
+<h4>경쟁사 리뷰 마이닝 — 불만 속에 욕구가 있다</h4>
+<ul>
+<li><b>긍정 리뷰</b>에서는 선택 이유를, <b>부정 리뷰</b>에서는 미충족 욕구를 읽습니다.</li>
+<li>예: “수정 응대가 늦다”→ 빠른 응대·유연성 욕구 / “이론은 좋은데 적용을 모르겠다”→ 실전 적용 욕구.</li>
+<li>전문가 용어는 고객 언어로: 같은 협업 도구도 임원에게는 <b>성과</b>, 프리랜서에게는 <b>마감</b>, 대학생에게는 <b>팀 과제</b>로 말합니다.</li>
+</ul>
+</div></details>
+
+<details class="acc"><summary>④ 인트로 3종 공식 + 카피 공식·프레이밍 6종 <span class="tag">카피</span></summary>
+<div class="acc-body">
+<h4>인트로 공식 3종 — 같은 서비스도 세 프레임으로 시작할 수 있습니다</h4>
+<div class="grid">
+ <div class="mini"><h5>공감형</h5><p>① 고객의 구체적 장면 ② 피로·답답함·불안 인정 ③ 해결책 ④ 편안한 상태 보여주기<br><small>예: 매출 관리로 밤새우는 대표 / 밤새 아이 재우느라 지친 부모</small></p></div>
+ <div class="mini"><h5>불안형</h5><p>① 모르고 지나치는 위험·손실 지적 ② 지금도 손실이 진행 중임을 느끼게 ③ 해결책 ④ 불안 해소<br><small>예: 고가 보험처럼 “안 하면 잃는다”가 중요한 상품</small></p></div>
+ <div class="mini"><h5>도파민형</h5><p>① 익숙한 설명을 버리고 ② 예상 밖 결과·반전·궁금증 ③ 변화가 커서 생기는 놀라움<br><small>예: 새롭고 혁신적인 제품 (명시적 작성 공식은 자막/자료에서 확인 불가)</small></p></div>
+</div>
+<div class="tw"><table><tr><th>상품 유형</th><th>추천 인트로</th></tr>
+<tr><td>고가 보험·위험 회피형</td><td>불안형</td></tr>
+<tr><td>육아·생활 서비스</td><td>공감형</td></tr>
+<tr><td>새롭고 혁신적인 제품</td><td>도파민형</td></tr>
+</table></div>
+<h4>카피 공식 4종 추가 (인트로 3종과 합쳐 7종)</h4>
+<div class="tw"><table><tr><th>공식</th><th>흐름</th><th>주의</th></tr>
+<tr><td>희소성</td><td>가치 제시 → 수량·시간·접근성 제한 강조 → 즉각 행동</td><td>실제 재고·일정 근거가 있을 때만. “월 5명 한정”은 예시 수치</td></tr>
+<tr><td>사회적 증명</td><td>다른 고객의 수량적 증거 → 구체적 성공·변화 사례 → 독자를 그룹에 초대</td><td>실제 수치만. 예시 수치를 내 것으로 쓰지 않기</td></tr>
+<tr><td>권위 증명</td><td>전문성 증거 → 경험·성과 강조 → 독자 문제에 적용</td><td>학력·건수·수상·성과는 실제 근거가 있을 때만</td></tr>
+<tr><td>스토리텔링</td><td>공감되는 인물·상황 → 갈등·도전 → 해결 과정과 변화 → 교훈·가치</td><td>실패 경험을 교훈 삼아 방법론을 만들어 같은 실패를 겪는 사람에게 가이드로</td></tr>
+</table></div>
+<h4>인지편향 프레이밍 6종</h4>
+<ol>
+<li><b>앵커링</b> — 먼저 본 숫자가 이후 판단을 끈다. 중요한 정보·높은 숫자를 초반에, 비교 가격은 높은 것부터.</li>
+<li><b>헤일로</b> — 가장 인상적인 특성·권위 있는 브랜드 연관·수상·인증을 초반에.</li>
+<li><b>내부집단</b> — 독자가 속했거나 속하고 싶은 그룹을 설정하고 “우리” 표현과 공통 가치를 강조. “직장인들을 위해”보다 출근 시간·아이 나이 같은 구체적 장면으로 좁히기.</li>
+<li><b>밴드웨건</b> — 다수가 이미 선택했음을 숫자와 증가 추세로. (숫자는 실제 근거가 있을 때만)</li>
+<li><b>확증편향</b> — 독자가 이미 가진 신념을 먼저 언급하고 “알다시피”로 공감대를 만든 뒤 그 직감이 옳았음을 확인시켜 준다.</li>
+<li><b>희소성 편향</b> — 제한된 시간·수량·접근성, 구체적 마감일·잔여 수량. (실제인 경우에만)</li>
+</ol>
+<div class="caution" data-label="경계">같은 사실도 이익·손실·불안 해소 중 어떤 틀로 보여줄지 고르는 것이 프레이밍입니다. 단, <b>사실 왜곡·불안 과장</b>은 표시광고 규제와 신뢰 문제로 이어집니다.</div>
+<h4>문제·해결책 인식 4단계 — 고객이 어디에 있나에 따라 글이 달라집니다</h4>
+<div class="tw"><table><tr><th>단계</th><th>고객 상태</th><th>무엇으로 승부하나</th></tr>
+<tr><td>①</td><td>문제도 해결책도 모름</td><td>문제 자체를 깨닫게 하는 후킹 (예: 샤워 물 녹물)</td></tr>
+<tr><td>②</td><td>문제는 알지만 해결책 모름</td><td>해결책이 있다는 사실과 가장 쉬운 첫걸음</td></tr>
+<tr><td>③</td><td>해결책 비교 중</td><td>기능·브랜드·가격·스토리 중 우리가 뛰어난 한 가지</td></tr>
+<tr><td>④</td><td>해결책 선택 완료</td><td>혜택·이벤트·최종 가격 제시</td></tr>
+</table></div>
+</div></details>
+
+<details class="acc"><summary>⑤ 후기·증거 배치법 &amp; 숫자 원칙 <span class="tag">증거</span></summary>
+<div class="acc-body">
+<ul>
+<li><b>증거는 T(Testimonials &amp; Proof) 단계에 몰아넣되, 후킹 직후의 의심을 하나씩 풀어주는 위치에도 배치</b>합니다.</li>
+<li>사회적 증명의 3단: ① 다른 고객의 수량적 증거 → ② 구체적 성공·변화 사례 → ③ 독자를 그룹에 초대.</li>
+<li><b>후기가 없을 때:</b> 후기인 척하지 않습니다. 제작 과정·화면(선시안·데모)·기준·개인정보 원칙을 증거로 씁니다.</li>
+<li><b>작업 사례 서사:</b> Before(문제 시각화) → Insight(왜 문제인지) → Process(과정) → After(개선 결과) → Result(한 줄 요약).</li>
+<li><b>숫자 원칙:</b> 희소성·사회적 증명·권위 수치는 실제 근거가 있는 것만. 없으면 삭제하고 근거 문서를 보관합니다.</li>
+</ul>
+<div class="example" data-label="증거 배치 예시(선시안 페이지)">후킹 “첫 버튼이 많을수록 손님은 결정을 미룹니다.” → 의심 “정말 우리 가게도 그럴까?” → 근거: 같은 업종 화면 비교 2장 + 제작 과정 3컷 + “개인정보는 본인 입력” 구조 → 제안: 무료 선시안 1화면 → 다음 행동: 진단 4문항.</div>
+</div></details>
+
+<details class="acc"><summary>⑥ AI 워크플로 — 프롬프트 6요소 &amp; 제작 4단계 <span class="tag">AI</span></summary>
+<div class="acc-body">
+<div class="formula">프롬프트 6요소 = 역할 · 맥락 · 목적 · 형식 · 제약 · 추가 정보</div>
+<ul>
+<li><b>초급</b>(한 줄 요청) → <b>중급</b>(대상·강조점 추가) → <b>고급</b>(구조화·유형별 개수·톤·금지사항).</li>
+<li><b>XML 태그 프롬프트:</b> 정보 계층이 명확해지고, 복잡한 다단계 지시와 반복 사용 시 일관성에 유리합니다.</li>
+<li>예: “공감→불안→도파민 순서로, 헤드라인 40자·본문 300자 제한”처럼 형식과 제약을 숫자로 박습니다.</li>
+</ul>
+<h4>제작 4단계</h4>
+<ol>
+<li><b>고객 질문지 자동 생성</b> — 제품·타깃·경쟁사·브랜드 스토리·판매 포인트, 섹션당 5~7개 질문(개방형·객관식 혼합).</li>
+<li><b>카피 전략·구조 설계</b> — 페르소나·강점 입력 → 독특한 각도, 헤드라인부터 CTA까지 구조.</li>
+<li><b>섹션별 카피 생성</b> — 글자 수·톤·감정 흐름·타깃·키워드 지정.</li>
+<li><b>통합·최적화</b> — 흐름·어조 일관성·중복 제거·핵심 포인트·가독성·시각 요소 배치 점검.</li>
+</ol>
+<p><b>피드백 점검 항목:</b> 도입부 임팩트 · 전문 용어 · 수치·사례 부족 · 약한 CTA.</p>
+<div class="caution" data-label="도구 주의">강의의 Claude 3.7 Sonnet 화면·요금, Image FX·나노바나나 분업은 세대가 바뀌었습니다. 모델명을 박지 말고 현재 사용 가능한 모델·요금표를 확인합니다.</div>
+</div></details>
+
+<details class="acc"><summary>⑦ 디자인 실전 — 시선 패턴·3·3·3 &amp; 수익화·제안·계약 <span class="tag">마감·사업</span></summary>
+<div class="acc-body">
+<h4>디자인은 시선 설계</h4>
+<ul>
+<li><b>시선 패턴:</b> 레이아웃 비율보다 세로·Z·F 패턴 이해가 먼저. 헤드라인·메인 제품컷·CTA는 시선이 멈추는 자리에. Z 패턴은 정렬이 어긋나면 시선이 왔다 갔다 해 불편합니다.</li>
+<li><b>3·3·3 법칙:</b> 폰트 3개(제목·본문·포인트), 색 3개, 위계 3단. 늘어나면 어디를 봐야 하는지 흐려져 이탈합니다.</li>
+<li><b>디테일:</b> 자간은 적당히, 여백은 정보 덩어리를 분리해 위계를 만드는 장치, 순수 블랙은 눈이 피로해 부드러운 블랙, 작은 움직임(제품 사용 장면)이 체류·주목을 높입니다.</li>
+<li><b>AI 도구 분업:</b> 생성은 상세 프롬프트+네거티브, 합성·영상은 짧은 한 줄 지시. 도구명보다 역할로 나눕니다.</li>
+</ul>
+<h4>수익화 — 노동 판매에서 가치 제안으로</h4>
+<div class="tw"><table><tr><th>가치 사다리</th><th>심리</th><th>강의 예시 (자료의 주장·예시 가격)</th></tr>
+<tr><td>무료 상품</td><td>신뢰 형성 — 전체를 공짜로 주는 게 아니라 작지만 눈에 보이는 결과물</td><td>인트로 개선안 1개</td></tr>
+<tr><td>저가 상품</td><td>습관·자기합리화 — 작은 결제를 한 사람은 다음 제안을 받아들이기 쉬움</td><td>인트로 섹션 개선 5만·10만 원대</td></tr>
+<tr><td>정가 상품</td><td>검증된 본상품</td><td>상세페이지 전체 제작 150만 원, 홈페이지 리뉴얼 250만 원 등</td></tr>
+<tr><td>프리미엄</td><td>충성도·대체 불가능성 — “이 사람이어야 한다”</td><td>한 건 최대 650만 원, 브랜드 전체 리뉴얼 2,000만 원 등</td></tr>
+</table></div>
+<div class="example" data-label="첫 제안 4문장 공식">① 칭찬 — 프로젝트를 실제로 봤다는 신호 ② 분석 — 제품이 아니라 전달 방식(인트로 공감 부족·이미지 중심·불명확한 시선 동선)을 문제로 짚기 ③ 제안 — 전체 제작이 아니라 AI 기반 인트로 개선안을 무료로 한 번 ④ 이유 — 원래는 유료지만 포트폴리오 목적으로 이번 한 번만</div>
+<p><b>단가 상승 3단계:</b> <b>Proof</b>(결과가 아니라 변화의 증거: Before→Insight→Process→After→Result) · <b>System</b>(작업 과정을 상품처럼: 전략 기획 → 비주얼 디자인 → 최적화·QC, 총 7~10일 예시) · <b>Limit</b>(받을 수 있는 양을 실제로 제한).</p>
+<div class="caution" data-label="계약서 공식 — 범위·수정·권리·돈을 먼저 고정">갑·을 정의, 기획과 디자인 분리, 선택형 패키지, 수정 최대 2회, 포함되지 않는 일 명시, 수정으로 인정하지 않는 경우(최초 기획과 반대 요구·승인 내용 재수정·단순 변심), 소유권·상업적 사용권은 고객 / 소스·원본 IP는 제작자, 포트폴리오 활용 권한, 단계별 환불. <small>강의 자료의 예시이며 법적 타당성은 별도 확인 필요.</small></div>
+</div></details>
+<details class="acc" open><summary>📊 기법별 실시간 팩트체크 판정 <span class="tag">확인일 2026-12-21</span></summary><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>02</td><td>P.A.S.T.O.R 구조</td><td><span class="badge ok">유효</span></td><td>지금도 뼈대다</td><td>채널별 분량은 달라짐</td><td>선시안 페이지에 문제→증거→진단</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>페르소나·숨은 욕구</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>AI로 빠르게 초안 가능</td><td>사장님 한 사람 장면으로 좁히기</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>무조건 쉽게·짧은 문장</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>모바일 우선 더 강해짐</td><td>40자는 기준 아닌 점검선</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-detail-page-structure">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>희소성·사회적 증명 숫자</td><td><span class="badge warn">변동·주의</span></td><td>근거 있을 때만</td><td>허위 수치 심사·제재</td><td>실제 근거 없으면 삭제</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-detail-page-structure">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>Claude 3.7 Sonnet 화면·요금</td><td><span class="badge bad">구버전·폐기</span></td><td>모델 세대 교체</td><td>2026-12 현재 모델·요금 상이</td><td>현재 공식 요금표 확인 후 사용</td><td><a target="_blank" rel="noopener" href="https://llmpass.app/en/blog/claude-api-pricing">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>Image FX·나노바나나 분업</td><td><span class="badge warn">변동·주의</span></td><td>이름·가격 빠르게 변함</td><td>나노바나나 세대 교체, Flow 통합</td><td>도구명보다 합성/생성 역할로</td><td><a target="_blank" rel="noopener" href="https://www.datastudios.org/post/google-nano-banana-3-layer-editing-api-0-034-per-image">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>860px·135pt 고정 규격</td><td><span class="badge warn">변동·주의</span></td><td>채널 규격 우선</td><td>와디즈 스토리 가로 1024px 이하 안내</td><td>올릴 채널 규격 먼저 확인</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>와디즈 긴 상세페이지 공식</td><td><span class="badge warn">변동·주의</span></td><td>심사 기준 변동</td><td>AI 심사·AI 표기 등 추가</td><td>등록 화면 최신 가이드 확인</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-main-image-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>가치 사다리 무료→프리미엄</td><td><span class="badge ok">유효</span></td><td>구조는 유효</td><td>금액 예시는 강의 주장</td><td>무료 선시안→진단→맞춤 외주</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></details></section>
+<section id="tab-03" class="panel" role="tabpanel"><h2>03 메타광고</h2>
+<div class="card">
+<h3>이 자료가 뭔지 한눈에</h3>
+<p><b>한 줄로:</b> 메타광고의 뼈대는 <b>캠페인(목표) → 광고세트(타깃·송출 조건) → 광고(소재·카피·버튼)</b> 3단 구조입니다. 집행 전 자산 3종과 <b>픽셀·전환 API</b>로 측정을 세팅하고, <b>테스트 → 대장 콘텐츠 확보 → 복제·증액</b>을 반복합니다.</p>
+<div class="glance">
+ <div class="kv"><b>원본</b>우주보스 실시간특강 5회차 「Meta광고 최적화 실전 기법」 (57p 슬라이드, 2025-02 자료·통계 기준 2024-04)</div>
+ <div class="kv"><b>이 자료가 답하는 질문</b>“돈을 쓸 거면 어디에, 얼마나, 무엇을 보고 접나?”</div>
+ <div class="kv"><b>우리에게 어디에</b>스레드·블로그·상담으로 자체 유입을 검증한 뒤 소액 테스트</div>
+ <div class="kv"><b>읽는 법</b>예산·기준 수치는 강의 자료의 경험칙입니다. 광고 정책·기능은 2026-12 기준 팩트체크(아래 표)를 우선합니다.</div>
+</div>
+<div class="formula">캠페인(목표) → 광고세트(누구에게·어디서) → 광고(무엇을 보여줄까) → 측정(픽셀+전환 API) → 테스트 → 복제·증액</div>
+<h3>한눈에 3줄 결론</h3>
+<ul><li>캠페인→광고세트→광고 3단</li><li>픽셀만으로는 부족, 전환 API 병행</li><li>테스트→복제·증액은 작게 관찰하며</li></ul>
+<h3>지금 할 일 체크리스트</h3>
+<ul><li>☐ 자산 3종 점검</li><li>☐ 이벤트 수신 확인</li><li>☐ 중단 기준 사전 결정</li></ul>
+</div>
+
+<h3 class="sec-h">📖 핵심 내용 &amp; 실전 방법 <small>제목을 누르면 펼쳐집니다</small></h3>
+
+<details class="acc" open><summary>① 캠페인–광고세트–광고 3단 구조와 사전 세팅 3종 자산 <span class="tag">구조</span></summary>
+<div class="acc-body">
+<p>광고는 세 층으로 나눠 설계합니다. 쉽게 말하면 <b>캠페인=무슨 목적으로(시험 과목)</b>, <b>광고세트=누구에게 보여줄지(응시자)</b>, <b>광고=무엇을 보여줄지(문제지)</b>입니다.</p>
+<div class="grid">
+ <div class="mini"><h5>1. 캠페인 — 목표</h5><p>인지도 · 트래픽 · 참여 · 잠재고객 · 앱 홍보 · 판매. 목표 하나로 시작합니다.</p></div>
+ <div class="mini"><h5>2. 광고세트 — 타깃·조건</h5><p>위치·거주지, 연령·성별, 관심사, 언어, 노출 위치.</p></div>
+ <div class="mini"><h5>3. 광고 — 소재</h5><p>이미지·동영상·슬라이드, 카피, 행동유도(CTA) 버튼.</p></div>
+</div>
+<div class="example" data-label="타깃 연습 예시 3개 (강의 자료)">중년 대상 유튜브 강의 / 젊은 여성 대상 스니커즈 쇼핑몰 / 서울 성북구 비누공방 자격증반 → “누구에게 보여줄 것인가?”를 먼저 묻습니다.</div>
+<h4>집행 전 자산 3종</h4>
+<ol>
+<li><b>비즈니스관리자 계정</b> — 비즈니스·회사 단위 계정. 진입 주소 예: <code>business.facebook.com/overview</code>, 계정 생성 시 이름 띄어쓰기 주의·이메일 인증.</li>
+<li><b>광고계정</b> — 실제 집행용. 「비즈니스 설정 → 계정 → 광고 계정 → 추가」 경로.</li>
+<li><b>페이지</b> — 광고를 올려놓는 공간이자 <b>광고 신뢰도를 만드는 얼굴</b>. 브랜드명과 한 줄 소개가 크게 보여야 합니다. (강의 자료 커버 1640×624·프로필 400×400은 현재 규격 확인 필요)</li>
+</ol>
+<div class="we" data-label="왜 메타광고인가">강의 논리는 “페이스북은 예전 같지 않다”는 이미지와 별개로 <b>인스타그램을 포함한 도달 범위</b>가 여전히 크다는 것입니다. 자료의 사용자 수치는 2024-04 기준 강의 자료의 주장입니다.</div>
+</div></details>
+
+<details class="acc" open><summary>② 픽셀 vs 전환 API — 무엇이 다르고 왜 둘 다여야 하나 <span class="tag">측정</span></summary>
+<div class="acc-body">
+<div class="tw"><table><tr><th>구분</th><th>픽셀 (Pixel)</th><th>전환 API (Conversions API)</th></tr>
+<tr><td>쉬운 비유</td><td>웹사이트에서 손님의 발자국을 기록하는 <b>브라우저 쪽 CCTV</b></td><td>서버가 Meta에 직접 보내는 <b>정식 통보문</b></td></tr>
+<tr><td>어디서 기록하나</td><td>웹페이지 안에 넣는 코드 (기본은 <code>PageView</code> 전송)</td><td>우리 서버·쇼핑몰 시스템에서 직접 이벤트 전송</td></tr>
+<tr><td>무엇을 보내나</td><td>페이지 조회, 버튼 클릭 등 브라우저가 보는 행동</td><td>구매·상담 신청 같은 전환 이벤트</td></tr>
+<tr><td>약점</td><td>광고 차단·쿠키 제한·브라우저 정책에 취약</td><td>서버 구축과 개인정보 동의 근거 필요</td></tr>
+<tr><td>함께 쓸 때</td><td colspan="2">같은 이벤트 이름을 맞추고 <b>이벤트 ID로 중복 제거</b> — Meta는 픽셀 + 전환 API 병행을 권장합니다. (강의 자료에는 전환 API 설명이 없습니다)</td></tr>
+</table></div>
+<h4>픽셀로 나눌 수 있는 잠재고객 5단계</h4>
+<div class="flow"><span class="step">① 광고 보고 홈페이지 방문</span><span class="arrow">→</span><span class="step">② 무료 소책자·자료 받음</span><span class="arrow">→</span><span class="step">③ 장바구니 담음</span><span class="arrow">→</span><span class="step">④ 결제 버튼 눌렀지만 미구매</span><span class="arrow">→</span><span class="step">⑤ 실제 구매 완료</span></div>
+<p>이 단계별 모집단을 판매·전환 광고, 맞춤타깃, 유사타깃에 활용합니다.</p>
+<h4>설치와 벤치마킹</h4>
+<ul>
+<li>설치 예시: 아임웹 쇼핑몰, 워드프레스 계열은 헤더 스크립트 입력란에 픽셀 코드를 넣는 방식.</li>
+<li>소재 벤치마킹은 <b>Meta 광고 라이브러리</b>에서 국가·카테고리를 고르고 키워드 또는 광고주로 검색.</li>
+</ul>
+<div class="caution" data-label="개인정보·동의">방문자 데이터 수집 동의, 고객 명단 업로드 시 동의 근거, 맞춤타깃 최소 모수 확인이 필요합니다. 계정 비밀번호·토큰을 맡기는 구조는 만들지 않습니다.</div>
+</div></details>
+
+<details class="acc"><summary>③ 리타게팅·퍼널 설계 — 단계별로 다시 겨냥하기 <span class="tag">퍼널</span></summary>
+<div class="acc-body">
+<p><b>리타게팅(맞춤타깃)</b>은 픽셀·전환 API가 나눠 둔 사람에게 “그 단계에 맞는 말”로 다시 보여주는 것입니다. <b>퍼널</b>은 그 단계를 한 줄로 이어 놓은 지도입니다.</p>
+<div class="tw"><table><tr><th>퍼널 단계</th><th>고객 상태</th><th>다시 보여줄 메시지 예시</th></tr>
+<tr><td>인지</td><td>처음 보는 사람</td><td>통념 뒤집기·질문·짧은 장면 (도달 최대)</td></tr>
+<tr><td>관심</td><td>홈페이지 방문</td><td>차별점·증거 화면·제작 과정</td></tr>
+<tr><td>리드</td><td>무료 자료·진단 완료</td><td>실제 사례·후기·선시안 제안</td></tr>
+<tr><td>고민</td><td>장바구니·결제 시도 후 이탈</td><td>혜택 조건·FAQ·불안 해소·상담</td></tr>
+<tr><td>구매</td><td>결제 완료</td><td>사용 안내·후기 요청·다음 제품</td></tr>
+<tr><td>추천</td><td>만족한 고객</td><td>지인소개(팬덤링크)·재구매</td></tr>
+</table></div>
+<ul>
+<li><b>맞춤타깃</b> = 내가 모은 사람(픽셀·명단)에게 다시, <b>유사타깃</b> = 그들과 비슷한 사람에게.</li>
+<li>2025-01 상세 타깃 제외가 제거되고 관심사가 통합되어, 요즘은 <b>타깃을 넓게 두고 소재로 거르기</b> + 제외는 맞춤타깃으로 하는 쪽이 기본입니다.</li>
+<li>최소 모수·상세 타깃 제공 범위는 계정과 시점마다 다르니 광고관리자에서 직접 확인합니다.</li>
+</ul>
+</div></details>
+
+<details class="acc"><summary>④ 지표 보는 기준 — CTR·CPC·CPM·도달·빈도·결과당 비용 <span class="tag">지표</span></summary>
+<div class="acc-body">
+<div class="grid">
+ <div class="mini"><h5>CPC = 클릭 1번 값</h5><p>지출비용 ÷ 클릭수 · 낮을수록 좋음</p></div>
+ <div class="mini"><h5>CTR = 본 사람 중 누른 비율</h5><p>클릭수 ÷ 노출수 × 100 · 높을수록 좋음</p></div>
+ <div class="mini"><h5>CPM = 1,000번 보여준 값</h5><p>지출비용 ÷ 노출수 × 1,000 · 낮을수록 좋음</p></div>
+ <div class="mini"><h5>결과당 비용</h5><p>지출비용 ÷ 결과(전환) 수 · 목표별로 다름</p></div>
+ <div class="mini"><h5>빈도</h5><p>노출수 ÷ 도달수 · 같은 사람이 몇 번 봤나</p></div>
+ <div class="mini"><h5>도달·링크클릭</h5><p>많을수록 좋음</p></div>
+</div>
+<h4>강의 자료가 말한 “좋은 기준” — 절대 기준이 아닌 경험칙</h4>
+<div class="tw"><table><tr><th>지표</th><th>강의 자료 기준 (주장)</th><th>지금 쓰는 법</th></tr>
+<tr><td>CPC</td><td>100~300원이면 좋으나 상황에 따라 다름</td><td>스크린샷 실제 CPC는 700~2,500원대 — 자기 계정 기준선을 새로 잡기</td></tr>
+<tr><td>CTR</td><td>3%를 기준으로, 기간이 길어지면 낮아짐</td><td>소재끼리 상대 비교용으로 보기</td></tr>
+<tr><td>CPM</td><td>몇 천 원대면 좋음, 트래픽 광고는 낮고 전환 광고는 높음, 4~5만 원까지 오르기도</td><td>목표별로 따로 보기</td></tr>
+</table></div>
+<p><b>광고관리자 열 고정:</b> 도달수 · 노출 · 빈도 · 예산 · 지출금액 · 결과 · 결과당 비용 · 링크클릭 · CPC · CTR · CPM.</p>
+<h4>사례에서 나온 판단 규칙</h4>
+<ul>
+<li>트래픽 광고로 먼저 <b>반응 좋은 ‘대장 콘텐츠’ 1·2위</b>를 찾은 뒤 본 집행에 씁니다.</li>
+<li>도달 400~500에서 <b>CTR 1%대</b>라면 계속 돌려도 효율이 좋아지기 어렵습니다 — 오래 붙들지 않기 <small>(강의 자료의 주장)</small>.</li>
+<li>여러 번 테스트한 뒤 가장 좋은 <b>타깃 1개 + 콘텐츠 1개만 남기는 1:1:1 집중 세팅</b>.</li>
+<li><b>학습 단계:</b> 마지막 큰 수정 후 1주에 약 50결과(Meta 공식 안내). 강의의 “전환 모수 100개”는 그때 기준의 주장입니다. 큰 예산 변경은 학습을 다시 시작시킬 수 있습니다.</li>
+</ul>
+</div></details>
+
+<details class="acc"><summary>⑤ 테스트 매트릭스와 최적화 루프 — 기본형 vs 확장형 <span class="tag">실전</span></summary>
+<div class="acc-body">
+<div class="tw"><table><tr><th>구분</th><th>기본형 (강의 예시)</th><th>확장형 (강의 예시)</th></tr>
+<tr><td>일일 예산</td><td>2만 원</td><td>같은 2만 원을 4갈래로 나눔</td></tr>
+<tr><td>캠페인</td><td>전자책 판매 1개</td><td>같음</td></tr>
+<tr><td>광고세트</td><td>46~65세 · 블로그 타깃 1개</td><td>① 25~45 × 타깃 ② 46~65 × 타깃 ③ 25~45 × 무타겟 ④ 46~65 × 무타겟</td></tr>
+<tr><td>소재</td><td>이미지 1개 (가격 혜택·사은품·환불 보장처럼 구매 이유를 한 화면에 압축)</td><td>각 갈래에 서로 다른 소구점의 이미지·동영상</td></tr>
+</table></div>
+<p><b>핵심:</b> 처음부터 한 타깃·한 소재에 몰지 않고 <b>연령대 × 타깃 유무 × 소재 형식(소구점)</b>을 교차해 반응 차이를 봅니다. 단, 조합이 너무 많으면 학습이 분산되니 조합을 줄이고 소재 차이를 크게 둡니다.</p>
+<h4>최적화 프로세스</h4>
+<ol>
+<li><b>1차 세팅</b> — 트래픽 광고로 ‘대장 콘텐츠’ 찾기: 4개 광고세트에 이미지·동영상 배치 → 반응 상위 1·2위 선별.</li>
+<li><b>2차 세팅</b> — 트래픽(예: 일 2만 원)과 판매(예: 일 5만 원)를 함께 운영. 1차에서 반응 좋았던 구간과 상위 소재로 재구성 → 캠페인을 복제해 판매 목표로 전환.</li>
+<li><b>반복 루프</b> — 광고 콘텐츠 제작 → 테스트 → 킬러 콘텐츠 확보 → 캠페인 복제·금액 증액 → 광고 디벨롭.</li>
+</ol>
+<div class="caution" data-label="증액·중단 규칙">강의의 “성과가 나오면 20%씩 증액”은 공식 규칙이 아닙니다. 작게 올리고 며칠 관찰합니다. 초반 반응이 약한 소재의 <b>중단 기준</b>을 집행 전에 정합니다. 할인·환불 보장 문구는 개인속성 단정·기만 가격 금지 정책을 피해 사실·조건과 함께 씁니다.</div>
+</div></details>
+
+<details class="acc"><summary>⑥ 우리에게 — 광고 전 점검 &amp; 실행 순서 · 자동화 후보 <span class="tag">적용</span></summary>
+<div class="acc-body">
+<h4>광고 전 체크리스트</h4>
+<ul>
+<li>☐ 비즈니스관리자·광고계정·페이지 3종 자산과 이메일 인증 완료</li>
+<li>☐ 페이지 커버·프로필이 브랜드명과 한 줄 소개를 한눈에 보여줌</li>
+<li>☐ 픽셀 + 전환 API에서 핵심 이벤트 수신 확인 (같은 이벤트 중복 제거)</li>
+<li>☐ 캠페인 목표를 1차(트래픽 테스트)와 2차(판매·리드)로 나눔</li>
+<li>☐ 연령대·타깃 유무·소재 형식을 나눈 테스트 매트릭스 준비</li>
+<li>☐ 소재마다 소구점이 다르고 구매 이유가 한 화면에 압축됨</li>
+<li>☐ 도달·CTR·CPC·CPM·결과당 비용을 한 화면에서 보도록 열 고정</li>
+<li>☐ 초반 반응 약한 소재의 중단 기준·증액 폭을 사전에 정함</li>
+<li>☐ 광고 라이브러리로 경쟁 소재를 확인하고 차별점을 적음</li>
+</ul>
+<div class="we" data-label="우리 실행 순서 (적용 제안)">① 스레드·블로그·상담으로 <b>무료 유입에서 반응을 먼저 검증</b> → ② 픽셀·전환 API 이벤트 수신 점검 → ③ 작은 예산으로 트래픽 테스트 → ④ 반응 좋은 소재 1개로 리드·판매 캠페인 → ⑤ 작게 증액하며 며칠 관찰.</div>
+<h4>수강생·소상공인용 앱·자동화 후보 7개 (강의 정리에서)</h4>
+<ul>
+<li><b>A·무료 템플릿:</b> 광고 자산 세팅 체크리스트 / 소재·타깃 테스트 매트릭스 생성기 / 지표 계산기(CPC·CTR·CPM) / 벤치마킹 소재 수집 보드</li>
+<li><b>B·세팅 지원:</b> 픽셀·전환 이벤트 점검 도구 / 퍼널 오디언스 빌더 / 성과 지표 대시보드 프리셋 / 조기 중단·증액 알림 규칙</li>
+</ul>
+<p><small>주의: 자동 캠페인 생성·집행, 자동 중단·증액은 사람 승인 후에만. 계정 비밀번호·토큰을 받지 않는 구조.</small></p>
+</div></details>
+<details class="acc" open><summary>📊 기법별 실시간 팩트체크 판정 <span class="tag">확인일 2026-12-21</span></summary><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>03</td><td>캠페인→광고세트→광고 3단</td><td><span class="badge ok">유효</span></td><td>뼈대는 같다</td><td>목표·Advantage+ 통합 진행</td><td>목표 1개로 단순하게 시작</td><td><a target="_blank" rel="noopener" href="https://www.creahive.com/guides/meta-campaign-vs-ad-set-budget/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>픽셀 단독 설치</td><td><span class="badge warn">변동·주의</span></td><td>부족하다</td><td>Meta는 픽셀+전환 API 병행 권장</td><td>같은 이벤트를 양쪽+중복제거</td><td><a target="_blank" rel="noopener" href="https://kuraib.site/guides/meta-conversions-api">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>관심사 정밀 타깃·제외</td><td><span class="badge warn">변동·주의</span></td><td>많이 줄었다</td><td>2025 상세타깃 제외 제거·관심사 통합</td><td>넓게+소재로 거르기, 맞춤타깃 제외</td><td><a target="_blank" rel="noopener" href="https://powerads.group/hub/meta-detailed-targeting-exclusions-removed/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>CBO 예산 몰아주기</td><td><span class="badge warn">변동·주의</span></td><td>이름 바뀜</td><td>Advantage+ 캠페인 예산으로 개칭·기본값화</td><td>테스트는 광고세트 예산, 확장 시 캠페인 예산</td><td><a target="_blank" rel="noopener" href="https://adsap.ai/blog/abo-vs-cbo">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>연령×타깃×소재 테스트 매트릭스</td><td><span class="badge ok">유효</span></td><td>원리는 유효</td><td>조합 많으면 학습 분산</td><td>조합 줄이고 소재 차이 크게</td><td><a target="_blank" rel="noopener" href="https://ads.expert/guides/meta-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>CPC 100~300원·CTR 3% 기준</td><td><span class="badge warn">변동·주의</span></td><td>절대 기준 아님</td><td>업종·목표별 차이, 강의 스크린샷과도 차이</td><td>우리 계정 기준선 새로 잡기</td><td><a target="_blank" rel="noopener" href="https://ads.expert/guides/meta-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>전환 모수 100개 기준</td><td><span class="badge warn">변동·주의</span></td><td>공식 기준은 약 50/주</td><td>학습 단계: 마지막 큰 수정 후 1주 약 50결과</td><td>이벤트를 더 자주 일어나는 단계로</td><td><a target="_blank" rel="noopener" href="https://www.mockingbirdhouse.com/learning/campaign-structure/what-is-the-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>성과 나오면 20%씩 증액</td><td><span class="badge warn">변동·주의</span></td><td>공식 규칙 아님</td><td>큰 예산 변경은 학습 재시작 가능</td><td>작게 올리고 며칠 관찰</td><td><a target="_blank" rel="noopener" href="https://www.mintec.co/blog/meta-learning-phase-kill-or-keep/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>할인·환불보장 소재</td><td><span class="badge warn">변동·주의</span></td><td>표현 심사 주의</td><td>개인속성 단정·기만 가격 금지</td><td>혜택은 사실·조건과 함께</td><td><a target="_blank" rel="noopener" href="https://powerads.group/hub/personal-attributes-policy/">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></details></section>
+<section id="tab-04" class="panel" role="tabpanel"><h2>04 스레드 강의</h2>
+<div class="card">
+<h3>이 자료가 뭔지 한눈에</h3>
+<p><b>한 줄로:</b> 유튜브 「쓰레드강의 1기」 1·2회차 원자료입니다. “잘 쓴 글보다 <b>반응이 붙는 글</b>이 터진다”는 전제로, 벤치마킹 계정에서 <b>패턴을 수집 → 내 타깃에 맞게 치환</b>하고, 프로필·링크·CTA로 전환을 받는 법을 다룹니다. 01 플레이북의 원자료 격입니다.</p>
+<div class="glance">
+ <div class="kv"><b>원본</b>유튜브 「쓰레드강의 1기」 1회차(2:26:05)·2회차(2:12:41) 자동 자막 인쇄본. 3회차는 링크 404로 제외</div>
+ <div class="kv"><b>이 자료가 답하는 질문</b>“무엇이 터지는가? 패턴을 어떻게 모아 내 것으로 바꾸나?”</div>
+ <div class="kv"><b>우리에게 어디에</b>후크 소재 발굴, 콘텐츠 유형, 패턴 보드. 정책·알고리즘 단정은 팩트체크 후에만 규칙화</div>
+ <div class="kv"><b>읽는 법</b>자동 자막 오인식이 많고, 모든 알고리즘·정책 단정은 <b>강의 자료의 주장</b>입니다.</div>
+</div>
+<div class="formula">조회수(가벼운 공감·반전) → 팔로워·신뢰(문제해결·경험공유·스토리텔링) → 전환(프로필·링크·CTA)</div>
+<h3>한눈에 3줄 결론</h3>
+<ul><li>패턴 수집·치환이 출발점</li><li>프로필과 링크가 전환을 받친다</li><li>정책 단정은 팩트체크 후에만 규칙화</li></ul>
+<h3>지금 할 일 체크리스트</h3>
+<ul><li>☐ 벤치마킹 5계정</li><li>☐ 주제 태그 1개</li><li>☐ 자동 댓글·크롤링 금지</li></ul>
+</div>
+
+<h3 class="sec-h">📖 핵심 내용 &amp; 실전 방법 <small>제목을 누르면 펼쳐집니다</small></h3>
+
+<details class="acc" open><summary>① 핵심 주장 한눈에 &amp; “조회수·팔로워·매출은 따로 본다” <span class="tag">원칙</span></summary>
+<div class="acc-body">
+<p>강의는 스레드를 <b>3층</b>으로 봅니다. ① 가벼운 공감·반전으로 <b>조회수</b>를 만들고 → ② 문제해결·경험공유·스토리텔링으로 <b>팔로워와 신뢰</b>를 쌓은 뒤 → ③ 프로필·링크·CTA로 <b>전환</b>을 받습니다. 조회수만으로 성공을 판단하지 말고 팔로워 증가, 매출 전환을 구분해 기록합니다.</p>
+<div class="tw"><table><tr><th>강의의 단정 (전부 강의 자료의 주장)</th><th>지금 판단</th><th>우리 운영</th></tr>
+<tr><td>스레드 계정은 폰으로 만들어야 하고 PC로 만들면 잠긴다</td><td><span class="badge warn">공식 근거 확인 불가</span></td><td>공식 가입 경로·폰 인증 보수적으로</td></tr>
+<tr><td>본문 링크는 도달을 죽인다 — 링크는 댓글로</td><td><span class="badge warn">절대 규칙 아님</span></td><td>본문 가치 + 댓글·프로필 병행</td></tr>
+<tr><td>게시물을 삭제하면 도달이 급락한다</td><td><span class="badge warn">공식 근거 확인 불가</span></td><td>삭제보다 보관·수정 우선(보수안)</td></tr>
+<tr><td>짧고 가볍게, 텀을 두고, 하루 3개 이상</td><td><span class="badge warn">빈도 가중치 비공개</span></td><td>우리는 하루 2편 유지</td></tr>
+<tr><td>초기 댓글 관계망이 첫 반응을 만든다</td><td><span class="badge warn">경험 주장</span></td><td>타깃 사장님 글에 진심 댓글</td></tr>
+<tr><td>해시태그는 쓰지 말고 주제 설정을 쓴다</td><td><span class="badge warn">주제 태그 1개는 권장</span></td><td>주제 태그 1개만 정확히</td></tr>
+<tr><td>자동 게시·자동 댓글·크롤링은 쓰지 않는다</td><td><span class="badge bad">자동 수집·자작 댓글 금지</span></td><td>수동 링크 저장, 게시는 사람이</td></tr>
+</table></div>
+<div class="we" data-label="지표 읽기">반전형·어그로형은 <b>조회수</b>를, 정보성·스토리텔링형은 <b>팔로워</b>를 늘린다고 구분합니다. 터짐 기준은 대략 천~몇천 단위 반응, 만 단위 조회부터 도달이 나간다고 봅니다 <small>(강의 자료의 주장)</small>.</div>
+</div></details>
+
+<details class="acc" open><summary>② 패턴 수집·치환 방법 — “왜 터졌는지”부터 분해 <span class="tag">핵심 기술</span></summary>
+<div class="acc-body">
+<ol>
+<li><b>벤치마킹 계정 5개 정하기.</b> 1개만 보면 특정인 스타일에 갇힙니다. 동종 업종·품목 키워드로 스레드 안에서 검색(예: 입주청소, 소고기). 우선순위는 ① 내 인접 영역 계정(운영 전략 파악) → ② 콘텐츠 스타일이 맞는 타 계통 계정(확장). 최근 2~3개월 안에 터진 패턴 위주로.</li>
+<li><b>작성자 팔로워 수부터 확인.</b> 콘텐츠만 보지 말고 팔로워 수를 눌러 “팔로워가 많아서 터진 것”인지 “패턴 때문에 터진 것”인지 구분합니다. (팔로워 9.9만 계정의 방식을 팔로워 990 계정이 그대로 따라 하면 안 됩니다)</li>
+<li><b>패턴을 링크로 수집·저장.</b> 터진 글의 링크에 패턴 태그(공신력·큐레이션·스포일러·공감·오지라퍼·반전·비교·질문·경험공유·문제해결)를 붙여 표 하나에 모읍니다. <b>자동 크롤링이 아니라 수동 저장만</b> 합니다.</li>
+<li><b>내 타깃에 맞게 치환.</b> “내 타깃(예: 동네 음식점 사장님)에 맞게 바꿔줘” 식으로 변환하되, <b>링크·고유명사·예시·숫자는 반드시 교체</b>하고 문장을 그대로 복제하지 않습니다.</li>
+<li><b>반말체는 2단계로.</b> 1차 변환 후 “아래 글 패턴과 유사하게 한 번 더 바꿔줘”로 톤을 맞춥니다. 사람이 키워드 선정과 최종 검수를 합니다 — AI가 처음부터 끝까지 하지 않습니다.</li>
+</ol>
+<div class="caution" data-label="금지선">자동 게시, 대량 댓글·DM, 자동 맞팔, 부계정 자작 댓글, 타인 콘텐츠·댓글·이메일 크롤링 수집. 강의도 계정 잠김·저격 위험을 경고했고, 약관·개인정보·저작권과 충돌합니다. 벤치마킹은 <b>링크 저장과 구조 참고까지만</b>, 문장 복제와 출처 은폐는 하지 않습니다.</div>
+<div class="we" data-label="우리 방식">구조만 배우고 소재는 우리 화면·질문·데모로 교체합니다. 댓글은 <b>복붙이 아니라</b> 타깃 사장님 글에 진심으로 한 줄씩.</div>
+</div></details>
+
+<details class="acc"><summary>③ 터지는 콘텐츠 패턴 사전 12종 <span class="tag">패턴</span></summary>
+<div class="acc-body">
+<div class="tw"><table><tr><th>패턴</th><th>무슨 원리인가</th><th>강의 속 사례 (강의 자료의 주장)</th><th>우리 적용 (안전한 번역)</th></tr>
+<tr><td>공신력</td><td>큰 기업·유명인과의 연결(납품·경험·사진)에 사람이 반응</td><td>대기업 납품 이력, 유명 강연자와 사진+태그</td><td>선시안·데모·실제 제작 과정 화면</td></tr>
+<tr><td>장터</td><td>팔로워 있는 사람이 “댓글에 홍보해” 판을 열어 주는 글</td><td>올린 사람·댓글 단 사람 모두에게 유리해 반응</td><td>쓰지 않음 (대안: 진심 댓글)</td></tr>
+<tr><td>욕세권·논쟁</td><td>동조 댓글과 훈수·불편러 댓글이 붙어 싸우면 대박</td><td>싸이 마케팅 글 약 7.6만 조회, 3일 팔로우 500~600 증가</td><td>논쟁 유도 대신 사장님 선택형 질문</td></tr>
+<tr><td>프로필 이미지</td><td>실물 사진이 일러스트보다 잘 터진다는 주장</td><td>젊은 여성 프로필이 유리하다는 주장은 성별·연령 단정이라 재검증 대상</td><td>실제 얼굴·브랜드 로고를 일관되게</td></tr>
+<tr><td>큐레이션</td><td>1·2·3·4·5 나열. 정보 TOP5형 / 특정인 지칭형 2종</td><td>큐레이션 글 19만 조회</td><td>“사장님 질문 TOP5” 같은 우리 목록</td></tr>
+<tr><td>스포일러</td><td>텍스트를 가려 궁금증·찔림으로 클릭·반응 유발</td><td>짧은 소신 발언과 결합, 1,400·2,500 조회</td><td>핵심 반전에만 제한적으로, 남발 금지</td></tr>
+<tr><td>공감형(타겟 좁히기)</td><td>생활 공감 + 타겟 한정을 결합</td><td>육아 글을 “워킹맘”으로, “사업하는 아빠”로 좁혀 직장인 아빠는 제외</td><td>“동네 음식점 사장님”처럼 좁히기</td></tr>
+<tr><td>오지라퍼 유도</td><td>조언을 구하는 척하면 훈수 좋아하는 사람이 몰림</td><td>본인이 몰라서 묻는 게 아니라는 전제</td><td>질문형 글, 단 실제 궁금증으로</td></tr>
+<tr><td>자료·프롬프트 댓글 미끼</td><td>본문은 짧은 후킹, 실제 자료는 댓글에</td><td>본문에 넣은 글은 약 1,000 조회에 그쳤다는 아쉬움 사례</td><td>유료 자료 링크는 프로필·고정 댓글</td></tr>
+<tr><td>부러움·자랑/성과</td><td>성과 자랑, 성과가 없으면 준비 과정을 연재</td><td>멤버십 모임 글 약 1만 조회</td><td>“30일 기록” 연재</td></tr>
+<tr><td>오프라인 도움·무료 혜택</td><td>“손님 안 오는데 도와줘”, “스레드 보고 오면 커피 한 잔”</td><td>온 손님을 잘 못 챙기면 부정 후기로 파멸, 보은까지 이어가면 더 터짐</td><td>실제 제공 가능한 것만, 조건·원가 확인</td></tr>
+<tr><td>투표·선택 요청</td><td>둘 중 뭐가 메인인지 골라 달라는 글</td><td>웨딩 스냅 사례: 프로필 한 줄 소개·링크가 없어 문의를 놓침</td><td>“첫 버튼은 전화인가요, 신청인가요?”</td></tr>
+</table></div>
+<p><small>그 밖에 짧은 생활 콘텐츠(신경 안 쓴 짧은 글이 잘 터짐, 누수 사진 글 2.5만 조회), 소통형·정보형·재미형·공감형·불구경형·부러움형 분류. 불구경형은 계정은 커도 수익화가 어렵다고 경고합니다. 목적(브랜딩 / 오프라인 사업 운영 / 빌드업)을 먼저 정해야 합니다.</small></p>
+</div></details>
+
+<details class="acc"><summary>④ 콘텐츠 유형 9종 + 후킹·밸류·CTA 문장 구조 <span class="tag">글쓰기</span></summary>
+<div class="acc-body">
+<p>강의 자막에서 “HVC”로 들리는 구조 — <b>후킹(Hook) → 밸류(Value·핵심 정보) → CTA(행동 유도)</b>입니다.</p>
+<div class="tw"><table><tr><th>유형</th><th>요지</th><th>주의</th></tr>
+<tr><td>문제해결·전문가형</td><td>고객이 겪는 어려움을 제시하고 해결책을 준다. 잘못 알고 있는 지식을 건드리는 방식이 효과적</td><td>자주 쓰면 훈계조·자기 과시로 보여 다른 유형과 섞기</td></tr>
+<tr><td>큐레이션형</td><td>1·2·3·4·5 번호로 정보를 정리</td><td>GPT 티가 나도록 남발하면 신뢰 하락</td></tr>
+<tr><td>경험공유형</td><td>오늘 있었던 일, 실패·돌발 상황 공유로 공감·신뢰</td><td>불평만 반복하지 말고 인사이트를 담기</td></tr>
+<tr><td>공감형</td><td>많은 사람이 겪지만 말로 정리하지 않은 불편·습관</td><td>회사 생활 글 하루 만에 팔로워 100명+ 사례</td></tr>
+<tr><td>비교·대조형</td><td>A와 B의 차이를 묻거나 균형이 맞지 않는 대상을 비교해 댓글 유도</td><td>악플·반박이 달리기 시작하면 퍼지기 시작하는 신호로 해석</td></tr>
+<tr><td>반전·호기심 유발형</td><td>전문가처럼 보이지만 무료 버전을 쓴다는 식으로 통념을 깬다</td><td>조회수에 강하지만 다음 콘텐츠에 더 강한 자극을 요구</td></tr>
+<tr><td>질문·오지라퍼 유도형</td><td>주변 사람이 조언하고 싶어지는 질문</td><td>초코빵 질문 글 6.9만 조회 사례. 후킹 질문은 본인이 찔리는 질문이어야 공감</td></tr>
+<tr><td>소신발언·연결 요청형</td><td>“소신발언” 형태, 특정 사람들에게 자신을 연결해 달라는 요청</td><td>구체적 작성 공식은 자막에 충분히 남아 있지 않음(확인 불가)</td></tr>
+<tr><td>시리즈형</td><td>전직 직업·전문성을 앞세운 반복 시리즈</td><td>운영자의 페르소나·장점을 반복 각인</td></tr>
+</table></div>
+<h4>후킹 → 밸류 → CTA 작성법</h4>
+<ul>
+<li><b>후킹:</b> “조회수는 나오는데 매출이 없는 이유”처럼 <b>독자가 찔리는 질문</b>. 간결하게, 숫자와 시각화를 활용.</li>
+<li><b>밸류:</b> 실제로 줄 핵심 정보를 정하고 숫자를 많이 쓰며 <b>500자 이하</b>로 압축합니다. 맥락과 핵심이 없으면 읽기 어려운 글이 됩니다.</li>
+<li><b>CTA:</b> 댓글 의견 묻기, 자료 제공, 프로필 링크 클릭, 고정 댓글에 링크. 프로필 링크 유도는 길게 설명하지 않고 짧고 무심하게 던지는 톤. CTA 문구를 미리 모아 두고 기분 나쁘지 않게 판매로 연결합니다.</li>
+</ul>
+<div class="example" data-label="후크 문장 예시 (우리 톤으로 바꾼 예)">· “팔로워가 100명도 안 되는데 예약이 더 많은 가게, 이유는 첫 화면에 있었습니다.”
+· “리뷰 100개보다 ‘친구가 데려온 손님’ 1명이 큰 이유.”
+· “첫 버튼은 전화인가요, 신청인가요? 그 하나로 문의율이 갈립니다.”</div>
+<div class="caution" data-label="주의">링크로 이동한 콘텐츠가 낚시로 느껴지면 팔로워가 빠르게 빠집니다. 실제 가치가 있어야 합니다. 지나친 어그로는 다음 콘텐츠에서 더 강한 자극을 요구하므로 가벼운 글과 정보성 글을 섞습니다.</div>
+</div></details>
+
+<details class="acc"><summary>⑤ 스토리텔링·시리즈물 &amp; 프로필·링크(리틀리) 세팅 <span class="tag">전환</span></summary>
+<div class="acc-body">
+<h4>스토리텔링·시리즈물</h4>
+<ul>
+<li>스토리텔링은 팔로워 증가에 특히 효과적 <small>(강의 자료의 주장)</small>. 문제 상황이 발생한 지점에서 글을 끊으면 다음 편이 궁금해집니다.</li>
+<li>한 편이 반응을 얻으면 2~5편까지 이어가므로 <b>연속성을 설계</b>합니다. 편 사이 간격은 2~3일이 괜찮고 1~2주 이상은 좋지 않습니다.</li>
+<li>한 사람이 계속 써야 문체와 연속성이 유지됩니다. (직원 여러 명이 번갈아 쓰면 티가 남)</li>
+<li>성장 과정을 시리즈로: 마감까지 남은 기간·일차별 목표 공개, 초기 수강생이 적은 가게의 중간 과정 공개 등.</li>
+</ul>
+<h4>프로필 — “뭐 하는 사람 + 숫자 성과”</h4>
+<ul>
+<li>공통점 2가지: ① <b>뭐 하는 사람인지 명확</b> ② <b>숫자로 성과</b>. 이게 없으면 팔로우가 안 들어옵니다.</li>
+<li>만드는 법: 과거 이력을 끌어올려 어필 포인트 3~4개만 추리고, 벤치마킹 프로필 3~4개를 분석해 GPT로 초안을 뽑습니다. (성과 숫자는 실제 수치만)</li>
+<li>프로필 사진·문구가 없으면 사업 신뢰가 형성되지 않습니다. 자기소개 글은 기본 콘텐츠가 깔리기 전에 쓰면 전환되지 않습니다.</li>
+</ul>
+<h4>리틀리·링크인바이오 — 링크 순서</h4>
+<div class="flow"><span class="step">① 무료 자료(없으면 1:1 무료 상담)</span><span class="arrow">→</span><span class="step">② 차별점·소개</span><span class="arrow">→</span><span class="step">③ 고객 후기</span><span class="arrow">→</span><span class="step">④ 저가 → 판매 링크</span></div>
+<p>유료 결제 링크를 맨 위에 바로 거는 방식은 좋지 않습니다. 전화번호 노출은 사람들이 전화 자체를 싫어해 비효율적 — 카톡 채널로. 후기가 없으면 기다리지 말고 무료 제공 등으로 빨리 만들어야 한다는 주장도 있습니다.</p>
+<div class="tw"><table><tr><th>항목</th><th>강의 자료의 주장</th><th>2026-12 기준</th></tr>
+<tr><td>해시태그</td><td>인스타식 10개 붙이기 금지</td><td>주제 태그 1개(50자)는 권장, 해시태그 여러 개는 변동·주의</td></tr>
+<tr><td>계정 태그(멘션)</td><td>알림 반복으로 도달에 도움, 남발하면 차단</td><td>알림·노출 로직은 재검증 대상</td></tr>
+<tr><td>사진·영상</td><td>중요성은 크지 않고 텍스트만도 가능</td><td>피드 개편마다 달라짐</td></tr>
+<tr><td>인스타 영상 재활용</td><td>스팸처럼 보여 반응이 안 나온다</td><td>재활용 정책 확인</td></tr>
+</table></div>
+</div></details>
+
+<details class="acc"><summary>⑥ AI 프롬프트 활용 &amp; 자동화 금지선 <span class="tag">도구</span></summary>
+<div class="acc-body">
+<h4>강의가 쓰는 AI 활용 4가지</h4>
+<ol>
+<li><b>긴 글 축약</b> — 블로그식 긴 글을 가독성 있게 줄여 짧게. 긴 글은 GPT로 줄여 핵심만 남긴 뒤 올린다고 말합니다.</li>
+<li><b>프로필 생성</b> — 벤치마킹 프로필 3~4개 + 자기 지역·타깃·경력·강점 → 스레드 프로필 초안.</li>
+<li><b>유형별 콘텐츠 생성</b> — 문제해결형·경험공유형·대조비교형·반전형 각각 요청. 글자 수 제한·가독성 조건을 넣고, 자기 카테고리 예시 콘텐츠 5~10개로 어투를 학습시킨 뒤 생성.</li>
+<li><b>벤치마킹 콘텐츠 변환</b> — 잘 터진 글을 주제별로 구분해 자기 업종·고객층에 맞게 변환.</li>
+</ol>
+<p><b>GPT 프로젝트 기능:</b> 콘텐츠 전용 공간에 기존 콘텐츠와 패턴을 쌓아 매번 다시 학습시키지 않게 쓰는 방법이 소개됩니다. (도구 기능은 현재 문서 확인)</p>
+<div class="caution" data-label="강의도 반대한 자동화 — 우리는 쓰지 않습니다">· <b>크롤링 수집 프로그램</b> — 부계정 로그인, 설치 시 백신 경고 무시·관리자 권한 실행 안내까지 등장하지만, 약관·보안·개인정보 위험이 커서 쓰지 않습니다. 수집은 <b>링크 수동 저장·구조 메모만</b>.<br>· <b>자동 게시·매크로</b> — 강의자는 반응도·활동 트래픽 평가 때문에 터지기 어렵다고 주장하며 반대합니다.<br>· <b>자동 댓글·자동 맞팔</b> — 계정 잠김 위험.<br>· <b>부계정 자작 댓글</b> — 들키면 저격·신상 공개로 번질 수 있는 기만 행위. 실제 관계 댓글만.<br>· <b>타인 글 문장 복제</b> — 링크·고유 표현을 교체하고 구조만 참고.</div>
+</div></details>
+
+<details class="acc"><summary>⑦ 초기 운영·성장 전략 &amp; 우리 운영 번역 <span class="tag">운영</span></summary>
+<div class="acc-body">
+<ul>
+<li><b>게시 빈도:</b> 강의 기본 미션은 하루 3개(잘하는 계정은 7~10개, 3만~5만 팔로워 계정은 10~20개라는 주장). 우리는 지속 가능한 <b>하루 2편</b>을 유지하며 후크 유형을 검증합니다.</li>
+<li><b>간격·시간대:</b> 5분 간격 몰아 올리기 금지, 텀을 둘 것. 반응 잘 터지는 시간대는 크게 상관없다고 말합니다.</li>
+<li><b>댓글·관계성:</b> 스레드는 답방·관계 형성이 필요. 잘 나오는 사람의 댓글을 노리고(본 글 10만 조회면 댓글도 1만 이상 조회될 수 있다는 주장), 초반 댓글은 사회적 증거 역할을 합니다.</li>
+<li><b>팔로우:</b> 벤치마킹 계정에 댓글 단 사람, 인기 게시물에 반응한 사람 위주로. 불특정 다수·맞팔 일괄은 비권장, 너무 빨리 많이 팔로우하면 기능 일시 정지 위험.</li>
+<li><b>주제 범위:</b> 주제 하나에만 몰면 소재가 고갈되므로 2~3개, 많으면 3~4개로.</li>
+<li><b>지역 업종 적용:</b> 카페·요가원·헬스장·미용실 등은 좋은 곳을 찾기 어렵고 리뷰를 믿기 어려운 업종이라, 실제 운영 포인트·비포·애프터를 반복해서 보여주는 콘텐츠가 반응을 얻을 수 있습니다.</li>
+<li><b>기대치:</b> 조회수는 쉽게 터져도 팔로우는 별개. 한 달 0→1,000명이면 선방이라는 것이 강의 자료의 주장입니다.</li>
+</ul>
+<div class="we" data-label="수강생·소상공인용 앱·자동화 후보 8개 (자동 게시·크롤링·자작 댓글은 제외)">벤치마킹 패턴 보드(수동 링크 저장) · 후크·콘텐츠 유형 생성기 · 스레드 톤 변환기 · 스토리 시리즈 플래너 · 프로필·리틀리 점검기 · 댓글·키워드 반응 추적(수동 입력) · 1일 캘린더(우리 기준 하루 2편) · AI 프롬프트·CTA 템플릿 라이브러리</div>
+</div></details>
+<details class="acc" open><summary>📊 기법별 실시간 팩트체크 판정 <span class="tag">확인일 2026-12-21</span></summary><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>04</td><td>PC로 계정 만들면 무조건 잠김</td><td><span class="badge warn">변동·주의</span></td><td>공식 근거 확인 불가</td><td>공식 도움말에서 해당 규칙 확인 못 함</td><td>공식 가입 경로·폰 인증 보수적으로</td><td><a target="_blank" rel="noopener" href="https://ai.ud.hk/ripple/blog/en/threads-business-account.html">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>링크는 댓글로만</td><td><span class="badge warn">변동·주의</span></td><td>절대 규칙 아님</td><td>링크 하향 부인, 게시물 링크 최대 5개(API)</td><td>본문 가치+댓글/프로필 병행</td><td><a target="_blank" rel="noopener" href="https://postrooster.com/blog/threads-post-limits">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>게시물 삭제하면 도달 급락</td><td><span class="badge warn">변동·주의</span></td><td>공식 근거 확인 불가</td><td>삭제 페널티 공식 안내 확인 못 함</td><td>삭제보다 보관·수정 우선은 보수안</td><td><a target="_blank" rel="noopener" href="https://postinstantly.com/guides/threads-algorithm">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>해시태그 쓰지 마라</td><td><span class="badge warn">변동·주의</span></td><td>주제 태그 1개는 권장</td><td>주제 태그 글 조회수 우세 Meta 내부자료</td><td>주제 1개만 정확히</td><td><a target="_blank" rel="noopener" href="https://www.threadgehog.com/answers/threads-topic-tags">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>예약·자동 게시 무의미</td><td><span class="badge warn">변동·주의</span></td><td>공식 예약 생김</td><td>2025-01 앱 예약 게시 도입</td><td>공식 예약은 사용, 자동 댓글은 금지</td><td><a target="_blank" rel="noopener" href="https://skedsocial.com/blog/schedule-threads-posts">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>크롤링 수집 프로그램</td><td><span class="badge bad">구버전·폐기</span></td><td>쓰면 안 된다</td><td>자동 수집·스크래핑 약관 금지</td><td>링크 수동 저장·구조 메모만</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>부계정 자작 댓글</td><td><span class="badge bad">구버전·폐기</span></td><td>기만 행위</td><td>가짜 참여·반응 교환 금지</td><td>실제 관계 댓글만</td><td><a target="_blank" rel="noopener" href="https://notanai.co/guides/called-a-bot-on-threads">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>하루 3개·짧게·텀 두고</td><td><span class="badge warn">변동·주의</span></td><td>지속 가능성이 핵심</td><td>빈도 가중치 비공개</td><td>우리 운영은 하루 2편 유지</td><td><a target="_blank" rel="noopener" href="https://postify.tech/blog/threads-algorithm-2027">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>프로필 링크 도구(리틀리 등)</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>프로필 링크 5개로 자체 해결 가능</td><td>진단·데모·카톡 3개 우선</td><td><a target="_blank" rel="noopener" href="https://www.thecontentpilotai.com/specs/threads">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></details></section>
+<section id="tab-05" class="panel" role="tabpanel"><h2>05 가나수 문서 32종</h2>
+<div class="card">
+<h3>이 자료가 뭔지 한눈에</h3>
+<p><b>한 줄로:</b> “AI로 <b>사연·드라마 원고</b>를 찍어내고, AI 이미지·음성으로 <b>얼굴 없는 유튜브 영상</b>을 만들어 광고 수익을 노리는” 유료 강의 자료 32종을 정리한 것입니다. 뼈대(시놉시스)와 본문 원고를 다른 AI로 나누고 파트 수·글자 수를 강제하는 <b>제작 노하우</b>는 배울 구조가 있지만, 모델명·도구는 이미 구세대이고 <b>“벤치마킹 변주·양산”이라는 전제 자체가 2026년 유튜브 정책과 정면으로 충돌</b>합니다.</p>
+<div class="glance">
+ <div class="kv"><b>원본</b>가나수(GANASU STUDIO) 유료 강의 자료 32종 — 프롬프트 번들·전자책·이미지형 PDF 가이드북 (2023~2025년 제작)</div>
+ <div class="kv"><b>읽은 범위</b>29종 판독(텍스트 20종 · 이미지형 PDF 5종 164p 비전 판독), <b>잠긴 3종</b>(#09·#22·#28)은 해제 시도 없이 그대로 둠</div>
+ <div class="kv"><b>이 자료가 답하는 질문</b>“AI로 사연 채널을 만들면 무엇을, 어떤 규격으로, 어떤 도구로 만드는가?”</div>
+ <div class="kv"><b>우리에게 어디에</b>① 원고 제작 공식을 <b>오리지널 소재용</b> 미니앱·자동화로 구현 ② “하면 안 되는 선”까지 가르치는 <b>정책 가드레일 상품</b>의 근거</div>
+</div>
+<div class="caution" data-label="저작권·수익 수치">원본은 저작권 표시가 있는 유료 자료입니다. 프롬프트·발음사전 목록·썸네일 제목 50개를 그대로 복제해 공급·재판매하지 않고, <b>구조·공식만 우리 말로 새로</b> 만듭니다. 월 수익 수치는 전부 “자료의 주장”이며 검증된 사실이 아닙니다.</div>
+<h3>한눈에 3줄 결론</h3>
+<ul><li>뼈대(시놉시스)와 본문 원고를 다른 AI로 분리, 글자 수·파트 수를 강제</li><li>썸네일은 [약자 주인공]+[무시]+[숨은 반전]+[결말 생략] 패턴</li><li>모델·도구·정책은 절반 이상 바뀜 — 양산 전제는 폐기, 구조만 오리지널 소재에</li></ul>
+<h3>지금 할 일 체크리스트</h3>
+<ul><li>☐ 낡은 모델명·도구명·무료 조건 표시해 두기</li><li>☐ 정책 가드레일 카드·YPP 체크카드 초안</li><li>☐ 수강생 중 사연·드라마 채널 수요 규모 확인</li></ul>
+</div>
+
+<h3 class="sec-h">📖 핵심 내용 &amp; 실전 방법 <small>제목을 누르면 펼쳐집니다</small></h3>
+
+<details class="acc" open><summary>① 한눈에 — 3가지 채널 모델 &amp; 제작 9단계 <span class="tag">전체 그림</span></summary>
+<div class="acc-body">
+<p>한 묶음 안에 서로 다른 모델 3개가 섞여 있습니다. 먼저 구분해야 합니다.</p>
+<div class="grid">
+ <div class="mini"><h5>1. AI 사연 창작형 (자료의 중심)</h5><p>AI가 쓴 가족 갈등·막장 드라마·해외 감동 사연을 AI 음성으로 읽어 주는 롱폼 채널. 시청층은 60대 이상으로 잡습니다.<br><small>#01·05·07·10·12·21·29·31</small></p></div>
+ <div class="mini"><h5>2. 실제 드라마 클립 리뷰형</h5><p>방송 드라마 장면을 편집해 올리는 채널. 스타 얼굴 썸네일과 저작권 통과 기법이 핵심이라고 주장하지만 기법 실내용은 무료판에서 생략.<br><small>#14</small></p></div>
+ <div class="mini"><h5>3. 얼굴 없는 정보·사연형 (2023년판)</h5><p>건강·명언·복지 등 주제를 배경영상 + AI 음성으로 만드는 입문형.<br><small>#04</small></p></div>
+</div>
+<h4>중심 모델(AI 사연 창작형) 제작 9단계</h4>
+<div class="tw"><table><tr><th>단계</th><th>하는 일</th><th>근거</th></tr>
+<tr><td>1. 채널 개설</td><td>본인 명의 구글 계정 → 브랜드 계정 채널 → 스튜디오 맞춤설정·설정(국가·키워드·아동용 여부·업로드 기본값·권한·댓글 차단 단어)</td><td>#23</td></tr>
+<tr><td>2. 소재 찾기</td><td>잘되는 영상의 썸네일 캡처·원고 복사(#01), 뉴스·이슈(#29), AI에게 아이디어 3개 받기(#10)</td><td>#01·10·29</td></tr>
+<tr><td>3. 뼈대 만들기</td><td>시놉시스(줄거리 뼈대)를 8파트 또는 10부로. 반전은 중반에, 감정선은 분노 → 통쾌함</td><td>#01·05·10</td></tr>
+<tr><td>4. 원고 쓰기</td><td>파트당 3,000~4,000자, 총 2만~3.2만 자. 도입은 3인칭으로 반전 예고, 본문은 1인칭, 구독 유도 멘트</td><td>#01·12·31</td></tr>
+<tr><td>5. 이미지 만들기</td><td>장면마다 영문 프롬프트 → 실사풍 이미지. 정면 응시 금지, 현재 배경 고정</td><td>#02·03·25</td></tr>
+<tr><td>6. 영상·음성 합치기</td><td>브루(VREW)에서 원고를 씬으로 나누고 씬마다 이미지를 입혀 AI 음성으로. 발음사전 103개 등록</td><td>#16·17</td></tr>
+<tr><td>7. 썸네일 문구</td><td>조회수 높았던 제목 50개의 패턴을 분석해 내 이야기에 맞는 2줄 문구 10안</td><td>#18·19</td></tr>
+<tr><td>8. 수익화</td><td>구독자·시청시간 조건 충족 → 수익창출 신청 → 약관 동의 → 애드센스 본인인증·PIN·세금정보·계좌 → 매달 지급</td><td>#20</td></tr>
+<tr><td>9. 문제 대응</td><td>저작권 경고, 재사용 콘텐츠 수익 정지, 가이드 위반 폐쇄 → 항소 영상·반론 통지·이의제기</td><td>#24</td></tr>
+</table></div>
+<div class="caution" data-label="수익 주장은 전부 ‘자료의 주장’">#14 월 600만~3,000만 원 · #07 최대 월 1억 2천만 원 · #04 하루 1시간으로 월 100만 원. 전부 스크린샷 제시형 주장이며, #07의 최대 수익 화면은 <b>여러 채널 금액을 합산한 정황</b>이 드러납니다. #04 저자는 수익 나던 채널이 저작권 경고로 해지됐다고 스스로 적었습니다. 2027-02-01부터 신규 YPP 기준이 2배로 오릅니다.</div>
+</div></details>
+
+<details class="acc" open><summary>② 사연 원고 공식 — 8파트/10부 구조와 글자수 규격 <span class="tag">원고</span></summary>
+<div class="acc-body">
+<div class="formula">공통 공식 5가지 = ① 뼈대와 본문을 다른 AI로 분리 ② 파트 수 × 파트당 글자수로 총량 강제 ③ 시점·어미·호칭·금지어 규격 ④ 인트로에서 반전 예고 + 구독 유도 ⑤ 이미지는 영문 프롬프트를 거쳐 실사풍</div>
+<div class="tw"><table><tr><th>프롬프트 (자료 번호)</th><th>입력</th><th>출력 규격</th><th>핵심 규칙</th></tr>
+<tr><td>한국·일본 원고제작 (#01)</td><td>벤치마킹 영상 원고 복사본과 썸네일 문구</td><td>시놉시스 8파트(파트당 20줄) → 원고 도입 300자 + 8파트×4,000자 + 엔딩 200자</td><td>인물 전부 교체, 그 제목을 그대로 쓸 수 있게 역설계, 3인칭 도입→1인칭 본문, 어미(-요/-습니다/-죠) 교대, 이름 대신 호칭, 특수문자 금지</td></tr>
+<tr><td>국내 드라마사연 (#05·06)</td><td>다른 사연 스크립트</td><td>8챕터 요약 → 5단 구조(설정→갈등→전환점→심판→결말) 유지·사건 변주 시놉시스 → 챕터당 3,000자 + 인트로 200~300자</td><td>구조·뼈대 유지, 인물·직업·배경만 변주, 대화 비율 70%, 문장 20~30자, 금지어 목록</td></tr>
+<tr><td>드라마 PROMPT v25.7 (#10)</td><td>없음(아이디어부터)</td><td>아이디어 3개 → Treatment+Synopsis 10부(부당 500자) → 썸네일 장면 5개 → 영문 이미지 프롬프트</td><td>실화풍 소재, 지문 배제(나레이션 전용), 썸네일은 주인공 클로즈업·표정 중심</td></tr>
+<tr><td>드라마 SCRIPT v25.7 (#12)</td><td>#10의 시놉시스 10부</td><td>인트로 500자(3인칭 반전 장면) + 1인칭 본문, 총 2만~3만 자</td><td>시놉시스 이탈 금지, 호칭으로 지명, 날짜 암시 금지, 숫자·영어는 한글 표기, 완성 후 자체 점검</td></tr>
+<tr><td>해외사연 (#29·31)</td><td>뉴스·이슈 자료</td><td>외국인 주인공 편지형 시놉시스 10부 → 원고 2만~3만 자</td><td>한국을 우습게 봤다 감탄하는 구도, 개인보다 국가 대 국가, 인트로에 숫자 지표</td></tr>
+<tr><td>일본 드라마 (#21)</td><td>레퍼런스 영상 대본 전체</td><td>8파트 요약 → 일본 치환 시놉시스 → 일본어 원고 장당 3,000자</td><td>인물·지명·브랜드·문화까지 일본식으로 치환, 뼈대 유지·이야기는 새로</td></tr>
+<tr><td>이미지 지침 (#02·03·25·26)</td><td>원고와 장면 설명</td><td>장면마다 영문 이미지 프롬프트 1개, 일부는 8초 영상 변환 프롬프트</td><td>실사풍, 현재 배경 고정, 정면 응시·중앙 배치 금지, 생성 불가 단어 우회</td></tr>
+<tr><td>썸네일 개선 (#19)</td><td>시놉시스 + 예시 제목 50개</td><td>2줄 썸네일 문구 10안</td><td>예시의 공통점을 분석해 적용, 두 줄 길이 균형</td></tr>
+<tr><td>발음사전 (#16)</td><td>약어·숫자·영단어</td><td>한글 발음 치환 103개</td><td>방송사·스포츠 약어, 시간·점수·단위를 읽는 법으로 등록</td></tr>
+</table></div>
+<div class="caution" data-label="자료끼리 충돌">대화 비율이 25%(#01)와 70%(#05)로 다르고, 이름 금지(#01·12)와 이름으로 부르기(#05)가 반대입니다. <b>어느 한 벌을 그대로 표준으로 삼으면 안 됩니다.</b></div>
+<div class="caution" data-label="지금 보면 — 전제가 폐기됐습니다">“벤치마킹 원고를 복사해 뼈대·구조를 유지한 채 인물·사건만 바꿔 양산한다”는 이 자료 묶음의 전제는 2025-07-15부터 유튜브가 말하는 <b>비진정성(템플릿 양산) 콘텐츠</b>의 공식 양산 예시(표면적 차이만 있는 나레이션 사연)와 재사용 정책에 정면으로 걸립니다. <b>우리가 쓸 것은 구조뿐</b>: 뼈대/본문 분리, 글자수·파트수 강제, 시점·어미·호칭 규격을 <b>오리지널 소재</b>에만 적용합니다.</div>
+</div></details>
+
+<details class="acc"><summary>③ 썸네일 문구 패턴 &amp; 제목 50개 분석 <span class="tag">썸네일</span></summary>
+<div class="acc-body">
+<p>#18의 조회수 높은 썸네일 제목 50개를 패턴으로 세어 보면 공식이 보입니다.</p>
+<div class="chips"><span class="chip">무시·갑질 → 숨은 권력 응징 16</span><span class="chip">숨은 재능 공개 13</span><span class="chip">선행의 보상 8</span><span class="chip">가족 비밀·상속 반전 4</span><span class="chip">충격·미끼형 4</span><span class="chip">조폭 응징 3</span><span class="chip">변장·시험 2</span><span class="chip">결말 생략형 33</span></div>
+<div class="formula">[약자·노인·청소부 주인공] + [무시·모욕] + [숨은 정체·실력 반전] + [결말은 말줄임으로 생략]</div>
+<p><b>생성 방법 (#19):</b> 예시 제목 50개의 공통점을 분석시켜 내 이야기에 맞는 2줄 문구 10안을 뽑게 하고, 두 줄 길이의 균형을 맞춥니다.</p>
+<div class="caution" data-label="기만 경계 — 2026-12 기준">기준은 <b>기만 여부</b>입니다. 약속한 내용을 제공하지 않는 악의적 미끼 제목·썸네일, 영상에 없는 것을 보게 될 것처럼 속이는 썸네일은 스팸·썸네일 정책 위반입니다. 패턴은 “영상 안에 실제로 있는 반전”까지만 쓰고, <b>성적 암시·없는 장면·가짜 숫자 지표</b>는 뺍니다. → 썸네일 문구 생성에 <b>기만 검사표</b>를 붙이는 것이 우리 상품의 차별점이 될 수 있습니다.</div>
+</div></details>
+
+<details class="acc"><summary>④ 이미지·음성·영상 제작 파이프라인 &amp; 발음사전 <span class="tag">도구</span></summary>
+<div class="acc-body">
+<ul>
+<li><b>이미지 지침 (#02·03·25·26):</b> 장면마다 영문 이미지 프롬프트 1개. 실사풍, 현재 배경 고정, 정면 응시·중앙 배치 금지, 생성 불가 단어는 우회 표현. 일부는 8초 영상 변환 프롬프트.</li>
+<li><b>브루(VREW) (#16·17):</b> 원고를 씬으로 나누고 씬마다 이미지를 입혀 AI 음성으로 읽음. 예시 영상은 씬 25개. <b>발음사전 103개</b>(방송사·스포츠 약어, 시간·점수·단위) 등록 — 지금도 있으나 등록하면 해당 클립이 재생성되고 글자 수만큼 사용량이 차감됩니다. 요금제도 바뀌었습니다(공식 요금 확인).</li>
+<li><b>음식사진 툴 9선 (#15):</b> 도구 9종 표, 50분 조합 루틴, 영문 프롬프트 샘플 20개. 9종 모두 상업 사용 가능으로 기재했지만 지금은 조건이 제각각 — Kling·Krea 무료는 상업 불가, Reve 무료는 공개 갤러리 노출 위험, FLUX 무료 200크레딧은 없음, Upscayl은 무료 오픈소스지만 업데이트 정체.</li>
+</ul>
+<div class="tw"><table><tr><th>자료가 전제한 도구</th><th>2026-12 현재 (자세한 판정은 아래 표)</th></tr>
+<tr><td>ChatGPT 4o</td><td>2026-02-13 ChatGPT에서 은퇴 → 현재 상위 모델명으로 교체</td></tr>
+<tr><td>Claude Sonnet 4</td><td>2026-06-15 API 은퇴 → Sonnet 5.5·Opus 5.5·Haiku 5.5 계열</td></tr>
+<tr><td>ImageFX · Whisk</td><td>종료·Flow로 통합</td></tr>
+<tr><td>Midjourney v7</td><td>V9가 기본값이라는 보도 → --v 7 고정 풀기</td></tr>
+</table></div>
+<div class="we" data-label="우리 활용처">① 원고 <b>파트 분할·글자수 카운터·어미/호칭 검사</b> 미니앱 (양산 기능 제외, 오리지널 소재 전제) ② <b>발음사전 스타터</b>(흔한 약어·숫자·단위부터 우리 말로 새로) ③ 소상공인 <b>음식사진·숏폼 외주</b> — 유료 플랜·라이선스 확인 절차 포함.</div>
+</div></details>
+
+<details class="acc"><summary>⑤ 유튜브 수익화·정책 — 2026-12 기준 꼭 알아야 할 것 <span class="tag">정책</span></summary>
+<div class="acc-body">
+<h4>수익화(YPP·애드센스)</h4>
+<ul>
+<li><b>YPP:</b> 구독자 1,000명 + 최근 12개월 자격 시청시간 4,000시간 또는 최근 90일 Shorts 조회수 1,000만 회. <b>2027-02-01부터 신규 신청은 8,000시간 또는 Shorts 2,000만 회로 2배 상향</b>. 기존 파트너는 재심사 없고 2027-01-31까지 새 약관 수락 필요. Shorts 피드 시청시간은 4,000시간에 들어가지 않습니다.</li>
+<li><b>확장 YPP(500명 단계):</b> 구독자 500명 + 최근 90일 공개 업로드 3개 + (3,000시간 또는 Shorts 300만 회) → 멤버십·Super Chat·Super Thanks·쇼핑 같은 <b>팬 펀딩 기능</b>이 열리는 단계. 광고 수익 지급 단계가 아닙니다.</li>
+<li><b>애드센스:</b> PIN·지급 수단 선택은 <b>10달러</b>, 실제 지급은 <b>100달러</b>(USD 기준). PIN 우편 보통 2~3주, 발급 후 4개월 안에 입력. 지급일은 매월 21~26일.</li>
+</ul>
+<h4>정책 4대 위험 — 이 자료에서 가장 중요한 부분</h4>
+<div class="tw"><table><tr><th>위험</th><th>무엇이 문제인가</th><th>우리 기준</th></tr>
+<tr><td>재사용 콘텐츠</td><td>독창적 기여 없이 기존 콘텐츠를 반복 사용하면 채널 전체 수익 정지. <b>허락을 받았거나 클레임이 없어도 위반</b>일 수 있고, 남의 글을 낭독만 하는 것도 금지 예시</td><td>상품에서 제외</td></tr>
+<tr><td>비진정성(템플릿 양산)</td><td>표면적 차이만 있는 나레이션 사연, 같은 나레이션 슬라이드쇼가 공식 양산 예시. 스팸 정책에도 자동·합성 양산 명시</td><td>양산 자동화 만들지 않음</td></tr>
+<tr><td>AI 생성 콘텐츠 표시</td><td>현실처럼 보이는 AI 생성·변경 콘텐츠(실존 인물 합성·실제 사건 변형·가짜 현실 장면 등)는 표시 의무. AI 대본·썸네일 보조는 표시 불필요. TTS 사연 전용 기준은 확인 불가</td><td>현실적 AI 이미지·음성이면 표시</td></tr>
+<tr><td>저작권 경고</td><td>저작권 학교 이수 시 경고는 90일 후 만료, 90일 내 3회면 채널 종료·신규 채널 금지. 클레임(차단·수익화·추적)과 경고는 다름</td><td>클립·스타 얼굴 썸네일 사용 안 함</td></tr>
+</table></div>
+<p><b>항소:</b> 공식 요건은 5분 미만, 거절·정지 후 21일 이내 신청, 채널 URL을 첫 30초 안에 표시, 항소 전 영상 삭제 금지, 답변은 14일 이내. “보통 다음 날 복구”는 보장된 일정이 아니며, 항소 영상 대필·복구 보장은 상품에서 제외합니다.</p>
+<div class="caution" data-label="아동용 설정">자료처럼 일괄 “아니요”를 고르면 안 됩니다. 콘텐츠가 실제로 아동을 대상으로 하는지 판단 기준을 먼저 확인합니다.</div>
+</div></details>
+
+<details class="acc"><summary>⑥ 32종 자료 전체 목록 — 한 줄 요약 · 잠김 3건 안내 <span class="tag">목록</span></summary>
+<div class="acc-body">
+<p>원본 32개 중 읽을 수 있는 29개를 읽었고, <b>잠긴 3개(#09·#22·#28)는 해제를 시도하지 않았습니다.</b> 중복 문서(#06·#11·#13·#27·#30·#32)는 같은 내용이라 표시만 남겼습니다.</p>
+<div class="tw"><table><tr><th>#</th><th>자료</th><th>한 줄 요약</th><th>상태</th></tr>
+<tr><td>01</td><td>2025-09-16 한국·일본 원고제작 프롬프트</td><td>벤치마킹 영상의 원고를 복사해 인물·내용을 바꾼 8파트 시놉시스를 만들고 파트당 4,000자 원고를 쓰는 절차</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>02</td><td>ImageFX 이미지 생성 프롬프트 지침</td><td>원고를 기억한 GPT가 문장마다 실사풍 영문 이미지 프롬프트를 주는 상시 지침</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>03</td><td>VREW 영상용 이미지 제작 지침</td><td>원고를 씬으로 나눠 씬번호·설명·영문 프롬프트로 출력시키는 지침</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>04</td><td>고잉업_부업의 정석 (63p, 2023.10)</td><td>뤼튼 원고+브루 AI 음성+미리캔버스 썸네일로 얼굴 없는 채널을 만들어 월 100만 원을 노리는 입문 전자책. 저자 본인이 과도한 벤치마킹으로 저작권 경고 4회·계정 해지를 당한 사례 포함</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>05</td><td>국내 드라마사연 프롬프트</td><td>다른 사연의 5단 구조를 유지·변주한 시놉시스와 챕터당 3,000자 원고 규격</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>06</td><td>국내 드라마사연 프롬프트A</td><td>#05와 약 98.7% 동일한 A버전</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>07</td><td>내일수첩_왕초보자도 유튜브로 수익화 (42p)</td><td>ChatGPT 시놉시스→Claude 대본→ImageFX→브루→미리캔버스로 60대+ 대상 AI 막장 드라마 채널을 만드는 5단계 입문 전자책. 핵심 프롬프트와 정책 대응은 유료 강의로 분리</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>08</td><td>대본.txt 예시 원고</td><td>자수성가 사장이 입양한 막내아들을 친형들이 차별하는 가족 갈등 사연 원고 약 12,807자, 미완결 상태</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>09</td><td>드라마 시놉+스크립트 프롬프트 zip</td><td>잠김·확인 불가 (압축 암호)</td><td><span class="badge bad">잠김</span></td></tr>
+<tr><td>10</td><td>드라마 원고제작 PROMPT v25.7</td><td>ChatGPT 4o로 아이디어 3개→10부 시놉시스→썸네일 장면→영문 프롬프트까지 가는 5단계</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>11</td><td>#10의 HWPX 동일본</td><td>중복이라 생략됨</td><td><span class="badge warn">중복</span></td></tr>
+<tr><td>12</td><td>드라마 원고제작 SCRIPT v25.7</td><td>Claude Sonnet 4로 시놉시스 기반 2만~3만 자 원고를 쓰는 규격</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>13</td><td>#12의 HWPX 동일본</td><td>중복이라 생략됨</td><td><span class="badge warn">중복</span></td></tr>
+<tr><td>14</td><td>드라마 유튜브 천기누설 무료 전자책 (30p)</td><td>실제 드라마 클립 리뷰 채널의 수익 주장과 핵심 기법 이름만 보여주는 무료 맛보기판. 실내용은 생략</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>15</td><td>AI 음식사진 툴 9선 2025 ver. (6p)</td><td>음식사진 AI 도구 9종 표, 50분 조합 루틴, 영문 프롬프트 샘플 20개. 9종 모두 상업 사용 가능으로 기재</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>16</td><td>브루 AI 발음사전</td><td>영문 약어·숫자·단위를 한글 발음으로 바꿔 읽게 하는 치환 목록 103개</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>17</td><td>브루 씬마다 이미지 적용 방법 영상 전사</td><td>브루에서 씬 25개에 이미지를 씬별로 넣고 한 번에 적용하는 조작 요령 45초</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>18</td><td>썸네일 제목리스트</td><td>조회수 높았다는 썸네일 제목 예시 50개, 무시→반전 패턴 중심</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>19</td><td>썸네일 프롬프트 개선</td><td>예시 50개의 공통점을 분석시켜 내 시놉시스용 2줄 문구 10안을 뽑는 프롬프트</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>20</td><td>유튜브 수익창출 가이드북 v25.7 (15p)</td><td>조건 도달 후 약관 동의→애드센스 인증→PIN→세금정보→계좌→지급 절차 안내. 기간·Shorts 기준 누락, PIN 금액 서술 검증 필요</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>21</td><td>일본 드라마 채널 원고제작 프롬프트</td><td>레퍼런스 대본을 일본 인물·지명·문화로 치환한 시놉시스와 일본어 원고 절차</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>22</td><td>유튜브 채널 개설 가이드북 PDF</td><td>잠김·확인 불가 (PDF 암호). 같은 제목의 #23은 읽음</td><td><span class="badge bad">잠김</span></td></tr>
+<tr><td>23</td><td>유튜브 채널 개설 및 스튜디오 설정 v25.7 (19p)</td><td>본인 명의 구글 계정→브랜드 계정 채널 개설→맞춤설정·설정까지 스크린샷 가이드</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>24</td><td>저작권+재사용+가드위반 가이드북 v25.7 (25p)</td><td>저작권 경고·반론 통지, 재사용 항소 영상, 가이드 위반 폐쇄·이의제기를 경험담 중심으로 정리한 대응 전략집</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>25</td><td>챗GPT_Whisk-labs</td><td>이미지 지침과 사진을 8초 영상으로 바꾸는 동작·대사 프롬프트 지침. 제목과 달리 Whisk 설명은 [자료에 없음]</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>26</td><td>챗GPT에서 브루 영상으로 쓸 이미지 씬마다 생성하기</td><td>원고 대사 일부를 주면 닮은 장면의 영문 이미지 프롬프트를 주는 지침</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>27</td><td>#08과 완전 동일본</td><td>중복</td><td><span class="badge warn">중복</span></td></tr>
+<tr><td>28</td><td>프롬프트.zip</td><td>잠김·확인 불가 (압축 암호)</td><td><span class="badge bad">잠김</span></td></tr>
+<tr><td>29</td><td>해외사연 원고제작 PROMPT v25.7</td><td>뉴스·이슈를 외국인 주인공이 한국에 감탄하는 편지형 사연 시놉시스 10부로 바꾸는 질문 세트</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>30</td><td>#29의 HWPX 동일본</td><td>중복이라 생략됨</td><td><span class="badge warn">중복</span></td></tr>
+<tr><td>31</td><td>해외사연 원고제작 SCRIPT v25.7</td><td>Claude Sonnet 4로 해외사연 원고 2만~3만 자를 쓰는 규격</td><td><span class="badge ok">읽음</span></td></tr>
+<tr><td>32</td><td>#31의 HWPX 동일본</td><td>중복이라 생략됨</td><td><span class="badge warn">중복</span></td></tr>
+</table></div>
+<div class="caution" data-label="잠김·확인 불가 3건">#09 드라마 시놉+스크립트 프롬프트 zip — 압축 암호로 잠김 · #22 유튜브 채널 개설 가이드북 PDF — PDF 암호로 잠김(같은 제목의 #23 리워드5판은 읽음) · #28 프롬프트.zip — 압축 암호로 잠김. <b>암호 해제는 시도하지 않았고, 내용은 확인 불가로 남깁니다.</b></div>
+</div></details>
+
+<details class="acc"><summary>⑦ 박팀장 협업 관점 — 후보 17개 &amp; 먼저 물어야 할 결정 질문 5개 <span class="tag">상품화</span></summary>
+<div class="acc-body">
+<p>아래 후보는 전부 가나수 자료를 복제한 것이 아니라, <b>구조만 배워 우리 말로 새로 만드는 것</b>을 전제로 합니다.</p>
+<div class="tw"><table><tr><th>후보</th><th>분류</th><th>왜</th><th>주의</th></tr>
+<tr><td>오리지널 사연 시놉시스 워크시트 (소재 발굴 질문지 + 8파트 뼈대 양식)</td><td><b>A</b></td><td>뼈대→본문 분리 구조는 유효, 소재는 오리지널</td><td>타 영상 원고 복사·뼈대 유지 지시 금지</td></tr>
+<tr><td>원고 규격 체크카드 (글자수·시점·어미·호칭·금지어)</td><td><b>A</b></td><td>나레이션 적합성 규칙은 도구와 무관</td><td>자료 간 충돌을 하나로 정리한 표준 1벌</td></tr>
+<tr><td>썸네일 문구 패턴 카드 + 기만 검사표</td><td><b>A</b></td><td>패턴 분석은 가르칠 수 있으나 미끼 경계 필요</td><td>성적 암시·없는 장면·가짜 숫자 제외</td></tr>
+<tr><td>발음사전 스타터 (우리 제작 치환표)</td><td><b>A</b></td><td>AI 음성 제작의 반복 작업을 줄임</td><td>103개 목록 복제 금지, 오류·중복 항목 있음</td></tr>
+<tr><td>채널 개설·스튜디오 세팅 체크리스트 (최신화)</td><td><b>A</b></td><td>절차 구조는 유효</td><td>새 화면 캡처, 본인 명의·아동용 판단 기준 포함</td></tr>
+<tr><td>YPP·애드센스 절차 체크카드 (2027 변경 포함)</td><td><b>A</b></td><td>PIN 10달러 등 자료 오류를 바로잡은 버전</td><td>세금정보는 일반 안내까지만</td></tr>
+<tr><td>정책 가드레일 카드 (재사용·비진정성·AI 표시·저작권)</td><td><b>A</b></td><td>이 자료 묶음에서 가장 부족하고 가장 중요한 부분</td><td>확인일 표기·갱신 주기 필요</td></tr>
+<tr><td>음식사진 프롬프트 카드 + 도구 라이선스 표</td><td><b>A</b></td><td>소상공인 수강생에게 바로 쓰이는 소재</td><td>현재 도구·요금·상업 조건으로 다시 쓴 표</td></tr>
+<tr><td>원고 제작 미니앱 (파트 분할·글자수 카운터·어미/호칭 검사)</td><td><b>B</b></td><td>프롬프트 공식을 앱으로 구현하면 실수가 줄어듦</td><td>양산 자동화로 포장 금지, 오리지널 소재 전제 명시</td></tr>
+<tr><td>브루 세팅 반자동 지원 (씬 분할·발음사전 등록 보조)</td><td><b>B</b></td><td>반복 조작이 많아 세팅 대행 가치</td><td>계정 비밀번호를 받지 않는 방식</td></tr>
+<tr><td>썸네일 문구 생성 + 정책 검사 반자동</td><td><b>B</b></td><td>문구 생성보다 기만 검사가 차별점</td><td>조회수 보장 표현 금지</td></tr>
+<tr><td>도구 요금·라이선스 모니터 (월 1회 갱신표)</td><td><b>B</b></td><td>도구 종료·요금 변경이 잦아 자료가 빨리 낡음</td><td>확인 못 한 항목은 확인 불가로 남기기</td></tr>
+<tr><td>항소·이의제기 준비 패키지 (제작 증거 아카이브 양식)</td><td><b>B</b></td><td>문제가 생긴 뒤가 아니라 제작 때부터 증거를 남김</td><td>항소 원고 대필·복구 보장 금지</td></tr>
+<tr><td>오리지널 사연 채널 파일럿 제작 (편마다 구별되는 서사)</td><td><b>C</b></td><td>제작 전 과정을 보여주는 선시안·사례가 됨</td><td>템플릿 양산형이면 우리 채널까지 정책 위험</td></tr>
+<tr><td>소상공인 음식사진·숏폼 외주</td><td><b>C</b></td><td>기존 외주·팬덤링크 고객층과 바로 연결</td><td>무료 플랜 결과물 납품 금지, 고객 사진 노출 주의</td></tr>
+<tr><td>채널 세팅 대행 (본인 명의 계정 전제)</td><td><b>C</b></td><td>왕초보에게는 개설·수익창출 절차가 실제 장벽</td><td>계정 양도·명의 대여 금지, 수익 보장 금지</td></tr>
+<tr><td>정책 리스크 진단 (기존 채널 점검)</td><td><b>C</b></td><td>이미 운영 중인 수강생의 실제 고통 지점</td><td>법률 자문 아님 명시</td></tr>
+</table></div>
+<div class="we" data-label="박팀장님께 먼저 물어야 할 결정 질문 5개">1. 수강생 중 유튜브 사연·드라마 채널을 운영 중이거나 시작하려는 사람은 몇 명 규모인가요? (수요 확인 후 A 템플릿 제작 순서 결정)<br>2. 공급 범위를 정책 가드레일·체크리스트 같은 안전 자료부터 할까요, 원고 미니앱 같은 B 세팅까지 할까요?<br>3. 가나수 자료의 사용 허락 범위를 확인한 적이 있나요? 허락이 없다면 구조만 배운 우리 제작물로만 공급한다는 전제를 확정해야 합니다.<br>4. 수익 사례를 수강생 안내에 쓸 생각인가요? 쓴다면 금액 약속이 아닌 제작 시간·비용·정책 리스크와 함께 제시하는 방식에 동의하는지요.<br>5. 파일럿 채널을 만든다면 명의와 운영 주체는 누구인가요? 정책 제재가 오면 연관 채널까지 영향을 받으므로 기존 채널과 분리할지 정해야 합니다.</div>
+<div class="caution" data-label="하지 말 것">가나수 프롬프트·발음사전 목록·썸네일 제목 50개 복제·재판매 / 타 영상 원고 복사 역설계 가르치기 / 실제 드라마 클립·스타 얼굴 썸네일 상품화 / 같은 구조로 사연만 바꿔 찍어내는 양산 자동화 / 월 수익 금액 약속 / 무료 플랜 결과물 상업 납품 / 현실적 AI 이미지·음성 무표시 업로드 / 항소 대필·복구 보장·계정 명의 대여 / 잠긴 파일 3개 암호 해제 시도.</div>
+</div></details>
+<details class="acc" open><summary>📊 가나수 자료 31개 실시간 팩트체크 판정 <span class="tag">유효 5 · 변동·주의 17 · 구버전·폐기 9 · 2026-12-21</span></summary><div class="tw"><table><tr><th>항목</th><th>자료의 주장</th><th>판정</th><th>2026-12 사실·바뀐 점</th><th>대체·실행안</th><th>출처</th></tr>
+<tr><td>YPP 광고 수익 조건</td><td>구독자 1,000명+시청시간 4,000시간이면 지급 (#20 p2). 기간·Shorts 기준은 [자료에 없음]</td><td><span class="badge warn">변동·주의</span></td><td>지금은 구독자 1,000명+최근 12개월 자격 시청시간 4,000시간 또는 최근 90일 자격 Shorts 조회수 1,000만회가 맞다. 단 2026-08-10 공식 발표로 2027-02-01부터 신규 신청자는 8,000시간 또는 Shorts 2,000만회로 2배 상향된다. 기존 파트너는 재심사가 없고 2027-01-31까지 새 약관 수락이 필요하다</td><td>수강생 안내에는 현재 기준과 2027-02-01 변경을 함께 적고, Shorts 피드 시청시간은 4,000시간에 안 들어간다는 점까지 명시</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/72851?nohelpkit=1&amp;amp;hl=en">YouTube Help YPP</a>, <a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/12843009?sjid=4922765194975552056-AP">2027 변경 안내</a></td></tr>
+<tr><td>확장 YPP (500명 단계)</td><td>구독자 500명+시청시간 3,000시간이면 수익창출 탭이 생기고 수익이 표기되나 지급 불가 (#20 p2)</td><td><span class="badge warn">변동·주의</span></td><td>확장 YPP는 구독자 500명+최근 90일 공개 업로드 3개+(3,000시간 또는 Shorts 300만회)이며 멤버십·Super Chat·Super Thanks·쇼핑 같은 팬 펀딩 기능이 열리는 단계다. 광고 수익 지급 단계가 아니다. 한국 포함, 2027 변경에서도 기준 유지</td><td>"수익 표기"가 아니라 "팬 펀딩 기능 개방"으로 정확히 가르치고 업로드 3개 조건을 추가</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/13429240?sjid=12916988882690965458-AP#expandedyppcountries">YouTube Help 확장 YPP</a></td></tr>
+<tr><td>애드센스 PIN·계좌 금액</td><td>PIN은 100달러 이상 적립되면 발송, 계좌 등록도 100달러 이상부터 (#20 p6, p8)</td><td><span class="badge bad">구버전·폐기</span></td><td>공식 기준액은 단계가 나뉜다. 본인·주소 확인(PIN)은 10달러, 지급 수단 선택도 10달러, 실제 지급만 100달러다(USD 계정 기준). PIN 우편은 보통 2~3주, 발급 후 4개월 안에 입력해야 한다</td><td>PIN을 100달러까지 기다리라고 가르치면 안 된다. 10달러 단계에서 주소 확인부터 끝내는 순서로 교체</td><td><a target="_blank" rel="noopener" href="https://support.google.com/adsense/answer/1709871?hl=ko">애드센스 지급 기준액</a>, <a target="_blank" rel="noopener" href="https://support.google.com/adsense/answer/1709858?hl=ko">수입 지급 절차</a></td></tr>
+<tr><td>애드센스 지급일</td><td>매달 21~26일 지급, 전월 수익 익월 지급 (#20 p12)</td><td><span class="badge ok">유효</span></td><td>공식 안내도 잔액이 지급 기준액에 도달하고 보류가 없으면 매월 21~26일 사이 지급으로 같다</td><td>그대로 쓰되 지급 기준액 100달러와 보류 조건을 함께 표기</td><td><a target="_blank" rel="noopener" href="https://support.google.com/adsense/answer/1709858?hl=ko">수입 지급 절차</a></td></tr>
+<tr><td>채널 개설·스튜디오 UI</td><td>프로필→설정→채널 추가 또는 관리, 스튜디오 맞춤설정·설정 메뉴 (#23)</td><td><span class="badge ok">유효</span></td><td>공식 도움말 기준 큰 명칭 변화는 없다. 수익창출은 스튜디오 왼쪽 메뉴 Earn에서 신청한다. 한국어 메뉴명은 영어 도움말만 확인해 [확인 불가]. 스크린샷은 2025년 중반 화면이라 세부 위치는 다를 수 있다</td><td>절차 구조는 쓰되 화면 캡처는 새로 찍고, 전화 인증으로 풀리는 기능·2단계 인증·핸들 규칙을 보완</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/1646861">채널 개설 도움말</a>, <a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/72851?nohelpkit=1&amp;amp;hl=en">YPP 신청</a></td></tr>
+<tr><td>브랜드 계정 100개·전화 인증 연 2개</td><td>브랜드 계정은 채널 100개까지·양도 가능, 휴대폰 인증은 1년간 2개까지 (#23 p5~6)</td><td><span class="badge warn">변동·주의</span></td><td>수치는 맞지만 주어가 다르다. 한 구글 계정으로 관리 가능한 채널이 최대 100개이고 브랜드 계정 하나에는 채널 1개만 들어간다. 전화번호 1개는 연 2개 채널까지 인증 가능하다는 것이 공식 안내를 인용한 보도 기준이다</td><td>"브랜드 계정=채널 100개"로 가르치지 말고 계정당 100개·브랜드 계정당 1개로 정정. 다채널 운영은 연쇄 제재 위험과 함께 안내</td><td><a target="_blank" rel="noopener" href="https://kreatix.cc/learn/how-many-youtube-channels-can-you-have/">공식 안내 인용 정리</a> (2차, 2026-12-21 확인)</td></tr>
+<tr><td>아동용 설정</td><td>아동용 채널이 아니면 "아니요" 선택 (#23 p14)</td><td><span class="badge warn">변동·주의</span></td><td>판단 기준 설명이 부족하다. 실제로 아동 대상 콘텐츠를 아니라고 설정하면 정책 위반 소지가 있다</td><td>콘텐츠가 아동을 대상으로 하는지 판단 기준을 먼저 가르치고 일괄 "아니요" 안내를 빼기</td><td>[자료 내 판단 기준 없음] 공식 기준은 업로드 전 별도 확인 필요</td></tr>
+<tr><td>재사용 콘텐츠 정의</td><td>독창적 기여 없이 기존 콘텐츠를 반복 사용하면 전 수익 정지, 썰·나레이션 채널이 자주 적발 (#24 p11~12)</td><td><span class="badge ok">유효</span></td><td>공식 정의와 같다. 유의미한 해설·변형·가치 추가 없이 재활용하면 채널 전체 수익화가 제거될 수 있고, 허락을 받았거나 저작권 클레임이 없어도 위반일 수 있다. 남의 텍스트를 낭독만 하는 것도 금지 예시다</td><td>정의는 그대로 쓰되 "허락받아도 위반 가능"을 반드시 추가</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/1311392">채널 수익화 정책</a></td></tr>
+<tr><td>재사용 항소 영상</td><td>제작 과정 약 3분 촬영, 채널 URL 30초 이상 노출, 일부공개 업로드, 보통 다음 날 복구 (#24 p13)</td><td><span class="badge warn">변동·주의</span></td><td>항소 영상 절차 자체는 현재도 있다. 다만 공식 요건은 5분 미만, 거절·정지 후 21일 이내 신청, 채널 URL을 첫 30초 안에 표시, 항소 전 영상 삭제 금지, 답변은 14일 이내다. "다음 날 복구"는 보장된 일정이 아니다</td><td>항소 영상은 본인이 직접 찍어야 하며 남의 원고·영상을 빌리면 진정성 문제가 된다. 복구 일정은 보장처럼 말하지 않기</td><td><a target="_blank" rel="noopener" href="https://justclip.ai/blog/youtube-reused-content-appeal">공식 절차 인용 정리</a> (2차, 2026-12-21 확인), <a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/1311392">채널 수익화 정책</a></td></tr>
+<tr><td>저작권 경고 단계</td><td>경고 1회 90일 효력, 3회면 채널 삭제·계정 영구 정지·신규 채널 금지, 구제 기한 9일 (#24 p2~4)</td><td><span class="badge warn">변동·주의</span></td><td>핵심은 맞다. 저작권 학교를 이수하면 경고는 90일 후 만료되고, 90일 내 3회면 채널 종료 대상이며 새 채널을 만들 수 없다. 다만 공식 안내에서 확인되는 7일은 "예약된 삭제 요청"에서 콘텐츠를 지워 경고를 피할 수 있는 기간으로, 자료의 "구제 9일"과는 다른 개념이다. 경고 1·2회의 노출 영향은 저자도 경험담이라 명시했다</td><td>90일·3회·학교 이수는 가르치되 9일 단정은 빼고, 클레임(차단·수익화·추적)과 경고의 차이를 추가</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/2814000?hl=en&amp;amp;co=GENIE.Platform%3DDesktop">저작권 경고 이해</a></td></tr>
+<tr><td>템플릿 사연 양산 전제</td><td>같은 구조·공식으로 사연을 바꿔 계속 찍어내는 제작법 전체 (#01, #05, #07, #10)</td><td><span class="badge bad">구버전·폐기</span></td><td>2025-07-15부터 repetitious가 inauthentic(비진정성)으로 명칭 변경·양산 명확화됐다. 공식 양산 예시가 "표면적 차이만 있는 나레이션 사연"과 "같은 나레이션 슬라이드쇼"다. 스팸 정책에도 자동·합성 양산이 명시돼 같은 BGM+반복 AI 이미지+AI 대본 낭독 채널은 종료 사유가 될 수 있다</td><td>양산 전제는 폐기. 오리지널 서사, 편마다 구별되는 스토리, 창작자 관점이 있는 제작으로 바꿔야 수익화 가능성이 있다</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/1311392">채널 수익화 정책</a>, <a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/2801973">스팸 정책</a></td></tr>
+<tr><td>AI 생성 콘텐츠 표시</td><td>자료 전체에 표시 의무 설명이 [자료에 없음]</td><td><span class="badge warn">변동·주의</span></td><td>현실처럼 보이는 AI 생성·변경 콘텐츠는 표시 의무가 있다(실존 인물의 말·행동 합성, 실제 사건 변형, 가짜 현실 장면, 주된 AI 음악). 반면 AI 대본·썸네일·제목 제작 보조와 자기 목소리 복제는 표시 불필요다. 반복 미표시 시 삭제·YPP 정지 가능하고, 2026-05부터 자동 탐지 라벨과 라벨 위치 상향이 적용됐다. TTS 사연 전용 기준은 [확인 불가]</td><td>현실적 AI 이미지·음성이면 표시하는 쪽이 안전하다. 표시 자체는 도달·수익 자격에 영향 없다고 공식 명시됨</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/14328491?hl=en-au&amp;amp;co=GENIE.Platform%3DAndroid">AI 표시 정책</a>, <a target="_blank" rel="noopener" href="https://support.google.com/youtube/blog/424874071">2026 라벨 공지</a></td></tr>
+<tr><td>드라마 클립·스타 얼굴 썸네일</td><td>썸네일에 탑스타 얼굴을 크게 걸고 콘텐츠ID를 통과하는 기법이 핵심 (#14)</td><td><span class="badge bad">구버전·폐기</span></td><td>서사 없는 드라마 클립 모음은 재사용 금지 예시고, 연예인 얼굴은 저작권에 더해 사칭 정책과 썸네일 기만 정책까지 겹친다. 비평·해설·대사 재작성 같은 변형이 있어도 저작권은 별도로 적용된다</td><td>클립 리뷰형은 외주·수강생 상품으로 만들지 않는다. 하려면 권리 확보와 변형 해설이 전제이며 법률 확인이 먼저다</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/1311392">채널 수익화 정책</a>, <a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/2801947">사칭 정책</a></td></tr>
+<tr><td>타 영상 원고 복사 역설계</td><td>잘되는 영상 원고를 복사해 인물·내용을 바꾸되 그 제목을 쓸 수 있게 시놉시스 제작, 원 구조·뼈대 유지 (#01, #05, #21)</td><td><span class="badge bad">구버전·폐기</span></td><td>남이 만든 텍스트를 낭독·재가공하는 방식은 재사용 정책 금지 예시와 겹치고, 원작의 구성·표현 차용은 저작권 문제도 된다. 자료 저자 본인도 #04에서 과도한 벤치마킹으로 저작권 경고 4회·계정 해지를 당했다고 적었다</td><td>벤치마킹은 주제·길이 같은 시장 관찰까지만. 소재와 서사는 오리지널로 새로 만들어야 한다</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/1311392">채널 수익화 정책</a>, 자료 #04 p56</td></tr>
+<tr><td>썸네일·제목 미끼 패턴</td><td>무시→반전, 결말 생략, 충격·성적 암시 제목 50개 패턴 (#18, #19)</td><td><span class="badge warn">변동·주의</span></td><td>궁금증을 만드는 것 자체가 전부 금지라는 공식 문구는 [확인 불가]다. 기준은 기만 여부다. 약속한 내용을 제공하지 않는 악의적 미끼 제목·썸네일, 영상에 없는 것을 보게 될 것처럼 속이는 썸네일은 스팸·썸네일 정책 위반이다</td><td>패턴은 "영상 안에 실제로 있는 반전"까지만 쓰고, 없는 장면·성적 암시·가짜 숫자 지표는 빼는 검사 기준을 함께 공급</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/2801973">스팸 정책</a>, <a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/9229980">썸네일 정책</a></td></tr>
+<tr><td>쇼츠 재사용 경고</td><td>같은 명장면 쇼츠를 여럿이 올리면 동일 영상으로 보여 수익정지 위험 (#14 p26)</td><td><span class="badge ok">유효</span></td><td>재사용 정책은 쇼츠에도 적용되고 채널 전체 수익화에 영향을 준다. 추가로 Shorts 조회수 집계는 재생 시작 기준이지만 YPP 자격은 engaged views 기준이라 겉 조회수와 자격 조회수가 다르다</td><td>경고는 유지하고 Shorts 자격 조회수 정의를 보완</td><td><a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/1311392">채널 수익화 정책</a>, <a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/10059070?hl=en-RU">Shorts 조회수 안내</a></td></tr>
+<tr><td>ChatGPT 4o 지정</td><td>v25.7 프롬프트가 ChatGPT 4o 사용을 전제 (#10, #29)</td><td><span class="badge bad">구버전·폐기</span></td><td>GPT-4o는 2026-02-13 ChatGPT에서 은퇴했고 현재 주력은 GPT-6 계열이다. 프롬프트 구조는 쓸 수 있으나 모델명 지시는 현재 세대명으로 교체해야 한다</td><td>모델명을 박지 말고 "현재 사용 가능한 상위 모델"로 쓰거나 공급 시점 세대명으로 갱신</td><td><a target="_blank" rel="noopener" href="https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models?silentLogin=done">OpenAI 공식 은퇴 안내</a></td></tr>
+<tr><td>Claude Sonnet 4 지정</td><td>v25.7 원고 규격이 Claude Sonnet 4 전제 (#12, #31), #07 화면도 Sonnet 4</td><td><span class="badge bad">구버전·폐기</span></td><td>Sonnet 4는 2026-06-15 API 은퇴, Sonnet 4.5도 2026-11-30 은퇴했다. 현재 라인업은 Sonnet 5.5·Opus 5.5·Haiku 5.5 등이다</td><td>원고 규격(글자수·시점·어미)은 유지하되 모델 지정은 교체</td><td><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Claude 모델 은퇴 공식 문서</a></td></tr>
+<tr><td>ImageFX 무제한 무료</td><td>실사 질감, 무제한 무료로 뽑기, 상업 가능 (#15), 이미지 단계의 기본 도구 (#02, #07)</td><td><span class="badge bad">구버전·폐기</span></td><td>ImageFX 단독 도구는 종료되고 2026-02-25 발표로 핵심 기능이 Flow로 이동, 옛 주소는 리다이렉트된다. Flow의 한국 제공 여부·요금·무료 범위는 [확인 불가]</td><td>이미지 단계 도구를 현재 제공 도구로 교체하고 무료·상업 조건을 공급 시점에 다시 확인</td><td><a target="_blank" rel="noopener" href="https://ai-explorer.io/en/tools/google-imagefx">Google 발표 인용 정리</a> (2차, 2026-12-21 확인)</td></tr>
+<tr><td>Whisk 무료</td><td>제품·배경·스타일 합성 무료 도구 (#15), #25 제목에 등장</td><td><span class="badge bad">구버전·폐기</span></td><td>Whisk는 2026-04-30 종료되고 Flow로 이동했다. 미이전 라이브러리 미디어는 삭제됐다는 보도가 있다</td><td>Whisk 전제 지침은 폐기하고 대체 도구 기준으로 다시 작성</td><td><a target="_blank" rel="noopener" href="https://useaiforx.com/is-whisk-ai-discontinued/">종료 안내 인용 정리</a> (2차, 2026-12-21 확인)</td></tr>
+<tr><td>VREW 발음사전·AI 음성·요금</td><td>발음사전 103개 등록, AI 나레이션 전제 (#16, #17). #04는 브루 연 145,000원 주장</td><td><span class="badge warn">변동·주의</span></td><td>발음사전은 현재도 있고 등록 시 해당 클립이 재생성되며 글자 수만큼 사용량이 차감된다. 요금은 공식 페이지 기준 Free 월 200크레딧(AI 목소리 월 2만 자, 워터마크), Light 연 127,000원부터 워터마크 삭제, Standard 연 280,000원이다. AI 목소리 상업·유튜브 수익화 가능은 공식 FAQ 인용 2차 기준이며, 약관은 생성물 소유권을 인정하되 제3자 권리 비침해 보장은 없다</td><td>발음사전 구조는 우리 말로 새로 만든 스타터로 공급 가능. 요금·크레딧·목소리 종류는 공급 시점 재확인</td><td><a target="_blank" rel="noopener" href="https://usertest.vrew.ai/ko/payment/pricepolicy">브루 공식 요금</a>, <a target="_blank" rel="noopener" href="https://vrew.imweb.me/notice/?idx=152233005&amp;amp;bmode=view">브루 발음사전 공지</a></td></tr>
+<tr><td>KlingAI 무료·상업 가능</td><td>텍스트→비디오, 무료, 상업 가능 (#15)</td><td><span class="badge warn">변동·주의</span></td><td>무료 Basic은 있으나 워터마크가 있고 상업적 사용이 불가하다. 상업 사용은 Standard 월 8.80달러부터 가능하고 현재 주력은 Kling 4.0 계열이다</td><td>무료로 만든 결과물을 고객 납품·수익화 영상에 쓰면 안 된다. 유료 플랜 전제로만 안내</td><td><a target="_blank" rel="noopener" href="https://kling.ai/app/membership/membership-plan?irclickid=X0J3p9SHSxyZTFjW4jwQoxAUUkrWnqyOPVWuXs0&amp;amp;sharedid&amp;amp;irpid=7054395&amp;amp;irgwc=1&amp;amp;afsrc=1">Kling 공식 멤버십</a></td></tr>
+<tr><td>Midjourney v7</td><td>하이엔드 푸드 광고 룩, 유료, 상업 가능, --v 7 프롬프트 (#15)</td><td><span class="badge warn">변동·주의</span></td><td>v7은 구버전이다. V8 계열을 거쳐 V9가 기본값이 됐다는 2026-12 보도가 있고 공식 문서에도 V9 언급이 있다. 무료 플랜은 없고 Basic 월 10달러부터라는 것이 공식 요금 인용 2차 기준이다</td><td>프롬프트의 --v 7 고정을 풀고 현재 기본 버전 기준으로 다시 테스트</td><td><a target="_blank" rel="noopener" href="https://docs.midjourney.com/hc/en-us/articles/36285124473997-Omni-Reference">Midjourney 공식 문서</a></td></tr>
+<tr><td>Krea.ai 무료·상업 가능</td><td>폰 원본 업로드→배경 제거·리터치 원스톱, 무료 일부·유료, 상업 가능 (#15)</td><td><span class="badge warn">변동·주의</span></td><td>무료 플랜은 일 100유닛이나 상업 라이선스가 없다. 상업 라이선스는 Basic 월 9달러부터 포함된다(공식 요금)</td><td>무료 결과물은 연습용으로만, 납품·판매용은 유료 플랜 확인 후 사용</td><td><a target="_blank" rel="noopener" href="https://www.krea.ai/pricing">Krea 공식 요금</a></td></tr>
+<tr><td>Canva Magic Design</td><td>생성 이미지→배너·상세페이지 템플릿, 무료+유료, 상업 가능 (#15)</td><td><span class="badge warn">변동·주의</span></td><td>기능은 존속하나 무료 사용 횟수 제한이 있고, AI 묶음 명칭과 Pro 가격(월 15달러 표기와 18달러 보도)이 상충해 확정 가격은 [확인 불가]다. AI 생성물 상업 사용은 약관 준수 조건이다</td><td>결제 화면에서 가격·횟수를 확인한 뒤 안내</td><td><a target="_blank" rel="noopener" href="https://www.canva.com/en_gb/help/using-magic-studio-safely-and-legally/">Canva 공식 도움말</a></td></tr>
+<tr><td>Reve.art 무료·상업 가능</td><td>음식 질감·디테일, 무료, 상업 가능 (#15)</td><td><span class="badge warn">변동·주의</span></td><td>현재 reve.com의 Reve 2.1로 운영되고 무료·Lite 월 7.99달러·Pro 월 19.99달러라는 2차 기준이 있다. 무료 계정 출력물은 공개 갤러리에 노출되고 학습에 쓰일 수 있다는 보도가 있어 고객 작업물 비공개가 보장되지 않는다</td><td>고객 작업물은 유료 플랜 또는 비공개 조건 확인 후 사용</td><td><a target="_blank" rel="noopener" href="https://blog.reve.com/posts/launching-reve-2.1/">Reve 공식 블로그</a></td></tr>
+<tr><td>Upscayl 무료 오픈소스</td><td>무료 오픈소스 4배 업스케일, 상업 가능 (#15)</td><td><span class="badge ok">유효</span></td><td>여전히 무료·오픈소스(AGPL) 데스크톱 앱이다. 다만 최신 릴리스가 v2.15.0(2024-12)으로 유지보수가 멈춘 상태다</td><td>설명은 유효하나 업데이트 정체를 함께 알리고 대안도 준비</td><td><a target="_blank" rel="noopener" href="https://github.com/upscayl/upscayl">Upscayl 공식 GitHub</a></td></tr>
+<tr><td>FLUX Playground 무료 200크레딧</td><td>Flux 모델 무료 200크레딧 체험, 상업 가능 (#15)</td><td><span class="badge bad">구버전·폐기</span></td><td>무료 200크레딧은 현재 없다. 공식 문서 기준 선불 크레딧제(1크레딧 0.01달러, 10달러부터 충전)이고 무료 플랜에는 크레딧이 포함되지 않는다</td><td>무료 체험 전제 루틴은 폐기하고 비용을 넣어 다시 계산</td><td><a target="_blank" rel="noopener" href="https://docs.bfl.ai/quick_start/pricing">FLUX 공식 요금 문서</a></td></tr>
+<tr><td>수익 주장 수치</td><td>월 600만~3,000만 원(#14), 최대 월 1억 2천만 원(#07), 하루 1시간 월 100만 원(#04, #07)</td><td><span class="badge warn">변동·주의</span></td><td>검증할 수 없는 스크린샷 제시형 주장이다. #07 최대 수익 화면은 다채널 합산 정황이 있고, #04 저자는 수익 나던 채널이 저작권 경고로 해지됐다고 적었다. 2027-02-01부터 신규 YPP 기준이 2배로 오르는 점도 진입 계산을 바꾼다</td><td>수강생 모집·상품 설명에 수익 금액을 약속처럼 쓰지 않는다. 제작 시간·비용·정책 리스크를 함께 제시</td><td>자료 #04 p54~56, #07 p4, <a target="_blank" rel="noopener" href="https://support.google.com/youtube/answer/12843009?sjid=4922765194975552056-AP">2027 변경 안내</a></td></tr>
+<tr><td>무료 이미지 사이트 일괄 무료</td><td>무료 이미지 사이트 10곳 표, 라이선스 확인 절차 없음 (#04 p49)</td><td><span class="badge warn">변동·주의</span></td><td>사이트마다, 사진마다 라이선스와 출처 표기·상업 이용 조건이 다르다. 표에는 Unsplash를 unDraw로 오기한 부분도 있다</td><td>사이트 목록이 아니라 사진별 라이선스 확인 절차를 가르치기</td><td>자료 #04 p49, 각 사이트 약관은 사용 시점 확인 필요</td></tr>
+<tr><td>가이드 위반 이의제기 요령</td><td>800자 이내, 챗GPT 영문 작성, 첫 거부 시 사실상 종료, X에서 TeamYouTube 태그 (#24 p20)</td><td><span class="badge warn">변동·주의</span></td><td>공식 절차로 확인되는 범위를 넘는 경험담이다. 800자·X 재문의 효과는 [확인 불가]이며, AI로 쓴 이의제기는 사실과 다른 내용이 들어갈 위험이 있다</td><td>이의제기는 사실관계만 본인이 확인해 쓰고, 공식 이의신청 경로를 우선 안내</td><td>자료 #24 p17~20, 공식 경로는 채널 삭제 메일 안내 기준</td></tr>
+</table></div></details></section>
 <section id="tab-fact" class="panel" role="tabpanel"><h2>팩트체크 한눈에</h2><p>36개 · 유효 10 · 변동·주의 20 · 구버전·폐기 6 · 확인일 2026-12-21. 공식 확인 불가 항목은 본문에 그렇게 표시했습니다.</p>
-<div class="card"><h3>공식 자료 교차확인 (2026-12-21)</h3><ul><li>프로필 링크 최대 5개(2025-05) — <a target="_blank" rel="noopener" href="https://www.threads.com/@threads/post/DJrbzTjAakP">Threads 공식 게시물</a></li><li>상세 타깃 제외(Detailed Targeting Exclusions) 제거(2025-01-21) — <a target="_blank" rel="noopener" href="https://developers.facebook.com/blog/post/2025/01/21/removal-of-detailed-targeting-exclusions/">Meta for Developers 공지</a></li><li>학습 단계는 마지막 큰 수정 후 1주에 약 50결과 — Meta Business Help Center 「About the learning phase」(공식 안내)</li></ul><p><small>그 외 항목의 근거는 아래 표의 링크(2차 가이드 포함)이며, 확인일 2026-12-21 기준입니다.</small></p></div><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>01</td><td>프로필 4줄·고정글로 팔로우 결정</td><td><span class="badge ok">유효</span></td><td>지금도 먹힌다</td><td>프로필 링크 최대 5개(2025-05)로 확장</td><td>질문·상품·증거·다음행동 순서로 3개만</td><td><a target="_blank" rel="noopener" href="https://macetric.com/threads-creator-tools-explained/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>벤치마킹 구조 현지화</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>복제·크롤링 단속 강화</td><td>구조만 배우고 소재는 우리 화면으로</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>하루 10개 물량전</td><td><span class="badge warn">변동·주의</span></td><td>우리 계정엔 과하다</td><td>공식 권장은 꾸준함, 가중치 비공개</td><td>하루 2편×후크 유형 검증</td><td><a target="_blank" rel="noopener" href="https://postinstantly.com/guides/threads-algorithm">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>스하리·맞팔 품앗이</td><td><span class="badge bad">구버전·폐기</span></td><td>쓰면 안 된다</td><td>반응 교환은 스팸 정책 금지</td><td>타깃 사장님 글에 진심 댓글</td><td><a target="_blank" rel="noopener" href="https://greediersocialmedia.co.uk/threads-policy-bought-likes/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>댓글에 이메일 공개 수집</td><td><span class="badge bad">구버전·폐기</span></td><td>위험하다</td><td>개인정보 공개·스팸 리스크</td><td>진단 폼·카톡 채널 비공개 동선</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>본문 링크는 도달을 죽인다</td><td><span class="badge warn">변동·주의</span></td><td>단정은 틀렸다</td><td>Meta: 링크 하향 아님, 2025-06 제대로 랭킹</td><td>글 자체 가치+프로필 링크 병행</td><td><a target="_blank" rel="noopener" href="https://replyvero.com/guides/threads-algorithm/#what-reduces-reach-on-threads">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>해시태그 여러 개</td><td><span class="badge warn">변동·주의</span></td><td>1개 주제 태그만</td><td>게시물당 주제 1개·50자, 커뮤니티 연결</td><td>가장 관련 있는 주제 1개</td><td><a target="_blank" rel="noopener" href="https://auuptools.com/blog/threads-tags">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>인식→행동 5단계 배분</td><td><span class="badge ok">유효</span></td><td>고가 상품에 맞다</td><td>팔로우 계정 우대로 낯선 도달은 어려워짐</td><td>관심·신뢰 두껍게, 행동은 진단</td><td><a target="_blank" rel="noopener" href="https://reachbrief.com/articles/threads-hits-500-million-users-as-viewer-controlled-feeds-reshape-reach">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>없는 마감·후기 긴급성</td><td><span class="badge bad">구버전·폐기</span></td><td>법·신뢰 리스크</td><td>거짓·과장 광고는 표시광고법 제재</td><td>실제 일정·수용범위만 사실로</td><td><a target="_blank" rel="noopener" href="https://casenote.kr/%EA%B3%95%EC%A0%95%EA%B1%B0%EB%9E%98%EC%9C%84%EC%9B%90%ED%9A%8C/%EC%95%BD%EC%8B%9D2025-094">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>P.A.S.T.O.R 구조</td><td><span class="badge ok">유효</span></td><td>지금도 뼈대다</td><td>채널별 분량은 달라짐</td><td>선시안 페이지에 문제→증거→진단</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>페르소나·숨은 욕구</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>AI로 빠르게 초안 가능</td><td>사장님 한 사람 장면으로 좁히기</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>무조건 쉽게·짧은 문장</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>모바일 우선 더 강해짐</td><td>40자는 기준 아닌 점검선</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-detail-page-structure">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>희소성·사회적 증명 숫자</td><td><span class="badge warn">변동·주의</span></td><td>근거 있을 때만</td><td>허위 수치 심사·제재</td><td>실제 근거 없으면 삭제</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-detail-page-structure">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>Claude 3.7 Sonnet 화면·요금</td><td><span class="badge bad">구버전·폐기</span></td><td>모델 세대 교체</td><td>2026-12 현재 모델·요금 상이</td><td>현재 공식 요금표 확인 후 사용</td><td><a target="_blank" rel="noopener" href="https://llmpass.app/en/blog/claude-api-pricing">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>Image FX·나노바나나 분업</td><td><span class="badge warn">변동·주의</span></td><td>이름·가격 빠르게 변함</td><td>나노바나나 세대 교체, Flow 통합</td><td>도구명보다 합성/생성 역할로</td><td><a target="_blank" rel="noopener" href="https://www.datastudios.org/post/google-nano-banana-3-layer-editing-api-0-034-per-image">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>860px·135pt 고정 규격</td><td><span class="badge warn">변동·주의</span></td><td>채널 규격 우선</td><td>와디즈 스토리 가로 1024px 이하 안내</td><td>올릴 채널 규격 먼저 확인</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>와디즈 긴 상세페이지 공식</td><td><span class="badge warn">변동·주의</span></td><td>심사 기준 변동</td><td>AI 심사·AI 표기 등 추가</td><td>등록 화면 최신 가이드 확인</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-main-image-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>가치 사다리 무료→프리미엄</td><td><span class="badge ok">유효</span></td><td>구조는 유효</td><td>금액 예시는 강의 주장</td><td>무료 선시안→진단→맞춤 외주</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>캠페인→광고세트→광고 3단</td><td><span class="badge ok">유효</span></td><td>뼈대는 같다</td><td>목표·Advantage+ 통합 진행</td><td>목표 1개로 단순하게 시작</td><td><a target="_blank" rel="noopener" href="https://www.creahive.com/guides/meta-campaign-vs-ad-set-budget/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>픽셀 단독 설치</td><td><span class="badge warn">변동·주의</span></td><td>부족하다</td><td>Meta는 픽셀+전환 API 병행 권장</td><td>같은 이벤트를 양쪽+중복제거</td><td><a target="_blank" rel="noopener" href="https://kuraib.site/guides/meta-conversions-api">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>관심사 정밀 타깃·제외</td><td><span class="badge warn">변동·주의</span></td><td>많이 줄었다</td><td>2025 상세타깃 제외 제거·관심사 통합</td><td>넓게+소재로 거르기, 맞춤타깃 제외</td><td><a target="_blank" rel="noopener" href="https://powerads.group/hub/meta-detailed-targeting-exclusions-removed/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>CBO 예산 몰아주기</td><td><span class="badge warn">변동·주의</span></td><td>이름 바뀜</td><td>Advantage+ 캠페인 예산으로 개칭·기본값화</td><td>테스트는 광고세트 예산, 확장 시 캠페인 예산</td><td><a target="_blank" rel="noopener" href="https://adsap.ai/blog/abo-vs-cbo">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>연령×타깃×소재 테스트 매트릭스</td><td><span class="badge ok">유효</span></td><td>원리는 유효</td><td>조합 많으면 학습 분산</td><td>조합 줄이고 소재 차이 크게</td><td><a target="_blank" rel="noopener" href="https://ads.expert/guides/meta-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>CPC 100~300원·CTR 3% 기준</td><td><span class="badge warn">변동·주의</span></td><td>절대 기준 아님</td><td>업종·목표별 차이, 강의 스크린샷과도 차이</td><td>우리 계정 기준선 새로 잡기</td><td><a target="_blank" rel="noopener" href="https://ads.expert/guides/meta-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>전환 모수 100개 기준</td><td><span class="badge warn">변동·주의</span></td><td>공식 기준은 약 50/주</td><td>학습 단계: 마지막 큰 수정 후 1주 약 50결과</td><td>이벤트를 더 자주 일어나는 단계로</td><td><a target="_blank" rel="noopener" href="https://www.mockingbirdhouse.com/learning/campaign-structure/what-is-the-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>성과 나오면 20%씩 증액</td><td><span class="badge warn">변동·주의</span></td><td>공식 규칙 아님</td><td>큰 예산 변경은 학습 재시작 가능</td><td>작게 올리고 며칠 관찰</td><td><a target="_blank" rel="noopener" href="https://www.mintec.co/blog/meta-learning-phase-kill-or-keep/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>할인·환불보장 소재</td><td><span class="badge warn">변동·주의</span></td><td>표현 심사 주의</td><td>개인속성 단정·기만 가격 금지</td><td>혜택은 사실·조건과 함께</td><td><a target="_blank" rel="noopener" href="https://powerads.group/hub/personal-attributes-policy/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>PC로 계정 만들면 무조건 잠김</td><td><span class="badge warn">변동·주의</span></td><td>공식 근거 확인 불가</td><td>공식 도움말에서 해당 규칙 확인 못 함</td><td>공식 가입 경로·폰 인증 보수적으로</td><td><a target="_blank" rel="noopener" href="https://ai.ud.hk/ripple/blog/en/threads-business-account.html">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>링크는 댓글로만</td><td><span class="badge warn">변동·주의</span></td><td>절대 규칙 아님</td><td>링크 하향 부인, 게시물 링크 최대 5개(API)</td><td>본문 가치+댓글/프로필 병행</td><td><a target="_blank" rel="noopener" href="https://postrooster.com/blog/threads-post-limits">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>게시물 삭제하면 도달 급락</td><td><span class="badge warn">변동·주의</span></td><td>공식 근거 확인 불가</td><td>삭제 페널티 공식 안내 확인 못 함</td><td>삭제보다 보관·수정 우선은 보수안</td><td><a target="_blank" rel="noopener" href="https://postinstantly.com/guides/threads-algorithm">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>해시태그 쓰지 마라</td><td><span class="badge warn">변동·주의</span></td><td>주제 태그 1개는 권장</td><td>주제 태그 글 조회수 우세 Meta 내부자료</td><td>주제 1개만 정확히</td><td><a target="_blank" rel="noopener" href="https://www.threadgehog.com/answers/threads-topic-tags">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>예약·자동 게시 무의미</td><td><span class="badge warn">변동·주의</span></td><td>공식 예약 생김</td><td>2025-01 앱 예약 게시 도입</td><td>공식 예약은 사용, 자동 댓글은 금지</td><td><a target="_blank" rel="noopener" href="https://skedsocial.com/blog/schedule-threads-posts">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>크롤링 수집 프로그램</td><td><span class="badge bad">구버전·폐기</span></td><td>쓰면 안 된다</td><td>자동 수집·스크래핑 약관 금지</td><td>링크 수동 저장·구조 메모만</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>부계정 자작 댓글</td><td><span class="badge bad">구버전·폐기</span></td><td>기만 행위</td><td>가짜 참여·반응 교환 금지</td><td>실제 관계 댓글만</td><td><a target="_blank" rel="noopener" href="https://notanai.co/guides/called-a-bot-on-threads">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>하루 3개·짧게·텀 두고</td><td><span class="badge warn">변동·주의</span></td><td>지속 가능성이 핵심</td><td>빈도 가중치 비공개</td><td>우리 운영은 하루 2편 유지</td><td><a target="_blank" rel="noopener" href="https://postify.tech/blog/threads-algorithm-2027">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>프로필 링크 도구(리틀리 등)</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>프로필 링크 5개로 자체 해결 가능</td><td>진단·데모·카톡 3개 우선</td><td><a target="_blank" rel="noopener" href="https://www.thecontentpilotai.com/specs/threads">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></section>
-<section id="tab-supply" class="panel" role="tabpanel"><h2>박팀장 협업 기준표</h2><p>21개 · A 11 · B 6 · C 4 · 외주 단가 미정</p><div class="tw"><table><tr><th>후보</th><th>자료</th><th>분류</th><th>이유</th><th>셀프?</th><th>필요한 것</th><th>제공 형태</th><th>주의</th></tr><tr><td>후크 템플릿 20종</td><td>01·04</td><td><b>A</b></td><td>빈칸 채우기</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>과장 문구 금지</td></tr><tr><td>30일 콘텐츠 캘린더</td><td>01·04</td><td><b>A</b></td><td>날짜·유형 배분표</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>자동 게시 연동 금지</td></tr><tr><td>프로필·고정글 점검표</td><td>01·04</td><td><b>A</b></td><td>체크리스트</td><td>예</td><td>스레드 계정</td><td>무료 템플릿</td><td>허위 성과 금지</td></tr><tr><td>벤치마킹 패턴 보드</td><td>04</td><td><b>A</b></td><td>수동 링크 저장</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>원문 복제·크롤링 금지</td></tr><tr><td>댓글 응대 첫 문장 팩</td><td>01</td><td><b>A</b></td><td>복붙 아닌 참고 문장</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>대량 DM 금지</td></tr><tr><td>페르소나·숨은 욕구 워크시트</td><td>02</td><td><b>A</b></td><td>입력 폼</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>개인정보 최소화</td></tr><tr><td>인트로 3종 변환기</td><td>02</td><td><b>A</b></td><td>공식별 초안</td><td>예</td><td>AI 도구(선택)</td><td>무료 템플릿</td><td>근거 없는 숫자 차단</td></tr><tr><td>P.A.S.T.O.R 초안 생성기</td><td>02</td><td><b>B</b></td><td>AI 프롬프트 세팅 필요</td><td>부분</td><td>AI 계정</td><td>유료 세팅(미정)</td><td>효능·수치 자동생성 금지</td></tr><tr><td>상세페이지 구조 진단기</td><td>02</td><td><b>B</b></td><td>페이지 입력·해석 필요</td><td>부분</td><td>페이지 주소/텍스트</td><td>유료 세팅(미정)</td><td>성과 보장 표현 금지</td></tr><tr><td>가독성·디자인 체커</td><td>02</td><td><b>B</b></td><td>이미지 분석 세팅</td><td>부분</td><td>이미지 파일</td><td>유료 세팅(미정)</td><td>기준 절대화 금지</td></tr><tr><td>구조화 프롬프트 빌더</td><td>02·04</td><td><b>A</b></td><td>폼→복사</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>API 키 저장 금지</td></tr><tr><td>광고 자산 세팅 체크리스트</td><td>03</td><td><b>A</b></td><td>순서 안내</td><td>예</td><td>Meta 계정</td><td>무료 템플릿</td><td>비밀번호 입력 금지</td></tr><tr><td>소재·타깃 테스트 매트릭스</td><td>03</td><td><b>A</b></td><td>조합표 생성</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>자동 집행 금지</td></tr><tr><td>지표 계산기(CPC·CTR·CPM)</td><td>03</td><td><b>A</b></td><td>숫자 입력 계산</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>기준 보장 금지</td></tr><tr><td>성과 대시보드 프리셋</td><td>03</td><td><b>B</b></td><td>계정 데이터 연동</td><td>부분</td><td>광고계정 권한</td><td>유료 세팅(미정)</td><td>토큰 보안</td></tr><tr><td>픽셀+전환 API 점검·설치</td><td>03</td><td><b>B</b></td><td>사이트·계정 연동</td><td>아니오</td><td>사이트 권한·이벤트 설계</td><td>유료 세팅(미정)</td><td>동의·개인정보</td></tr><tr><td>퍼널 오디언스 설계</td><td>03</td><td><b>B</b></td><td>맞춤타깃 세팅</td><td>부분</td><td>픽셀 데이터</td><td>유료 세팅(미정)</td><td>명단 동의 근거</td></tr><tr><td>팬덤링크 매장 세팅</td><td>01</td><td><b>C</b></td><td>매장별 동선·QR·혜택 설계</td><td>아니오</td><td>매장 정보·혜택 조건</td><td>외주 견적(미정)</td><td>할인 원가 매장 부담 고지</td></tr><tr><td>무료 선시안 1화면 제작</td><td>01·02</td><td><b>C</b></td><td>맞춤 화면 제작</td><td>아니오</td><td>요구사항 5가지</td><td>외주 견적(미정)</td><td>실제 고객데이터 금지</td></tr><tr><td>맞춤 앱·홈페이지 제작</td><td>01·02</td><td><b>C</b></td><td>기획·디자인·연동·이관</td><td>아니오</td><td>범위 확정</td><td>외주 견적(미정)</td><td>범위·수정·권리 계약</td></tr><tr><td>상세페이지 전체 제작</td><td>02</td><td><b>C</b></td><td>카피·디자인·심사 대응</td><td>아니오</td><td>제품 근거 자료</td><td>외주 견적(미정)</td><td>표시광고·저작권</td></tr></table></div>
+<div class="card"><h3>공식 자료 교차확인 (2026-12-21)</h3><ul><li>프로필 링크 최대 5개(2025-05) — <a target="_blank" rel="noopener" href="https://www.threads.com/@threads/post/DJrbzTjAakP">Threads 공식 게시물</a></li><li>상세 타깃 제외(Detailed Targeting Exclusions) 제거(2025-01-21) — <a target="_blank" rel="noopener" href="https://developers.facebook.com/blog/post/2025/01/21/removal-of-detailed-targeting-exclusions/">Meta for Developers 공지</a></li><li>학습 단계는 마지막 큰 수정 후 1주에 약 50결과 — Meta Business Help Center 「About the learning phase」(공식 안내)</li></ul><p><small>그 외 항목의 근거는 아래 표의 링크(2차 가이드 포함)이며, 확인일 2026-12-21 기준입니다.</small></p></div>
+<div class="card"><h3>05 가나수 문서 — 별도 판정표 31개</h3><p>05 자료는 도구 세대·유튜브 정책 차이가 커서 <b>05 탭 하단에 따로 31개 판정표</b>(유효 5 · 변동·주의 17 · 구버전·폐기 9)를 두었습니다. 이 탭의 36개 표는 01~04 자료의 판정입니다.</p><p><button type="button" class="tablink" onclick="show('05')">05 가나수 문서 탭 열기 →</button></p></div><div class="tw"><table><tr><th>자료</th><th>기법</th><th>판정</th><th>지금도 먹히는가</th><th>바뀐 점</th><th>대체 전략</th><th>근거</th></tr><tr><td>01</td><td>프로필 4줄·고정글로 팔로우 결정</td><td><span class="badge ok">유효</span></td><td>지금도 먹힌다</td><td>프로필 링크 최대 5개(2025-05)로 확장</td><td>질문·상품·증거·다음행동 순서로 3개만</td><td><a target="_blank" rel="noopener" href="https://macetric.com/threads-creator-tools-explained/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>벤치마킹 구조 현지화</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>복제·크롤링 단속 강화</td><td>구조만 배우고 소재는 우리 화면으로</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>하루 10개 물량전</td><td><span class="badge warn">변동·주의</span></td><td>우리 계정엔 과하다</td><td>공식 권장은 꾸준함, 가중치 비공개</td><td>하루 2편×후크 유형 검증</td><td><a target="_blank" rel="noopener" href="https://postinstantly.com/guides/threads-algorithm">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>스하리·맞팔 품앗이</td><td><span class="badge bad">구버전·폐기</span></td><td>쓰면 안 된다</td><td>반응 교환은 스팸 정책 금지</td><td>타깃 사장님 글에 진심 댓글</td><td><a target="_blank" rel="noopener" href="https://greediersocialmedia.co.uk/threads-policy-bought-likes/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>댓글에 이메일 공개 수집</td><td><span class="badge bad">구버전·폐기</span></td><td>위험하다</td><td>개인정보 공개·스팸 리스크</td><td>진단 폼·카톡 채널 비공개 동선</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>본문 링크는 도달을 죽인다</td><td><span class="badge warn">변동·주의</span></td><td>단정은 틀렸다</td><td>Meta: 링크 하향 아님, 2025-06 제대로 랭킹</td><td>글 자체 가치+프로필 링크 병행</td><td><a target="_blank" rel="noopener" href="https://replyvero.com/guides/threads-algorithm/#what-reduces-reach-on-threads">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>해시태그 여러 개</td><td><span class="badge warn">변동·주의</span></td><td>1개 주제 태그만</td><td>게시물당 주제 1개·50자, 커뮤니티 연결</td><td>가장 관련 있는 주제 1개</td><td><a target="_blank" rel="noopener" href="https://auuptools.com/blog/threads-tags">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>인식→행동 5단계 배분</td><td><span class="badge ok">유효</span></td><td>고가 상품에 맞다</td><td>팔로우 계정 우대로 낯선 도달은 어려워짐</td><td>관심·신뢰 두껍게, 행동은 진단</td><td><a target="_blank" rel="noopener" href="https://reachbrief.com/articles/threads-hits-500-million-users-as-viewer-controlled-feeds-reshape-reach">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>01</td><td>없는 마감·후기 긴급성</td><td><span class="badge bad">구버전·폐기</span></td><td>법·신뢰 리스크</td><td>거짓·과장 광고는 표시광고법 제재</td><td>실제 일정·수용범위만 사실로</td><td><a target="_blank" rel="noopener" href="https://casenote.kr/%EA%B3%95%EC%A0%95%EA%B1%B0%EB%9E%98%EC%9C%84%EC%9B%90%ED%9A%8C/%EC%95%BD%EC%8B%9D2025-094">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>P.A.S.T.O.R 구조</td><td><span class="badge ok">유효</span></td><td>지금도 뼈대다</td><td>채널별 분량은 달라짐</td><td>선시안 페이지에 문제→증거→진단</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>페르소나·숨은 욕구</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>AI로 빠르게 초안 가능</td><td>사장님 한 사람 장면으로 좁히기</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>무조건 쉽게·짧은 문장</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>모바일 우선 더 강해짐</td><td>40자는 기준 아닌 점검선</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-detail-page-structure">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>희소성·사회적 증명 숫자</td><td><span class="badge warn">변동·주의</span></td><td>근거 있을 때만</td><td>허위 수치 심사·제재</td><td>실제 근거 없으면 삭제</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-detail-page-structure">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>Claude 3.7 Sonnet 화면·요금</td><td><span class="badge bad">구버전·폐기</span></td><td>모델 세대 교체</td><td>2026-12 현재 모델·요금 상이</td><td>현재 공식 요금표 확인 후 사용</td><td><a target="_blank" rel="noopener" href="https://llmpass.app/en/blog/claude-api-pricing">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>Image FX·나노바나나 분업</td><td><span class="badge warn">변동·주의</span></td><td>이름·가격 빠르게 변함</td><td>나노바나나 세대 교체, Flow 통합</td><td>도구명보다 합성/생성 역할로</td><td><a target="_blank" rel="noopener" href="https://www.datastudios.org/post/google-nano-banana-3-layer-editing-api-0-034-per-image">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>860px·135pt 고정 규격</td><td><span class="badge warn">변동·주의</span></td><td>채널 규격 우선</td><td>와디즈 스토리 가로 1024px 이하 안내</td><td>올릴 채널 규격 먼저 확인</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>와디즈 긴 상세페이지 공식</td><td><span class="badge warn">변동·주의</span></td><td>심사 기준 변동</td><td>AI 심사·AI 표기 등 추가</td><td>등록 화면 최신 가이드 확인</td><td><a target="_blank" rel="noopener" href="https://sixonebiz.com/blog/wadiz-main-image-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>02</td><td>가치 사다리 무료→프리미엄</td><td><span class="badge ok">유효</span></td><td>구조는 유효</td><td>금액 예시는 강의 주장</td><td>무료 선시안→진단→맞춤 외주</td><td><a target="_blank" rel="noopener" href="https://creazy.app/ko/blogs/wadiz-detail-page-guide">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>캠페인→광고세트→광고 3단</td><td><span class="badge ok">유효</span></td><td>뼈대는 같다</td><td>목표·Advantage+ 통합 진행</td><td>목표 1개로 단순하게 시작</td><td><a target="_blank" rel="noopener" href="https://www.creahive.com/guides/meta-campaign-vs-ad-set-budget/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>픽셀 단독 설치</td><td><span class="badge warn">변동·주의</span></td><td>부족하다</td><td>Meta는 픽셀+전환 API 병행 권장</td><td>같은 이벤트를 양쪽+중복제거</td><td><a target="_blank" rel="noopener" href="https://kuraib.site/guides/meta-conversions-api">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>관심사 정밀 타깃·제외</td><td><span class="badge warn">변동·주의</span></td><td>많이 줄었다</td><td>2025 상세타깃 제외 제거·관심사 통합</td><td>넓게+소재로 거르기, 맞춤타깃 제외</td><td><a target="_blank" rel="noopener" href="https://powerads.group/hub/meta-detailed-targeting-exclusions-removed/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>CBO 예산 몰아주기</td><td><span class="badge warn">변동·주의</span></td><td>이름 바뀜</td><td>Advantage+ 캠페인 예산으로 개칭·기본값화</td><td>테스트는 광고세트 예산, 확장 시 캠페인 예산</td><td><a target="_blank" rel="noopener" href="https://adsap.ai/blog/abo-vs-cbo">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>연령×타깃×소재 테스트 매트릭스</td><td><span class="badge ok">유효</span></td><td>원리는 유효</td><td>조합 많으면 학습 분산</td><td>조합 줄이고 소재 차이 크게</td><td><a target="_blank" rel="noopener" href="https://ads.expert/guides/meta-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>CPC 100~300원·CTR 3% 기준</td><td><span class="badge warn">변동·주의</span></td><td>절대 기준 아님</td><td>업종·목표별 차이, 강의 스크린샷과도 차이</td><td>우리 계정 기준선 새로 잡기</td><td><a target="_blank" rel="noopener" href="https://ads.expert/guides/meta-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>전환 모수 100개 기준</td><td><span class="badge warn">변동·주의</span></td><td>공식 기준은 약 50/주</td><td>학습 단계: 마지막 큰 수정 후 1주 약 50결과</td><td>이벤트를 더 자주 일어나는 단계로</td><td><a target="_blank" rel="noopener" href="https://www.mockingbirdhouse.com/learning/campaign-structure/what-is-the-learning-phase">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>성과 나오면 20%씩 증액</td><td><span class="badge warn">변동·주의</span></td><td>공식 규칙 아님</td><td>큰 예산 변경은 학습 재시작 가능</td><td>작게 올리고 며칠 관찰</td><td><a target="_blank" rel="noopener" href="https://www.mintec.co/blog/meta-learning-phase-kill-or-keep/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>03</td><td>할인·환불보장 소재</td><td><span class="badge warn">변동·주의</span></td><td>표현 심사 주의</td><td>개인속성 단정·기만 가격 금지</td><td>혜택은 사실·조건과 함께</td><td><a target="_blank" rel="noopener" href="https://powerads.group/hub/personal-attributes-policy/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>PC로 계정 만들면 무조건 잠김</td><td><span class="badge warn">변동·주의</span></td><td>공식 근거 확인 불가</td><td>공식 도움말에서 해당 규칙 확인 못 함</td><td>공식 가입 경로·폰 인증 보수적으로</td><td><a target="_blank" rel="noopener" href="https://ai.ud.hk/ripple/blog/en/threads-business-account.html">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>링크는 댓글로만</td><td><span class="badge warn">변동·주의</span></td><td>절대 규칙 아님</td><td>링크 하향 부인, 게시물 링크 최대 5개(API)</td><td>본문 가치+댓글/프로필 병행</td><td><a target="_blank" rel="noopener" href="https://postrooster.com/blog/threads-post-limits">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>게시물 삭제하면 도달 급락</td><td><span class="badge warn">변동·주의</span></td><td>공식 근거 확인 불가</td><td>삭제 페널티 공식 안내 확인 못 함</td><td>삭제보다 보관·수정 우선은 보수안</td><td><a target="_blank" rel="noopener" href="https://postinstantly.com/guides/threads-algorithm">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>해시태그 쓰지 마라</td><td><span class="badge warn">변동·주의</span></td><td>주제 태그 1개는 권장</td><td>주제 태그 글 조회수 우세 Meta 내부자료</td><td>주제 1개만 정확히</td><td><a target="_blank" rel="noopener" href="https://www.threadgehog.com/answers/threads-topic-tags">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>예약·자동 게시 무의미</td><td><span class="badge warn">변동·주의</span></td><td>공식 예약 생김</td><td>2025-01 앱 예약 게시 도입</td><td>공식 예약은 사용, 자동 댓글은 금지</td><td><a target="_blank" rel="noopener" href="https://skedsocial.com/blog/schedule-threads-posts">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>크롤링 수집 프로그램</td><td><span class="badge bad">구버전·폐기</span></td><td>쓰면 안 된다</td><td>자동 수집·스크래핑 약관 금지</td><td>링크 수동 저장·구조 메모만</td><td><a target="_blank" rel="noopener" href="https://outfeed.ai/blog/social-media-automation/">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>부계정 자작 댓글</td><td><span class="badge bad">구버전·폐기</span></td><td>기만 행위</td><td>가짜 참여·반응 교환 금지</td><td>실제 관계 댓글만</td><td><a target="_blank" rel="noopener" href="https://notanai.co/guides/called-a-bot-on-threads">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>하루 3개·짧게·텀 두고</td><td><span class="badge warn">변동·주의</span></td><td>지속 가능성이 핵심</td><td>빈도 가중치 비공개</td><td>우리 운영은 하루 2편 유지</td><td><a target="_blank" rel="noopener" href="https://postify.tech/blog/threads-algorithm-2027">출처</a><br><small>2026-12-21 확인</small></td></tr><tr><td>04</td><td>프로필 링크 도구(리틀리 등)</td><td><span class="badge ok">유효</span></td><td>먹힌다</td><td>프로필 링크 5개로 자체 해결 가능</td><td>진단·데모·카톡 3개 우선</td><td><a target="_blank" rel="noopener" href="https://www.thecontentpilotai.com/specs/threads">출처</a><br><small>2026-12-21 확인</small></td></tr></table></div></section>
+<section id="tab-supply" class="panel" role="tabpanel"><h2>박팀장 협업 기준표</h2><div class="card"><h3>05 가나수 문서 후보 17개는 따로</h3><p>가나수 자료의 협업 후보 17개(A 8 · B 5 · C 4)와 박팀장님께 먼저 물어야 할 결정 질문 5개는 <b>05 탭 ⑦</b>에 정리했습니다. 이 표(21개)는 01~04 자료의 후보입니다.</p><p><button type="button" class="tablink" onclick="show('05')">05 가나수 문서 탭 열기 →</button></p></div><p>21개 · A 11 · B 6 · C 4 · 외주 단가 미정</p><div class="tw"><table><tr><th>후보</th><th>자료</th><th>분류</th><th>이유</th><th>셀프?</th><th>필요한 것</th><th>제공 형태</th><th>주의</th></tr><tr><td>후크 템플릿 20종</td><td>01·04</td><td><b>A</b></td><td>빈칸 채우기</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>과장 문구 금지</td></tr><tr><td>30일 콘텐츠 캘린더</td><td>01·04</td><td><b>A</b></td><td>날짜·유형 배분표</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>자동 게시 연동 금지</td></tr><tr><td>프로필·고정글 점검표</td><td>01·04</td><td><b>A</b></td><td>체크리스트</td><td>예</td><td>스레드 계정</td><td>무료 템플릿</td><td>허위 성과 금지</td></tr><tr><td>벤치마킹 패턴 보드</td><td>04</td><td><b>A</b></td><td>수동 링크 저장</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>원문 복제·크롤링 금지</td></tr><tr><td>댓글 응대 첫 문장 팩</td><td>01</td><td><b>A</b></td><td>복붙 아닌 참고 문장</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>대량 DM 금지</td></tr><tr><td>페르소나·숨은 욕구 워크시트</td><td>02</td><td><b>A</b></td><td>입력 폼</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>개인정보 최소화</td></tr><tr><td>인트로 3종 변환기</td><td>02</td><td><b>A</b></td><td>공식별 초안</td><td>예</td><td>AI 도구(선택)</td><td>무료 템플릿</td><td>근거 없는 숫자 차단</td></tr><tr><td>P.A.S.T.O.R 초안 생성기</td><td>02</td><td><b>B</b></td><td>AI 프롬프트 세팅 필요</td><td>부분</td><td>AI 계정</td><td>유료 세팅(미정)</td><td>효능·수치 자동생성 금지</td></tr><tr><td>상세페이지 구조 진단기</td><td>02</td><td><b>B</b></td><td>페이지 입력·해석 필요</td><td>부분</td><td>페이지 주소/텍스트</td><td>유료 세팅(미정)</td><td>성과 보장 표현 금지</td></tr><tr><td>가독성·디자인 체커</td><td>02</td><td><b>B</b></td><td>이미지 분석 세팅</td><td>부분</td><td>이미지 파일</td><td>유료 세팅(미정)</td><td>기준 절대화 금지</td></tr><tr><td>구조화 프롬프트 빌더</td><td>02·04</td><td><b>A</b></td><td>폼→복사</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>API 키 저장 금지</td></tr><tr><td>광고 자산 세팅 체크리스트</td><td>03</td><td><b>A</b></td><td>순서 안내</td><td>예</td><td>Meta 계정</td><td>무료 템플릿</td><td>비밀번호 입력 금지</td></tr><tr><td>소재·타깃 테스트 매트릭스</td><td>03</td><td><b>A</b></td><td>조합표 생성</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>자동 집행 금지</td></tr><tr><td>지표 계산기(CPC·CTR·CPM)</td><td>03</td><td><b>A</b></td><td>숫자 입력 계산</td><td>예</td><td>없음</td><td>무료 템플릿</td><td>기준 보장 금지</td></tr><tr><td>성과 대시보드 프리셋</td><td>03</td><td><b>B</b></td><td>계정 데이터 연동</td><td>부분</td><td>광고계정 권한</td><td>유료 세팅(미정)</td><td>토큰 보안</td></tr><tr><td>픽셀+전환 API 점검·설치</td><td>03</td><td><b>B</b></td><td>사이트·계정 연동</td><td>아니오</td><td>사이트 권한·이벤트 설계</td><td>유료 세팅(미정)</td><td>동의·개인정보</td></tr><tr><td>퍼널 오디언스 설계</td><td>03</td><td><b>B</b></td><td>맞춤타깃 세팅</td><td>부분</td><td>픽셀 데이터</td><td>유료 세팅(미정)</td><td>명단 동의 근거</td></tr><tr><td>팬덤링크 매장 세팅</td><td>01</td><td><b>C</b></td><td>매장별 동선·QR·혜택 설계</td><td>아니오</td><td>매장 정보·혜택 조건</td><td>외주 견적(미정)</td><td>할인 원가 매장 부담 고지</td></tr><tr><td>무료 선시안 1화면 제작</td><td>01·02</td><td><b>C</b></td><td>맞춤 화면 제작</td><td>아니오</td><td>요구사항 5가지</td><td>외주 견적(미정)</td><td>실제 고객데이터 금지</td></tr><tr><td>맞춤 앱·홈페이지 제작</td><td>01·02</td><td><b>C</b></td><td>기획·디자인·연동·이관</td><td>아니오</td><td>범위 확정</td><td>외주 견적(미정)</td><td>범위·수정·권리 계약</td></tr><tr><td>상세페이지 전체 제작</td><td>02</td><td><b>C</b></td><td>카피·디자인·심사 대응</td><td>아니오</td><td>제품 근거 자료</td><td>외주 견적(미정)</td><td>표시광고·저작권</td></tr></table></div>
 <div class="card"><h3>맞춰야 할 결정</h3><ol><li>A 무료 배포인가 수강생 전용인가?</li><li>B 가격·범위·A/S 기간은?</li><li>C 정산 방식·요율은?</li><li>1차 응대는 누가?</li><li>업데이트·검수는 누가?</li></ol>
 <h3>첫 상품 3개</h3><ol><li>스레드 시작 키트(A)</li><li>상세페이지 진단+초안 세팅(B)</li><li>선시안·팬덤링크 파일럿(C)</li></ol></div></section>
 </main><button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">맨 위로</button>
@@ -120,7 +1176,7 @@ nav button:focus-visible{outline:3px solid #176b45;outline-offset:2px}
    확장: 아래 TAB 배열에 ['nami','나미특강'] 한 줄 추가 +
    <section id="tab-nami" class="panel" role="tabpanel"> 블록 복사 → 끝.
 ──────────────────────────────────────────────────────────────── */
-const TAB=[['summary','5분 요약'],['01','01 스레드 플레이북'],['02','02 상세페이지'],['03','03 메타광고'],['04','04 스레드 강의'],['fact','팩트체크 한눈에'],['supply','박팀장 협업 기준표']].map(([id,label])=>({id,label}));
+const TAB=[['summary','5분 요약'],['01','01 스레드 플레이북'],['02','02 상세페이지'],['03','03 메타광고'],['04','04 스레드 강의'],['05','05 가나수 문서'],['fact','팩트체크 한눈에'],['supply','박팀장 협업 기준표']].map(([id,label])=>({id,label}));
 const nav=document.getElementById('tabs');
 TAB.forEach(t=>{const b=document.createElement('button');b.type='button';b.id='tab-btn-'+t.id;b.textContent=t.label;b.setAttribute('role','tab');b.setAttribute('aria-controls','tab-'+t.id);b.dataset.id=t.id;b.onclick=()=>show(t.id);nav.appendChild(b)});
 function show(id){if(!TAB.some(t=>t.id===id))id='summary';document.querySelectorAll('.panel').forEach(p=>{const on=p.id==='tab-'+id;p.classList.toggle('active',on);p.setAttribute('aria-labelledby','tab-btn-'+id);p.hidden=!on});nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});history.replaceState(null,'','#tab-'+id)}
@@ -128,6 +1184,25 @@ nav.addEventListener('keydown',e=>{const bs=[...nav.querySelectorAll('button')];
 show(location.hash.replace('#tab-','')||'summary');
 /* 모바일 카드형 표: 각 셀에 헤더 라벨(data-label) 부여 */
 document.querySelectorAll('table').forEach(function(tbl){var hs=[].map.call(tbl.rows[0].cells,function(c){return c.textContent.trim()});for(var r=1;r<tbl.rows.length;r++){[].forEach.call(tbl.rows[r].cells,function(c,i){if(c.tagName==='TD')c.setAttribute('data-label',hs[i]||'')})}});
+
+/* ── 밤낮 테마 토글 (☀️ 낮 / 🌙 밤 · localStorage 'ma_theme' 저장, 기본=낮) ── */
+(function(){
+  var KEY='ma_theme',META={day:'#eafaf2',night:'#152a20'};
+  var root=document.documentElement;
+  var btns=[].slice.call(document.querySelectorAll('.theme-switch button[data-theme-set]'));
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function apply(t){
+    t=t==='night'?'night':'day';
+    if(t==='night')root.setAttribute('data-theme','night');else root.removeAttribute('data-theme');
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-theme-set')===t?'true':'false')});
+    if(meta)meta.setAttribute('content',META[t]);
+  }
+  function set(t){apply(t);try{localStorage.setItem(KEY,t)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-theme-set'))})});
+  window.addEventListener('storage',function(e){if(e.key===KEY)apply(e.newValue)});
+  var cur='day';try{if(localStorage.getItem(KEY)==='night')cur='night'}catch(e){}
+  apply(cur);
+})();
 
 /* ── PIN 잠금 (클라이언트 측 게이트 · marketing-dashboard 방식) ── */
 (function(){
