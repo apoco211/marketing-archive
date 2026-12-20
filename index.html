@@ -6,8 +6,7 @@
 4) 탭 버튼은 배열로 자동 생성되므로 버튼 HTML은 손대지 않음
 5) 주소는 #tab-nami 형태로 공유 가능
 -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#123524">
-<title>빌더스튜디오랩 마케팅 아카이브</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>marketing-archive</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;font-size:16px;line-height:1.65;color:#17202a;background:#f6f7f9}
 header{background:#123524;color:#fff;padding:28px 20px}main{max-width:1180px;margin:auto;padding:20px}
@@ -67,7 +66,15 @@ nav button:focus-visible{outline:3px solid #176b45;outline-offset:2px}
   .tw td::before{color:#a9b6ae}
   a{color:#7cc0ff}
 }
-</style></head><body class="locked">
+</style><link rel="manifest" href="./manifest.json?v=버전 미상-1797803446870">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=버전 미상-1797803446870">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-title" content="marketing-archive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=버전 미상-1797803446870">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=버전 미상-1797803446870">
+</head><body class="locked">
 <div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
  <div class="lock-card">
   <div class="lock-icon" aria-hidden="true">🔒</div>
@@ -169,4 +176,5 @@ document.querySelectorAll('table').forEach(function(tbl){var hs=[].map.call(tbl.
   var ok=false;try{ok=sessionStorage.getItem(KEY)==='1'}catch(e){}
   if(ok)unlock();
 })();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'))}</script>
+</body></html>
