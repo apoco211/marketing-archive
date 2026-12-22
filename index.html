@@ -420,15 +420,77 @@ details.subacc>summary small{font-weight:500;color:var(--muted);font-size:12px}
 .subacc-body p{margin:7px 0;font-size:13.5px;line-height:1.6}
 .subacc-body .we,.subacc-body .caution{margin:8px 0;font-size:13px}
 @media(max-width:640px){details.subacc>summary{font-size:13px;padding:8px 10px}.subacc-body{padding:4px 10px 10px}.tw td>span{min-width:0}.tw td small{white-space:normal}}
-</style><link rel="manifest" href="./manifest.json?v=20261222-pr14">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261222-pr14">
+
+/* ── PR #15: 🎬 영상 팩트체크 카드(썸네일 + 주장/팩트체크/활용점) + 모바일 잘림 수정 ── */
+:root{--fcx-claim-bg:#eef4ff;--fcx-claim-bd:#c7d9f6;--fcx-claim-fg:#163a6e;--fcx-fact-bg:#fff6e3;--fcx-fact-bd:#efd397;--fcx-fact-fg:#5d4200;--fcx-use-bg:#e9f8ef;--fcx-use-bd:#bde5cd;--fcx-use-fg:#0d5535;--fcx-claim-pill:#2563eb;--fcx-fact-pill:#b45309;--fcx-use-pill:#0f7a4a;--fcx-thumb-bg:#0d2b1f}
+html[data-theme="night"]{--fcx-claim-bg:#15243a;--fcx-claim-bd:#2c4a76;--fcx-claim-fg:#d5e5ff;--fcx-fact-bg:#2e2213;--fcx-fact-bd:#5c4523;--fcx-fact-fg:#ffe0ad;--fcx-use-bg:#14291f;--fcx-use-bd:#2b5240;--fcx-use-fg:#cdf3df;--fcx-claim-pill:#3b82f6;--fcx-fact-pill:#d97706;--fcx-use-pill:#178a58}
+#tab-fc{min-width:0;max-width:100%}
+#tab-fc .card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#tab-fc .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tab-fc .kv{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+#tab-fc details.acc{scroll-margin-top:64px}
+#tab-fc .acc-body{min-width:0;overflow-wrap:anywhere}
+#tab-fc .acc-body li,#tab-fc .acc-body p{overflow-wrap:anywhere}
+#tab-fc .tw{max-width:100%}
+#tab-fc .tw td,#tab-fc .tw td>span,#tab-fc .tw td a,#tab-fc .tw td code{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+#tab-fc .fcx-rows,#tab-fc .fcx-meta,#tab-fc .fcx-orig,#tab-fc .fcx-sum{min-width:0;max-width:100%}
+.fcx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:12px 0 14px;align-items:stretch}
+.fcx-card{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow)}
+.fcx-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:var(--fcx-thumb-bg);overflow:hidden;min-width:0;text-decoration:none;color:#fff}
+.fcx-thumb img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;background:var(--fcx-thumb-bg)}
+.fcx-thumb:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.fcx-thumb__num,.fcx-thumb__len{position:absolute;z-index:2;font-size:12px;font-weight:800;line-height:1.2;padding:4px 8px;border-radius:8px;background:rgba(6,20,14,.84);color:#fff;letter-spacing:.01em}
+.fcx-thumb__num{top:8px;left:8px}
+.fcx-thumb__len{right:8px;bottom:8px}
+.fcx-guide{background:linear-gradient(135deg,#0f7a4a 0%,#0b3d5c 100%)}
+.fcx-guide svg{display:block;width:100%;height:100%}
+.fcx-body{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;padding:12px}
+.fcx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.fcx-badge{display:inline-block;max-width:100%;font-size:11.5px;font-weight:700;line-height:1.35;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--soft-border);color:var(--soft-fg);overflow-wrap:anywhere}
+.fcx-verdict{font-size:11.5px}
+.fcx-title{margin:0;font-size:14px;line-height:1.42;font-weight:800;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.fcx-orig{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fcx-link{display:inline-flex;align-items:center;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--btn-text);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.fcx-link:hover{filter:brightness(.97)}
+.fcx-link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.fcx-tag{font-size:11.5px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.fcx-rows{display:flex;flex-direction:column;gap:6px}
+.fcx-row{min-width:0;border:1px solid;border-radius:10px;padding:7px 10px;font-size:12.8px;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere}
+.fcx-row--claim{background:var(--fcx-claim-bg);border-color:var(--fcx-claim-bd);color:var(--fcx-claim-fg)}
+.fcx-row--fact{background:var(--fcx-fact-bg);border-color:var(--fcx-fact-bd);color:var(--fcx-fact-fg)}
+.fcx-row--use{background:var(--fcx-use-bg);border-color:var(--fcx-use-bd);color:var(--fcx-use-fg)}
+.fcx-lab{display:inline-block;font-size:11px;font-weight:800;line-height:1.45;padding:0 7px;border-radius:999px;color:#fff;margin-right:5px;vertical-align:1px;white-space:nowrap}
+.fcx-row--claim .fcx-lab{background:var(--fcx-claim-pill)}
+.fcx-row--fact .fcx-lab{background:var(--fcx-fact-pill)}
+.fcx-row--use .fcx-lab{background:var(--fcx-use-pill)}
+.fcx-more{width:100%;min-height:40px;margin-top:auto;padding:8px 12px;border:1px solid var(--accent);border-radius:10px;background:var(--card);color:var(--accent);font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
+html[data-theme="night"] .fcx-more{color:#8fe6b8;border-color:#3f8a67}
+.fcx-more:hover{filter:brightness(.97)}
+.fcx-more:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.fcx-sum{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px;min-width:0}
+.fcx-sum__h{margin:0;font-size:12px;font-weight:800;color:var(--muted)}
+.fcx-sum .fcx-row{font-size:13.2px}
+.fcx-note{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+@media(max-width:640px){
+  #tab-fc .card{padding:14px 12px}
+  #tab-fc .glance{grid-template-columns:minmax(0,1fr)}
+  .fcx-cards{grid-template-columns:minmax(0,1fr);gap:12px}
+  .fcx-body{padding:10px}
+  .fcx-title{font-size:13.5px}
+  .fcx-row{padding:7px 9px;font-size:12.5px}
+  .fcx-sum .fcx-row{font-size:12.8px}
+  #tab-fc .tw td{flex-wrap:wrap}
+  #tab-fc .tw td::before{flex:0 0 68px}
+}
+</style><link rel="manifest" href="./manifest.json?v=20261222-pr15">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261222-pr15">
 <meta name="theme-color" content="#eafaf2">
 <meta name="apple-mobile-web-app-title" content="marketing-archive">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{if(localStorage.getItem('ma_theme')==='night'){document.documentElement.setAttribute('data-theme','night');document.querySelector('meta[name="theme-color"]').setAttribute('content','#152a20')}}catch(e){}</script>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261222-pr14">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=20261222-pr14">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261222-pr15">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=20261222-pr15">
 </head><body class="locked">
 <div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
  <div class="lock-card">
@@ -6462,15 +6524,80 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
 <div class="sec-head"><h3>이 탭이 뭔지 한눈에</h3><button type="button" class="nbadge part-n" data-nsec="fc__intro" hidden aria-label="이 파트 미확인 메모 보기" title="이 파트 미확인 메모">0</button><span class="sec-act"><button type="button" class="memo-btn" data-sec="fc__intro" aria-label="이 파트 메모 열기">💬 메모</button></span></div>
 <p><b>한 줄로:</b> 외부 유튜브 영상 5건과 노션 가이드 1건(업리카)의 수익화·자동화 주장을 <b>① 영상 정체·요약 → ② 팩트체크 판정 → ③ 취할 기법 → ④ 버릴 과장·리스크 → ⑤ 우리 적용점</b> 순서로 정리한 <b>외부 영상 팩트체크 아카이브</b>입니다. 영상에서 확인된 사실, 강사·플랫폼의 주장, 우리 판단을 구분해 표기합니다.</p>
 <div class="caution" data-label="표기 원칙 — 그대로 사실로 옮기지 않습니다">수익·성과·수강생 수치는 전부 <b>강사·플랫폼 주장(미검증)</b>이고, 플랫폼 정책·요금·약관은 <b>확인일 2026-12-21~22 기준</b>입니다(변경 가능). 유튜브 공식 문서에서 확인되지 않는 명칭은 <b>공식 확인 불가</b>로 표기합니다. 영상 속 공포·희소성 프레이밍은 그대로 받아들이지 않고 공개 보도·공식 발표·우리 운영 기준으로 대조합니다.</div>
+<h3 class="sec-h" id="fcx-cards-title">🎬 영상 팩트체크 카드 6건 <small>썸네일·원본 보기 ↗를 누르면 원본이 열리고, 상세 분석 버튼을 누르면 아래 ①~⑤ 아코디언이 열립니다</small></h3>
+<div class="fcx-cards" id="fcx-cards">
+<article class="fcx-card" id="fcx__card1" data-fcx-card="fc__acc1">
+<a class="fcx-thumb" href="https://www.youtube.com/watch?v=YsXv_tF32Og" target="_blank" rel="noopener" aria-label="돈버튼 × 링밥 — “전재산 3억날리고 인생역전” 숙소사진 복사만하고 일당 300? 무자본으로 누구나 쉽게 원본 열기"><img src="https://i.ytimg.com/vi/YsXv_tF32Og/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/YsXv_tF32Og/mqdefault.jpg'" alt="돈버튼 × 링밥 영상 썸네일" loading="lazy" decoding="async" width="480" height="360"><span class="fcx-thumb__num">#1</span><span class="fcx-thumb__len">1:00:04</span></a>
+<div class="fcx-body">
+<div class="fcx-meta"><span class="fcx-badge">돈버튼 × 링밥</span><span class="fcx-badge">2026-12-18</span><span class="badge warn fcx-verdict">부분 채택</span></div>
+<h4 class="fcx-title">“전재산 3억날리고 인생역전” 숙소사진 복사만하고 일당 300? 무자본으로 누구나 쉽게</h4>
+<div class="fcx-orig"><a class="fcx-link" href="https://www.youtube.com/watch?v=YsXv_tF32Og" target="_blank" rel="noopener">▶ 원본 보기 ↗</a><span class="fcx-tag">강의 퍼널</span></div>
+<div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>자본 0원·폰 하나로 쿠팡 여행 쇼츠를 만들어 누적 5억, 최고 월 9,000만 원. 하루 20분이면 된다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>수익·수강생 수치는 강사 주장(미검증). 튜토리얼 골격은 실제 기법이나, 타 플랫폼 이미지 캡처·1인칭 후기는 저작권·허위광고 위험.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>가져오기: 소구점 Top 7→대본, 첫 프레임 텍스트, 1문장 1컷, 무음 제거·1.15배속. 버리기: 수익 인증 인용·가짜 후기.</div></div>
+<button type="button" class="fcx-more" data-fcx-open="fc__acc1" aria-controls="fc__acc1" aria-expanded="true">상세 분석 펼쳐보기 ↓</button>
+</div>
+</article>
+<article class="fcx-card" id="fcx__card2" data-fcx-card="fc__acc2">
+<a class="fcx-thumb" href="https://youtu.be/ZzjcGQ11erQ?si=i5eXC7Dz5LCSdbND" target="_blank" rel="noopener" aria-label="머니코치 최준호 — 피클 블로그 자동화, 네이버 아이디까지 정지됩니다 (버드 출시 때문?) 원본 열기"><img src="https://i.ytimg.com/vi/ZzjcGQ11erQ/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZzjcGQ11erQ/mqdefault.jpg'" alt="머니코치 최준호 영상 썸네일" loading="lazy" decoding="async" width="480" height="360"><span class="fcx-thumb__num">#2</span><span class="fcx-thumb__len">11:42</span></a>
+<div class="fcx-body">
+<div class="fcx-meta"><span class="fcx-badge">머니코치 최준호</span><span class="fcx-badge">2026-12-20</span><span class="badge warn fcx-verdict">주의·리스크</span></div>
+<h4 class="fcx-title">피클 블로그 자동화, 네이버 아이디까지 정지됩니다 (버드 출시 때문?)</h4>
+<div class="fcx-orig"><a class="fcx-link" href="https://youtu.be/ZzjcGQ11erQ?si=i5eXC7Dz5LCSdbND" target="_blank" rel="noopener">▶ 원본 보기 ↗</a><span class="fcx-tag">정책·리스크</span></div>
+<div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>자동화 로그인·게재는 1건만 올려도 제재. 12/2 피클 차단→12/16 ‘버드’ 출시로 외부 AI는 막히고 네이버 ID 전체가 위험하다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>약관 4문서·12/2 피클 차단·12/16 버드 출시는 사실. ‘1건만으로 영구정지’는 과장 — 기준은 AI가 아니라 사람이 직접 로그인·게시했는가.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>유지: 소량 고효율 + 사람 리듬 PC 브릿지(임시저장 1회→직접 발행) + 1편 전환 최적화. 버리기: 자동 로그인·발행 클릭·쪽지 자동화.</div></div>
+<button type="button" class="fcx-more" data-fcx-open="fc__acc2" aria-controls="fc__acc2" aria-expanded="false">상세 분석 펼쳐보기 ↓</button>
+</div>
+</article>
+<article class="fcx-card" id="fcx__card3" data-fcx-card="fc__acc3">
+<a class="fcx-thumb" href="https://youtu.be/0QtdqbkiCmI?si=8k90iMrgEQd1R4S8" target="_blank" rel="noopener" aria-label="플랜비노트 — 네이버 창업자가 직접 "검색 시대 끝났다" 선언했습니다 | 2027년 블로그 부업 이렇게 안 바꾸면 뒤처집니다 원본 열기"><img src="https://i.ytimg.com/vi/0QtdqbkiCmI/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0QtdqbkiCmI/mqdefault.jpg'" alt="플랜비노트 영상 썸네일" loading="lazy" decoding="async" width="480" height="360"><span class="fcx-thumb__num">#3</span><span class="fcx-thumb__len">11:24</span></a>
+<div class="fcx-body">
+<div class="fcx-meta"><span class="fcx-badge">플랜비노트</span><span class="fcx-badge">2026-12-12</span><span class="badge warn fcx-verdict">부분 사실·과장</span></div>
+<h4 class="fcx-title">네이버 창업자가 직접 "검색 시대 끝났다" 선언했습니다 | 2027년 블로그 부업 이렇게 안 바꾸면 뒤처집니다</h4>
+<div class="fcx-orig"><a class="fcx-link" href="https://youtu.be/0QtdqbkiCmI?si=8k90iMrgEQd1R4S8" target="_blank" rel="noopener">▶ 원본 보기 ↗</a><span class="fcx-tag">뉴스 해설·저가 퍼널</span></div>
+<div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>‘검색 시대 끝났다’ 선언. 2027년 블로그는 경험·실사용·구조화 글이 살아남고 쇼핑커넥트 글이 우대받는다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>뉴스 해설(한경 12-12 A1)은 충실. ‘직접 선언’은 워크숍 발언 요약 과장, ‘쇼핑커넥트 우대’는 미검증, ‘7일 7.7%’는 자기보고·표본 1개.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>가져오기: 뉴스 훅→무료 진단 도구→소액 상품 구조, Before/After 제목, AI 인용 요약박스. 버리기: 헤드라인 과장 인용·미검증 예측.</div></div>
+<button type="button" class="fcx-more" data-fcx-open="fc__acc3" aria-controls="fc__acc3" aria-expanded="false">상세 분석 펼쳐보기 ↓</button>
+</div>
+</article>
+<article class="fcx-card" id="fcx__card4" data-fcx-card="fc__acc4">
+<a class="fcx-thumb" href="https://www.youtube.com/watch?v=QKb0kzep5FM" target="_blank" rel="noopener" aria-label="로다준 — 뮤즈 AI로 AI 비서 24시간 자동화 원본 열기"><img src="https://i.ytimg.com/vi/QKb0kzep5FM/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/QKb0kzep5FM/mqdefault.jpg'" alt="로다준 영상 썸네일" loading="lazy" decoding="async" width="480" height="360"><span class="fcx-thumb__num">#4</span><span class="fcx-thumb__len">45:06</span></a>
+<div class="fcx-body">
+<div class="fcx-meta"><span class="fcx-badge">로다준</span><span class="fcx-badge">2026-12-19</span><span class="badge bad fcx-verdict">과장·위험 다수</span></div>
+<h4 class="fcx-title">뮤즈 AI로 AI 비서 24시간 자동화</h4>
+<div class="fcx-orig"><a class="fcx-link" href="https://www.youtube.com/watch?v=QKb0kzep5FM" target="_blank" rel="noopener">▶ 원본 보기 ↗</a><span class="fcx-tag">신상품·강의 퍼널</span></div>
+<div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>메타 뮤즈로 자동 로그인·캡차 통과·릴스 제작·게시까지 ‘완전 자동화’로 4천만 원. 사진만 올려도 수익, 남의 영상 재편집이 잘 된다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>뮤즈 출시(12-10)·공식 커넥터·무료+주간 한도는 사실. ‘쿠팡 3.3%’는 원천징수율(기본 3%), ‘자동 로그인·재편집·사진 수익’은 과장·위험.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>가져오기: 숫자 벤치마킹, 세팅 MD, 5명 오디션·‘깎기’ 루프, 캔바 캐러셀, 승인 게이트. 버리기: 자동 로그인·캡차·재편집·다계정·자동 DM.</div></div>
+<button type="button" class="fcx-more" data-fcx-open="fc__acc4" aria-controls="fc__acc4" aria-expanded="false">상세 분석 펼쳐보기 ↓</button>
+</div>
+</article>
+<article class="fcx-card" id="fcx__card5" data-fcx-card="fc__acc5">
+<a class="fcx-thumb" href="https://youtu.be/mDL0ab0rS1U?si=5zuxFdb7nr64q3M8" target="_blank" rel="noopener" aria-label="10트만 — AI랑 쿠팡 파트너스로 하루 10만 원 벌 수 있을까? 원본 열기"><img src="https://i.ytimg.com/vi/mDL0ab0rS1U/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mDL0ab0rS1U/mqdefault.jpg'" alt="10트만 영상 썸네일" loading="lazy" decoding="async" width="480" height="360"><span class="fcx-thumb__num">#5</span><span class="fcx-thumb__len">17:20</span></a>
+<div class="fcx-body">
+<div class="fcx-meta"><span class="fcx-badge">10트만</span><span class="fcx-badge">2026-12-10</span><span class="badge ok fcx-verdict">검증 콘텐츠(기준선)</span></div>
+<h4 class="fcx-title">AI랑 쿠팡 파트너스로 하루 10만 원 벌 수 있을까?</h4>
+<div class="fcx-orig"><a class="fcx-link" href="https://youtu.be/mDL0ab0rS1U?si=5zuxFdb7nr64q3M8" target="_blank" rel="noopener">▶ 원본 보기 ↗</a><span class="fcx-tag">실험·검증 (반강의)</span></div>
+<div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>AI가 스레드·카톡·웹사이트에 글을 자동 배포해 10일간 하루 10만 원 도전. 결과는 글 100개·수익 13,148원(약 4만 원 적자).</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>합리적 결론·#1 반증 기준선. 수수료 3%·손익은 정확(n=1). ‘링크=노출 급감’은 Threads 공식과 어긋남. 카톡 자동전송·대가성·클릭 수 공개는 위험.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>가져오기: ‘10일 실험→일별 데이터→손익 공개’ 포맷, 정직 회계, 역산. 버리기: 오픈채팅 자동 전송·쿠팡 링크 자동 생성·대가성 문구 누락.</div></div>
+<button type="button" class="fcx-more" data-fcx-open="fc__acc5" aria-controls="fc__acc5" aria-expanded="false">상세 분석 펼쳐보기 ↓</button>
+</div>
+</article>
+<article class="fcx-card" id="fcx__card6" data-fcx-card="fc__acc6">
+<a class="fcx-thumb fcx-guide" href="https://vaulted-utensil-84d.notion.site/42df23b1e745817c9bdee08b3690e357" target="_blank" rel="noopener" aria-label="업리카 노션 가이드 원문 열기"><svg viewBox="0 0 480 270" role="img" aria-label="업리카 노션 가이드 · uplika.com" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <defs><linearGradient id="fcxGuideBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f7a4a"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient></defs>
+  <rect width="480" height="270" fill="url(#fcxGuideBg)"/>
+  <circle cx="404" cy="68" r="72" fill="rgba(255,255,255,.08)"/>
+  <circle cx="78" cy="212" r="52" fill="rgba(255,255,255,.07)"/>
+  <text x="24" y="132" font-size="34" font-weight="800" fill="#ffffff">업리카 노션 가이드</text>
+  <text x="24" y="170" font-size="19" font-weight="600" fill="#c9f2dc">인스타 릴스 → 네이버 클립 임시저장</text>
+  <text x="24" y="230" font-size="16" font-weight="600" fill="#a7e3c4">uplika.com · 2026-12-22</text>
+ </svg><span class="fcx-thumb__num">#6</span><span class="fcx-thumb__len">노션 가이드</span></a>
+<div class="fcx-body">
+<div class="fcx-meta"><span class="fcx-badge">업리카(uplika)</span><span class="fcx-badge">2026-12-22</span><span class="badge warn fcx-verdict">조건부 채택(주의)</span></div>
+<h4 class="fcx-title">인스타 릴스 네이버 클립 자동 업로드 가이드 (업리카)</h4>
+<div class="fcx-orig"><a class="fcx-link" href="https://vaulted-utensil-84d.notion.site/42df23b1e745817c9bdee08b3690e357" target="_blank" rel="noopener">노션 가이드 ↗</a><span class="fcx-tag">노션 가이드·외부 툴 소개</span></div>
+<div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>업리카 크롬 확장+AI로 인스타 릴스를 네이버 클립 임시저장함까지 자동 업로드. 태그·최종 ‘공개’만 사람이 누르면 매달 포인트를 받는다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>조건부 채택(주의). 가이드도 ‘임시저장도 불안’ 경고. 확장이 세션 조작·정보 보관 → 허용 예외 없음, 주간 자동 실행은 영구제한.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>본계정 업리카 미사용. 가져오기: 300자 캡션·해시태그·장소 태그 ‘한 세트 패키지’+마무리 3체크. 실행: 공식 PC 웹 주 2회 수동(4주 8편).</div></div>
+<button type="button" class="fcx-more" data-fcx-open="fc__acc6" aria-controls="fc__acc6" aria-expanded="false">상세 분석 펼쳐보기 ↓</button>
+</div>
+</article>
+</div>
 <div class="glance">
- <div class="kv"><b>#1 돈버튼 × 링밥 — 쿠팡 여행 쇼츠 "일당 300?"</b>2026-12-18 · 1:00:04 · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YsXv_tF32Og">youtube.com/watch?v=YsXv_tF32Og</a> — 디하클 무료 특강(12-20) 홍보 영상. 실용 튜토리얼 골격은 가져오되, 수익 인증·정책/저작권 누락·AI 표시·대가성 문구 리스크는 버립니다.</div>
- <div class="kv"><b>#2 머니코치 최준호 — 피클 블로그 자동화, 네이버 ID까지 정지?</b>2026-12-20 · 11:42 · <a target="_blank" rel="noopener" href="https://youtu.be/ZzjcGQ11erQ?si=i5eXC7Dz5LCSdbND">youtu.be/ZzjcGQ11erQ</a> — 자동화 로그인·게재 약관 위반, 12/2 피클 차단 → 12/16 ‘버드’ 출시, AI 회사 면책·네이버 ID 전체 리스크, 단기 노출 vs 장기 지수. 네이버 공식 약관 4문서(2026-12-16 시행 이용약관·계정 운영정책, 2026-07-07 적용 게시물 운영정책, 버드 이용약관 제5조)와 실제 보호조치 사례(김씨네 랩 임시저장 단계 3주 보호조치)까지 2026-12-21 대조. 우리 합의 기준(소량 고효율 · 사람 리듬 PC 브릿지 · 1편 전환 최적화) + 🛡️ 안전선 수위표(🟢/🟡/🔴)를 함께 정리.</div>
- <div class="kv"><b>#3 플랜비노트 — 네이버 “검색 시대 끝났다”? 3,000원 PDF·무료 진단 퍼널</b>2026-12-12 · 11:24 · <a target="_blank" rel="noopener" href="https://youtu.be/0QtdqbkiCmI?si=8k90iMrgEQd1R4S8">youtu.be/0QtdqbkiCmI</a> — 뉴스 해설은 충실(한경 12-12 A1·네이버 보도자료 12-10·12-16 대응)하지만 제목 “창업자가 직접 ‘검색 시대 끝났다’ 선언”은 내부 워크숍 발언 요약 과장. “쇼핑커넥트 글 우대”·“티스토리 듀얼 전략”·“7일 전환율 7.7%”는 미검증·조건부·자기보고. 가져올 것은 “뉴스 훅 → 무료 도구 9종 → 3,000원 전자책”의 저가 퍼널 구조.</div>
- <div class="kv"><b>#4 로다준 — 뮤즈 AI로 AI 비서 24시간 자동화</b>2026-12-19 · 45:06 · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QKb0kzep5FM">youtube.com/watch?v=QKb0kzep5FM</a> — 신상품(뮤즈) + 수익 인증 + 희소성형 강의 퍼널. 뮤즈 한국 출시 12-10·공식 Instagram 커넥터·승인 후 게시·무료+주간 한도는 사실. “쿠팡 3.3%”(원천징수)·“사진만 올려도 수익”(초대제)·“메타니까 자동 로그인·캡차 통과”·“남의 영상 재편집 우선”은 과장·위험. 🛡️ 뮤즈·인스타 자동화 안전선 수위표(🟢/🟡/🔴) 수록.</div>
- <div class="kv"><b>#5 10트만 — AI랑 쿠팡 파트너스로 하루 10만 원 벌 수 있을까?</b>2026-12-10 · 17:20 · <a target="_blank" rel="noopener" href="https://youtu.be/mDL0ab0rS1U?si=5zuxFdb7nr64q3M8">youtu.be/mDL0ab0rS1U</a> — 파는 것 없는 “10일 실험 공개” 검증 콘텐츠(#1의 수익 주장을 반증하는 기준선). 글 100개·조회 8,331·팔로워 1명·수익 13,148원, 구독료 53,000원 빼면 약 4만 원 적자(자기보고·n=1). “하루 10만 원 불가·자동화는 곱하기”는 합리적, 과정의 카톡 자동전송·AI 링크 연결·대가성 문구 누락·클릭 수 공개는 버릴 위험 구역.</div>
- <div class="kv"><b>#6 인스타 릴스 네이버 클립 자동 업로드 가이드 (업리카)</b>2026-12-22 · 노션 가이드 · <a target="_blank" rel="noopener" href="https://vaulted-utensil-84d.notion.site/42df23b1e745817c9bdee08b3690e357">vaulted-utensil-84d.notion.site/42df23b1e745817c9bdee08b3690e357</a> — 노션 가이드 / 외부 툴 소개(uplika 크롬 확장). 인스타 릴스를 업리카+AI로 네이버 클립 <b>임시저장함</b>까지만 자동 업로드하고 쇼핑/광고 태그·최종 ‘공개’만 사람이 누르는 방식. 판정 <b>조건부 채택(주의)</b> — 안전선 구조는 같지만 확장의 로그인 세션 자동 조작·정기 자동 실행은 약관·제재 리스크 동일. 실무 결론: 본계정 업리카 미사용, 공식 PC 웹 주 2회 수동(4주 8편 파일럿).</div>
  <div class="kv"><b>이 탭이 답하는 질문</b>“이 영상에서 무엇이 사실이고, 무엇을 가져오면 되며, 무엇은 버려야 하나?”</div>
- <div class="kv"><b>읽는 법</b>각 아코디언 카드 안에 ① → ⑤ 5단계가 순서대로 들어 있습니다. 이 카드와 각 카드의 <b>💬 메모</b> 버튼으로 전/박 공유 메모를 남기고 <b>✅ 반영하기</b>로 반영 상태를 관리합니다.</div>
+ <div class="kv"><b>읽는 법</b>위 카드는 <b>주장 · 팩트체크 · 활용점</b> 3줄 요약입니다. 각 카드의 <b>상세 분석 펼쳐보기 ↓</b> 버튼으로 ①→⑤ 5단계 아코디언을 열고, <b>💬 메모</b> 버튼으로 전/박 공유 메모를 남기고 <b>✅ 반영하기</b>로 반영 상태를 관리합니다.</div>
 </div>
 <div class="formula">영상 5건 + 노션 가이드 1건 → ① 정체·요약 → ② 팩트체크 판정 → ③ 취할 기법 → ④ 버릴 과장·리스크 → ⑤ 우리 적용점</div>
 <h3>한눈에 결론 — 영상 5건 + 노션 가이드 1건 + 우리 기준</h3>
@@ -6501,6 +6628,7 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
 
 <details class="acc" open id="fc__acc1" data-sec="fc__acc1"><summary><span class="s-title">① 돈버튼 × 링밥 — 쿠팡 여행 쇼츠 “일당 300?” (2026-12-18)</span><button type="button" class="nbadge part-n" data-nsec="fc__acc1" hidden aria-label="이 파트 미확인 메모 보기" title="이 파트 미확인 메모">0</button><span class="tag">강의 퍼널</span><span class="s-act"><button type="button" class="memo-btn" data-sec="fc__acc1" aria-label="이 파트 메모 열기">💬 메모</button></span></summary>
 <div class="acc-body">
+<div class="fcx-sum" aria-label="한눈에 요약 — 주장·팩트체크·활용점"><p class="fcx-sum__h">한눈에 요약 — 주장 · 팩트체크 · 활용점</p><div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>자본 0원·폰 하나로 쿠팡 여행 쇼츠를 만들어 누적 5억, 최고 월 9,000만 원. 하루 20분이면 된다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>수익·수강생 수치는 강사 주장(미검증). 튜토리얼 골격은 실제 기법이나, 타 플랫폼 이미지 캡처·1인칭 후기는 저작권·허위광고 위험.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>가져오기: 소구점 Top 7→대본, 첫 프레임 텍스트, 1문장 1컷, 무음 제거·1.15배속. 버리기: 수익 인증 인용·가짜 후기.</div></div></div>
 <h4>① 영상 정체·요약</h4>
 <div class="tw"><table><tr><th>항목</th><th>내용</th></tr><tr><td><span>제목</span></td><td><span>“전재산 3억날리고 인생역전” 숙소사진 복사만하고 일당 300? 무자본으로 누구나 쉽게</span></td></tr><tr><td><span>채널 · 출연</span></td><td><span>돈버튼 (구독자 1.97천명) · 진행자(돈버튼) + 링밥(쇼핑 쇼츠 강사)</span></td></tr><tr><td><span>게시일 · 길이</span></td><td><span>2026-12-18 · 1:00:04 (60분 4초)</span></td></tr><tr><td><span>조회 · 반응</span></td><td><span>조회수 7,981회 · 좋아요 176 · 댓글 20 (2026-12-21 20:46 확인)</span></td></tr><tr><td><span>원본 링크</span></td><td><span><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YsXv_tF32Og">https://www.youtube.com/watch?v=YsXv_tF32Og</a></span></td></tr><tr><td><span>설명란 링크</span></td><td><span>카카오 오픈채팅 <code>https://open.kakao.com/o/gIINr2Wi</code> — “12월 20일 무료 라이브 특강”, “AI 프롬프트 모음집 무료 제공”</span></td></tr><tr><td><span>영상의 정체</span></td><td><span>독립 리뷰가 아니라 <b>디지털노마드 하이클래스(디하클)의 무료 특강(2026-12-20 일요일 19:00) 홍보 영상</b>. 같은 날짜의 디하클 프로모션 메일(<code>https://dihaletter.stibee.com/p/275/</code>)이 강사 링밥의 정규강의 ‘폰편집월9천쿠팡’과 자동화 SaaS ‘링밥닷컴 2.0’을 소개하며, 영상에서 유도한 오픈채팅·댓글 키워드가 그 특강 퍼널로 연결됨. (특강 날짜는 조사 시점 기준 이미 지남)</span></td></tr></table></div>
 <p><b>화자의 주장 (오프닝·자기소개 — 전부 강사 주장):</b></p>
@@ -6582,6 +6710,7 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
 
 <details class="acc" id="fc__acc2" data-sec="fc__acc2"><summary><span class="s-title">② 머니코치 최준호 — 피클 블로그 자동화, 네이버 ID까지 정지? (2026-12-20)</span><button type="button" class="nbadge part-n" data-nsec="fc__acc2" hidden aria-label="이 파트 미확인 메모 보기" title="이 파트 미확인 메모">0</button><span class="tag">정책·리스크</span><span class="s-act"><button type="button" class="memo-btn" data-sec="fc__acc2" aria-label="이 파트 메모 열기">💬 메모</button></span></summary>
 <div class="acc-body">
+<div class="fcx-sum" aria-label="한눈에 요약 — 주장·팩트체크·활용점"><p class="fcx-sum__h">한눈에 요약 — 주장 · 팩트체크 · 활용점</p><div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>자동화 로그인·게재는 1건만 올려도 제재. 12/2 피클 차단→12/16 ‘버드’ 출시로 외부 AI는 막히고 네이버 ID 전체가 위험하다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>약관 4문서·12/2 피클 차단·12/16 버드 출시는 사실. ‘1건만으로 영구정지’는 과장 — 기준은 AI가 아니라 사람이 직접 로그인·게시했는가.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>유지: 소량 고효율 + 사람 리듬 PC 브릿지(임시저장 1회→직접 발행) + 1편 전환 최적화. 버리기: 자동 로그인·발행 클릭·쪽지 자동화.</div></div></div>
 <h4>① 영상 정체·요약</h4>
 <div class="tw"><table><tr><th>항목</th><th>내용</th></tr><tr><td><span>제목</span></td><td><span>피클 블로그 자동화, 네이버 아이디까지 정지됩니다 (버드 출시 때문?)</span></td></tr><tr><td><span>채널</span></td><td><span>머니코치 최준호 [네이버 마케팅 1타]</span></td></tr><tr><td><span>게시일 · 길이</span></td><td><span>2026-12-20 (11:42) · 11분 42초</span></td></tr><tr><td><span>원본 링크</span></td><td><span><a target="_blank" rel="noopener" href="https://youtu.be/ZzjcGQ11erQ?si=i5eXC7Dz5LCSdbND">https://youtu.be/ZzjcGQ11erQ?si=i5eXC7Dz5LCSdbND</a></span></td></tr><tr><td><span>영상의 정체</span></td><td><span>네이버 블로그 마케팅 채널의 경고·분석 영상. 말미에 다음 영상(AI 원고·AI 사진 탐지) 예고와 <b>1:1 유료 진단 유도</b>를 붙인 리드 퍼널 성격. 이 카드는 영상의 공포 프레이밍을 그대로 받아들이지 않고, 공개 보도·공식 발표로 교차 확인한 <b>사실</b>과 <b>영상 주장</b>을 구분해 우리 구조(사무실 PC 브릿지) 기준으로 판정합니다.</span></td></tr><tr><td><span>정책·사례 대조 (2026-12-21 추가)</span></td><td><span>네이버 공식 문서(이용약관·계정 운영정책 시행 2026-12-16, 게시물 운영정책 적용 2026-07-07, 블로그 서비스 운영정책·고객센터 안내, 스마트에디터 ONE 안내, 버드 이용약관 제5조) + 실제 보호조치 사례(김씨네 랩 2026-11-19 임시저장 단계 3주 보호조치, 헤럴드경제 2026-11-25 피클 ‘2시간마다 글’ 영구정지 보도) + AI 슬롭 보도(조선일보 2026-12-09)·공정위 심사지침을 직접 대조. 공식 문서·보도·사례·영상 주장을 구분 표기.</span></td></tr></table></div>
 <p><b>영상의 핵심 주장 3가지:</b></p>
@@ -6659,6 +6788,7 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
 
 <details class="acc" id="fc__acc3" data-sec="fc__acc3"><summary><span class="s-title">③ 플랜비노트 — 네이버 “검색 시대 끝났다”? 3,000원 PDF·무료 진단 퍼널 (2026-12-12)</span><button type="button" class="nbadge part-n" data-nsec="fc__acc3" hidden aria-label="이 파트 미확인 메모 보기" title="이 파트 미확인 메모">0</button><span class="tag">뉴스 해설·저가 퍼널</span><span class="s-act"><button type="button" class="memo-btn" data-sec="fc__acc3" aria-label="이 파트 메모 열기">💬 메모</button></span></summary>
 <div class="acc-body">
+<div class="fcx-sum" aria-label="한눈에 요약 — 주장·팩트체크·활용점"><p class="fcx-sum__h">한눈에 요약 — 주장 · 팩트체크 · 활용점</p><div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>‘검색 시대 끝났다’ 선언. 2027년 블로그는 경험·실사용·구조화 글이 살아남고 쇼핑커넥트 글이 우대받는다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>뉴스 해설(한경 12-12 A1)은 충실. ‘직접 선언’은 워크숍 발언 요약 과장, ‘쇼핑커넥트 우대’는 미검증, ‘7일 7.7%’는 자기보고·표본 1개.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>가져오기: 뉴스 훅→무료 진단 도구→소액 상품 구조, Before/After 제목, AI 인용 요약박스. 버리기: 헤드라인 과장 인용·미검증 예측.</div></div></div>
 <h4>① 영상 정체·요약</h4>
 <div class="tw"><table><tr><th>항목</th><th>내용</th></tr><tr><td><span>제목</span></td><td><span>네이버 창업자가 직접 "검색 시대 끝났다" 선언했습니다 | 2027년 블로그 부업 이렇게 안 바꾸면 뒤처집니다</span></td></tr><tr><td><span>채널</span></td><td><span>플랜비노트 (@planbnote7) · 구독자 <b>78명</b> · 채널 가입 2026-04-30 · 동영상 14개 (총 조회 약 1.3만 회)</span></td></tr><tr><td><span>게시일 · 길이</span></td><td><span>2026-12-12 · 11:24</span></td></tr><tr><td><span>조회 · 반응</span></td><td><span>조회 <b>14,353회</b> · 좋아요 75 · 댓글 8개 (2026-12-21 확인). 이 영상 하나만 조회 1.4만, 나머지 영상은 5~1,216회</span></td></tr><tr><td><span>원본 링크</span></td><td><span><a target="_blank" rel="noopener" href="https://youtu.be/0QtdqbkiCmI?si=8k90iMrgEQd1R4S8">https://youtu.be/0QtdqbkiCmI?si=8k90iMrgEQd1R4S8</a></span></td></tr><tr><td><span>설명란·고정댓글(퍼널)</span></td><td><span><code>planbnote.kr/380</code>(무료 도구 ‘2027 네이버 주제 변환기’) · <code>planbnote.kr/379</code>(상세 분석글) · <code>planbnote.kr/page/sidehustlequiz</code>(30초 무료 진단) · <code>litt.ly/planbnote</code>(링크 모음·판매 페이지). 고정댓글에 같은 링크 3개 재게시 + “주력 카테고리를 댓글로 남겨달라”</span></td></tr><tr><td><span>영상의 정체</span></td><td><span>12월 12일 한국경제 1면 보도(이해진 네이버 이사회 의장이 12월 3~4일 춘천 ‘각 춘천’ 연례 워크숍에서 “검색에서만 1등을 해선 안 된다”고 발언)를 재료로, “2027년 블로그는 이렇게 써야 살아남는다”는 주제 전환법을 11분으로 해설하는 <b>뉴스 해설형 부업 콘텐츠</b>. 뉴스 훅으로 급증한 1.4만 조회를 무료 도구 9종 → 3,000원 전자책으로 받는 <b>저가(低價) 깔때기</b>. 고가 강의·구독툴·커뮤니티는 아직 없음</span></td></tr><tr><td><span>퍼널 전체 그림</span></td><td><span>① 유튜브 14개 롱폼(5~14분, 최근 2주 집중) → ② 블로그·무료 도구 <code>planbnote.kr</code>(전체 글 346개 · 무료 도구 9종: 블로그 유형 테스트, 부업 모델 찾기, 구글 SEO 프롬프트 생성기, 퇴근 후 루틴 생성기, 부업 현실 티어 매칭기, 쿠팡 차액 마진 계산기, 듀얼 수익 프롬프트, 2027 주제 변환기, 월 100만 파이프라인 시뮬레이터) → ③ 유료 전자책 <code>litt.ly/planbnote/sale/YdBbRDo</code> 「네이버 블로그 첫 수익 3천원 전자책」 <b>3,000원 PDF</b>(수집 시 표시 판매 <b>3건</b>) + 「날짜 없는 연대기 성경일독 노트」 1,000원(5건) → ④ litt.ly 상단 ‘협업 제안’으로 광고·제휴 문의. 모든 페이지 상·하단에 전자책 배너 반복</span></td></tr></table></div>
 <p><b>한 줄 요약:</b> 새 사실을 지어내지 않고 한국경제 12-12 A1면과 네이버 보도자료(12-10·12-16)를 충실히 요약한 뉴스 해설이지만, 제목의 “창업자가 직접 ‘검색 시대 끝났다’ 선언”은 내부 워크숍 발언을 요약한 <b>헤드라인 과장</b>이고 “쇼핑커넥트 글 우대”·“티스토리 듀얼 전략”·“7일 전환율 7.7%”는 미검증 예측·조건부·자기보고입니다.</p>
@@ -6757,6 +6887,7 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
 
 <details class="acc" id="fc__acc4" data-sec="fc__acc4"><summary><span class="s-title">④ 로다준 — 뮤즈 AI로 AI 비서 24시간 자동화 (2026-12-19)</span><button type="button" class="nbadge part-n" data-nsec="fc__acc4" hidden aria-label="이 파트 미확인 메모 보기" title="이 파트 미확인 메모">0</button><span class="tag">신상품·강의 퍼널</span><span class="s-act"><button type="button" class="memo-btn" data-sec="fc__acc4" aria-label="이 파트 메모 열기">💬 메모</button></span></summary>
 <div class="acc-body">
+<div class="fcx-sum" aria-label="한눈에 요약 — 주장·팩트체크·활용점"><p class="fcx-sum__h">한눈에 요약 — 주장 · 팩트체크 · 활용점</p><div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>메타 뮤즈로 자동 로그인·캡차 통과·릴스 제작·게시까지 ‘완전 자동화’로 4천만 원. 사진만 올려도 수익, 남의 영상 재편집이 잘 된다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>뮤즈 출시(12-10)·공식 커넥터·무료+주간 한도는 사실. ‘쿠팡 3.3%’는 원천징수율(기본 3%), ‘자동 로그인·재편집·사진 수익’은 과장·위험.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>가져오기: 숫자 벤치마킹, 세팅 MD, 5명 오디션·‘깎기’ 루프, 캔바 캐러셀, 승인 게이트. 버리기: 자동 로그인·캡차·재편집·다계정·자동 DM.</div></div></div>
 <h4>① 영상 정체·요약</h4>
 <div class="tw"><table><tr><th>항목</th><th>내용</th></tr><tr><td><span>제목</span></td><td><span>뮤즈 AI로 AI 비서 24시간 자동화</span></td></tr><tr><td><span>채널</span></td><td><span>로다준 (@로다준 · “로버트 다우니 준휘어입니다!”) — 구독자 2.15~2.16천명, 동영상 16개(롱폼 4 + 쇼츠 12), 총 조회 69,609회, 가입 2026-11-17 (2026-12-21 확인)</span></td></tr><tr><td><span>게시일 · 길이</span></td><td><span><b>2026-12-19</b> · 45:06 (2706초) · 영상 속 “오늘이 12월 16일”(촬영일)</span></td></tr><tr><td><span>조회 · 반응</span></td><td><span>조회 <b>47,355회</b> · 좋아요 696 · 댓글 598 (2026-12-21 22:5x) — 게시 2일 만에 채널 최고 조회</span></td></tr><tr><td><span>원본 링크</span></td><td><span><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QKb0kzep5FM">https://www.youtube.com/watch?v=QKb0kzep5FM</a></span></td></tr><tr><td><span>설명란·고정댓글 링크</span></td><td><span>카카오톡 오픈채팅 <b>「로다준 공식 소통방」</b> <a target="_blank" rel="noopener" href="https://open.kakao.com/o/gV9wFEXi">https://open.kakao.com/o/gV9wFEXi</a> (고정댓글 좋아요 27)</span></td></tr><tr><td><span>받는 방법</span></td><td><span>“위 링크로 카톡방 들어오신 뒤 댓글에 「닉네임 + 신청」 남겨주세요. 🚫 카톡방 입장까지 해야 신청 완료”</span></td></tr><tr><td><span>주는 것(명목상 무료)</span></td><td><span>① 영상 속 <b>뮤즈 세팅 파일(MD)</b> ② 잘되는 계정 찾는 <b>기준 문구</b> ③ 오늘 내용 정리 자료</span></td></tr><tr><td><span>해시태그</span></td><td><span>#AI비서 #뮤즈 #부업 #AI부업 #인스타자동화 #인스타수익화 #메타AI #쿠팡파트너스 #자동화 #로다준</span></td></tr><tr><td><span>영상의 정체</span></td><td><span>독립 리뷰·뉴스가 아니라 <b>뮤즈 기능 소개 + 인스타 수익화 튜토리얼을 포장한 커뮤니티·강의 유입 영상(퍼널 최상단)</b>. 진행자(PD 역할·질문)와 로다준(대표·시연)의 2인 대화 형식</span></td></tr></table></div>
 <div class="caution" data-label="한눈에 3줄 결론">① <b>정체:</b> 메타의 개인 AI 에이전트 <b>뮤즈(Muse)</b>로 인스타그램 릴스·캐러셀을 자동 제작·게시하는 ‘무료 특강형’ 튜토리얼이지만, 실제로는 카톡 오픈채팅(‘로다준 공식 소통방’) → 무료 자료(세팅 MD·기준 문구·정리 자료) → 카페 3,200명·성과 게시판·1월 오프라인 모임 → 자체 프로그램(릴팩 등)·유료 강의로 이어지는 <b>리드 퍼널의 최상단 유인 영상</b>. 영상 안에 유료 결제 페이지는 나오지 않고 가격·약관도 공개하지 않습니다. ② <b>사실로 확인된 것:</b> 뮤즈 한국 출시 <b>2026-12-10</b>(미국 9-8), 클라우드 전용 VM(Muse Secure VM), 무료+주간 한도(유료 Power $20/월·Maximum $100/월), Instagram 공식 커넥터(같은 계정 센터면 자동 연결, 승인 후 게시), 쿠팡 파트너스 24시간 실적 인정, 인스타 사진·캐러셀 보너스 프로그램 존재. ③ <b>거짓·과장·위험:</b> “쿠팡 파트너스 3.3%”는 부정확(기본 3%·카테고리별 1~3%, 3.3%는 원천징수율), “사진만 올려도 조회수 수익”은 과장(초대제·한시적 테스트, 한국은 3개월 연속 월 100만 회 등 조건), “메타가 만들었으니 자동 로그인·보안문자 통과·권장”은 과장·위험(약관은 로그인 상태여도 자동화된 접근·수집 금지, 공식 커넥터+승인이 안전), “남의 영상 재편집 계정 우선·2차 가공”은 재사용/양산형 정책·저작권법 35-3 위험, 대가성 문구·AI 라벨 안내 누락, “4천만 원·840만 원·203만 원·수강생 월 600만·700만 원” 등은 본인 화면 제시뿐 검증 불가.</div>
@@ -6884,6 +7015,7 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
 
 <details class="acc" id="fc__acc5" data-sec="fc__acc5"><summary><span class="s-title">⑤ 10트만 — AI랑 쿠팡 파트너스로 하루 10만 원 벌 수 있을까? (2026-12-10)</span><button type="button" class="nbadge part-n" data-nsec="fc__acc5" hidden aria-label="이 파트 미확인 메모 보기" title="이 파트 미확인 메모">0</button><span class="tag">실험·검증 (반강의)</span><span class="s-act"><button type="button" class="memo-btn" data-sec="fc__acc5" aria-label="이 파트 메모 열기">💬 메모</button></span></summary>
 <div class="acc-body">
+<div class="fcx-sum" aria-label="한눈에 요약 — 주장·팩트체크·활용점"><p class="fcx-sum__h">한눈에 요약 — 주장 · 팩트체크 · 활용점</p><div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>AI가 스레드·카톡·웹사이트에 글을 자동 배포해 10일간 하루 10만 원 도전. 결과는 글 100개·수익 13,148원(약 4만 원 적자).</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>합리적 결론·#1 반증 기준선. 수수료 3%·손익은 정확(n=1). ‘링크=노출 급감’은 Threads 공식과 어긋남. 카톡 자동전송·대가성·클릭 수 공개는 위험.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>가져오기: ‘10일 실험→일별 데이터→손익 공개’ 포맷, 정직 회계, 역산. 버리기: 오픈채팅 자동 전송·쿠팡 링크 자동 생성·대가성 문구 누락.</div></div></div>
 <h4>① 영상 정체·요약</h4>
 <div class="tw"><table><tr><th>항목</th><th>내용</th></tr><tr><td><span>제목</span></td><td><span>AI랑 쿠팡 파트너스로 하루 10만 원 벌 수 있을까?</span></td></tr><tr><td><span>채널</span></td><td><span><b>10트만</b> (@only10try) · 구독자 <b>4.01천명</b> · 채널 가입 2026-12-09 · 동영상 4개(롱폼 1 + 숏츠 3) · 채널 총 조회 약 53.4만</span></td></tr><tr><td><span>채널 소개</span></td><td><span>“AI로 딱 10트만 해보는 채널..” / 협업·광고 문의 <code>only10tryyy@gmail.com</code> <b>뿐</b> (외부 링크·상품 링크 없음)</span></td></tr><tr><td><span>게시일 · 길이</span></td><td><span>2026-12-10 · 17:20 (1,040초)</span></td></tr><tr><td><span>조회 · 반응</span></td><td><span>조회 <b>533,850회</b> · 좋아요 <b>2,787</b> · 댓글 <b>650개</b> (수집 시)</span></td></tr><tr><td><span>원본 링크</span></td><td><span><a target="_blank" rel="noopener" href="https://youtu.be/mDL0ab0rS1U?si=5zuxFdb7nr64q3M8">https://youtu.be/mDL0ab0rS1U?si=5zuxFdb7nr64q3M8</a></span></td></tr><tr><td><span>설명란</span></td><td><span>실험 규칙 3줄(인간=쿠팡 링크 골라 던지기 / AI=글·이미지·링크 연결·스레드 예약 업로드 / 10일=1~3일 예열·4~10일 수익화) + 타임라인 12개 챕터 + 다음 편 예고(“클로드 vs GPT 미국주식 단타 대결”) + 협업·광고 이메일 + 해시태그 <code>#AI부업 #쿠팡파트너스 #AI자동화</code>. <b>링크·전자책·강의·툴 URL 0개</b></span></td></tr><tr><td><span>고정댓글 (채널)</span></td><td><span>“엄청 기대하며 시작했는데.....^^ 여러분이라면 계정 더 키워서 돌려보실 건가요, 깔끔하게 접으실 건가요? 다음 영상은 실제 10트만의 현금을 걸고 ‘클로드 vs GPT’ 미국주식 단타 대결 시켜봅니다! 구독하고 함께해 주세요” (좋아요 76)</span></td></tr><tr><td><span>콘텐츠 공개 라벨</span></td><td><span>제목 아래 <b>“AI: AI로 생성된 콘텐츠”</b> 배지 · ‘콘텐츠 생성 방식’ → “AI로 제작 — 사운드 또는 영상이 변경되었거나 새롭게 생성되었습니다”</span></td></tr><tr><td><span>음악</span></td><td><span>Orquidario(Quincas Moreira) · Rhythm Changes(John Deley and the 41 Players) · Country Blues(Silent Partner) · It's Been Sold(Chris von Sneidern) · Swing Haven 9-Atlanta(Reed Mathis) · A Night Alone(TrackTribe) — 유튜브 오디오 라이브러리 계열 트랙</span></td></tr><tr><td><span>영상의 정체</span></td><td><span>“AI 자동화로 하루 10만 원”이라는 유행 주장을 <b>자비로 10일간 직접 돌려보고 실패까지 공개한 실험·검증형 롱폼</b>. 파는 상품은 없고, 팔리는 것은 ‘정직한 실측 데이터’와 그로 인한 채널 성장. 기존 아카이브 #1(디하클 무료특강→유료강의·SaaS 퍼널)과 정반대 구조이므로, <b>#1의 수익 주장을 반증하는 실증 자료</b>로 쓰는 것이 맞음</span></td></tr></table></div>
 <p><b>한 줄 요약:</b> 글 한 줄 안 쓰고 AI(ChatGPT)에게 스레드 글 작성·이미지 생성·쿠팡 파트너스 링크 연결·예약 업로드를 맡겨 10일간(1~3일차 계정 예열, 4~10일차 수익화) 돌려본 결과, <b>총 100개 글·누적 조회 8,331회·팔로워 1명·누적 수익 13,148원</b>으로 목표(하루 10만 원)의 약 2%에 그쳤고, ChatGPT 구독료(10일분 53,000원)를 빼면 <b>약 4만 원 적자</b>였다는 기록(자기보고·표본 1개).</p>
@@ -7003,6 +7135,7 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
 </div></details>
 <details class="acc" id="fc__acc6" data-sec="fc__acc6"><summary><span class="s-title">⑥ 인스타 릴스 네이버 클립 자동 업로드 가이드 (업리카) (2026-12-22)</span><button type="button" class="nbadge part-n" data-nsec="fc__acc6" hidden aria-label="이 파트 미확인 메모 보기" title="이 파트 미확인 메모">0</button><span class="tag">노션 가이드 · 외부 툴 소개</span><span class="s-act"><button type="button" class="memo-btn" data-sec="fc__acc6" aria-label="이 파트 메모 열기">💬 메모</button></span></summary>
 <div class="acc-body">
+<div class="fcx-sum" aria-label="한눈에 요약 — 주장·팩트체크·활용점"><p class="fcx-sum__h">한눈에 요약 — 주장 · 팩트체크 · 활용점</p><div class="fcx-rows"><div class="fcx-row fcx-row--claim"><span class="fcx-lab">주장</span>업리카 크롬 확장+AI로 인스타 릴스를 네이버 클립 임시저장함까지 자동 업로드. 태그·최종 ‘공개’만 사람이 누르면 매달 포인트를 받는다.</div><div class="fcx-row fcx-row--fact"><span class="fcx-lab">팩트체크</span>조건부 채택(주의). 가이드도 ‘임시저장도 불안’ 경고. 확장이 세션 조작·정보 보관 → 허용 예외 없음, 주간 자동 실행은 영구제한.</div><div class="fcx-row fcx-row--use"><span class="fcx-lab">활용점</span>본계정 업리카 미사용. 가져오기: 300자 캡션·해시태그·장소 태그 ‘한 세트 패키지’+마무리 3체크. 실행: 공식 PC 웹 주 2회 수동(4주 8편).</div></div></div>
 <h4>① 정체·요약</h4>
 <div class="tw"><table><tr><th>항목</th><th>내용</th></tr><tr><td><span>제목</span></td><td><span>인스타 릴스 네이버 클립 자동 업로드 가이드 (업리카)</span></td></tr><tr><td><span>유형</span></td><td><span>노션 가이드 / 외부 툴 소개 — <b>업리카 크롬 확장</b> (<code>uplika.com</code>, 공식 표기 소문자 <b>uplika</b>)</span></td></tr><tr><td><span>원문 링크</span></td><td><span><a target="_blank" rel="noopener" href="https://vaulted-utensil-84d.notion.site/42df23b1e745817c9bdee08b3690e357">https://vaulted-utensil-84d.notion.site/42df23b1e745817c9bdee08b3690e357</a></span></td></tr><tr><td><span>게시 · 확인</span></td><td><span>2026-12-22 게시(약 11:31 KST) · 2026-12-22 확인 · 작성자 표기 없음</span></td></tr><tr><td><span>핵심 요지 한 줄</span></td><td><span>인스타 릴스를 <b>업리카(크롬 확장) + AI</b>로 네이버 클립 <b>임시저장함</b>까지만 자동 업로드하고, 쇼핑/광고 태그·최종 <b>‘공개’</b> 버튼만 사람이 누르는 방식</span></td></tr><tr><td><span>요금 (업리카 공식)</span></td><td><span><b>현재 베타 기간 무료</b> · 정식 출시 예정: Free <b>월 20건</b>(0달러)·Pro <b>$10/월</b>(발행 무제한)·워크스페이스 추가 +$10/월 — 확정 전 변경 가능 안내 · AI 글쓰기 등 별도 AI 기능은 주 500회 무료 후 충전 과금</span></td></tr><tr><td><span>지원 시작</span></td><td><span>업리카의 네이버 클립 지원은 <b>2026-10-28</b>부터 (공식 블로그 2026-10-29 공지)</span></td></tr><tr><td><span>전제 조건</span></td><td><span>PC 크롬(Chrome·Edge·Whale 확장 설치)·브라우저에 네이버 로그인·클립 프로필 보유·PC용 AI(코덱스·ChatGPT·Claude·Claude Code·OpenClaw·Hermes 중 선택)·릴스 영상 다운로드용 <code>yt-dlp</code></span></td></tr></table></div>
 <p><b>한 줄 요약:</b> 인스타 계정에 새 릴스가 올라오면 AI가 영상을 받아 <b>클립용 300자 캡션·카테고리·해시태그·장소 태그</b>를 만들고, 크롬 확장 <b>업리카</b>가 이미 로그인된 네이버 클립 크리에이터 화면을 대신 조작해 <b>임시저장함</b>에 넣어 두면, 사람은 <b>쇼핑 정보태그·협찬 광고 표시·마지막 ‘공개(등록)’ 버튼</b>만 누르는 가이드입니다. 가이드 본문도 <i>“임시저장까지만 맡긴다고 안전한 건 아닙니다! AI 자동화에 리스크는 항상 있어요”</i>라고 경고합니다.</p>
@@ -8016,6 +8149,29 @@ document.querySelectorAll('table').forEach(function(tbl){var hs=[].map.call(tbl.
       navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
     } else { done(fallbackCopy(text)); }
   });
+})();
+</script>
+<script>
+/* ── PR #15: 🎬 영상 팩트체크 카드 "상세 분석 펼쳐보기" → 아코디언 열기·스크롤 ── */
+(function(){
+  function sync(){
+    document.querySelectorAll('#tab-fc .fcx-more').forEach(function(b){
+      var d=document.getElementById(b.getAttribute('data-fcx-open'));
+      if(d) b.setAttribute('aria-expanded', d.open ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target && e.target.closest ? e.target.closest('.fcx-more') : null; if(!b) return;
+    e.preventDefault();
+    var d=document.getElementById(b.getAttribute('data-fcx-open')); if(!d) return;
+    d.open=true;
+    d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+    setTimeout(function(){ d.classList.remove('flash'); }, 3200);
+    try{ d.scrollIntoView({behavior:'smooth', block:'start'}); }catch(err){ try{ d.scrollIntoView(); }catch(e2){} }
+    sync();
+  });
+  document.querySelectorAll('#tab-fc details.acc').forEach(function(d){ d.addEventListener('toggle', sync); });
+  sync();
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'))}</script>
