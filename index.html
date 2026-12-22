@@ -563,15 +563,57 @@ html[data-theme="night"]{--ap1:#60a5fa;--ap1-bg:#15243a;--ap1-bd:#2c4a76;--ap1-f
   #tab-proposals .tw td::before{flex:0 0 68px}
   #tab-proposals .prop-overlap{padding:9px 11px;font-size:13px}
 }
-</style><link rel="manifest" href="./manifest.json?v=20261222-pr17">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261222-pr17">
+/* ── PR #18: 블록별 🔊 듣기(Web Speech API · ko-KR) + 미니 재생 바 + PC 가독성 정돈 ── */
+.tts-btn{min-height:32px;padding:3px 9px;border:1px solid var(--btn-border);border-radius:999px;background:var(--btn-bg);color:var(--btn-text);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.2}
+.tts-btn:hover{filter:brightness(.97)}
+.tts-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tts-btn.playing{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+body.tts-bar-on #top{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+body.tts-bar-on #maToast{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+#ttsBar{position:fixed;left:50%;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:900;width:min(760px,calc(100vw - 20px));max-width:calc(100vw - 20px);background:var(--card);color:var(--text);border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+#ttsBar[hidden]{display:none!important}
+.tts-main{display:flex;align-items:center;gap:8px;min-width:0}
+.tts-ic{font-size:14px;flex:0 0 auto;line-height:1}
+.tts-now{flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tts-stop{flex:0 0 auto;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.2}
+.tts-stop:hover{filter:brightness(.97)}
+.tts-stop:focus-visible,.tts-rate-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tts-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.tts-rate{display:inline-flex;gap:4px;flex:0 0 auto}
+.tts-rate-btn{min-height:30px;padding:2px 10px;border:1px solid var(--btn-border);border-radius:999px;background:var(--btn-bg);color:var(--btn-text);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.2}
+.tts-rate-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tts-hint{flex:1 1 100%;min-width:0;font-size:10.5px;line-height:1.4;color:var(--muted);text-align:left;overflow-wrap:anywhere}
+/* PC(≥1024px): 본문 1040px 중앙 정렬 + 차분한 글자·여백, 버튼·미니 바 컴팩트 */
+@media(min-width:1024px){
+  body{font-size:15px;line-height:1.62}
+  main{max-width:1040px;padding:22px 28px 52px}
+  .catnotice{max-width:1040px}
+  header{padding-left:max(28px,calc((100vw - 1040px)/2 + 28px));padding-right:max(28px,calc((100vw - 1040px)/2 + 28px))}
+  .catbar{padding-left:max(28px,calc((100vw - 1040px)/2 + 28px));padding-right:max(28px,calc((100vw - 1040px)/2 + 28px))}
+  h2{font-size:19px;margin:8px 0 4px}
+  h3{font-size:16px}
+  .card{padding:20px 22px}
+  .sec-head h3{font-size:16px}
+  details.acc>summary{font-size:15px;padding:12px 16px;gap:6px 12px}
+  .acc-body{padding:6px 20px 18px}
+  .acc-body h4{font-size:14.5px}
+  th,td{padding:9px 11px}
+  .memo-btn,.tts-btn{min-height:30px;padding:3px 10px}
+  #ttsBar{width:min(680px,calc(100vw - 48px));padding:7px 12px}
+  .tts-sub{flex-wrap:nowrap}
+  .tts-hint{flex:0 1 auto;text-align:right}
+  body.tts-bar-on #top{bottom:96px}
+  body.tts-bar-on #maToast{bottom:100px}
+}
+</style><link rel="manifest" href="./manifest.json?v=20261222-pr18">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261222-pr18">
 <meta name="theme-color" content="#eafaf2">
 <meta name="apple-mobile-web-app-title" content="marketing-archive">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{if(localStorage.getItem('ma_theme')==='night'){document.documentElement.setAttribute('data-theme','night');document.querySelector('meta[name="theme-color"]').setAttribute('content','#152a20')}}catch(e){}</script>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261222-pr17">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=20261222-pr17">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=20261222-pr18">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=20261222-pr18">
 </head><body class="locked">
 <div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
  <div class="lock-card">
@@ -8532,6 +8574,21 @@ document.querySelectorAll('table').forEach(function(tbl){var hs=[].map.call(tbl.
 
 </script>
 <div id="maToast" role="status" aria-live="polite"></div>
+<div id="ttsBar" hidden role="region" aria-label="음성 읽기 재생 바">
+ <div class="tts-main">
+  <span class="tts-ic" aria-hidden="true">🔊</span>
+  <span class="tts-now" id="ttsTitle"></span>
+  <button type="button" class="tts-stop" id="ttsStop" aria-label="음성 읽기 정지">⏹ 정지</button>
+ </div>
+ <div class="tts-sub">
+  <span class="tts-rate" role="group" aria-label="재생 속도">
+   <button type="button" class="tts-rate-btn" data-tts-rate="1" aria-pressed="true">1.0x</button>
+   <button type="button" class="tts-rate-btn" data-tts-rate="1.25" aria-pressed="false">1.25x</button>
+   <button type="button" class="tts-rate-btn" data-tts-rate="1.5" aria-pressed="false">1.5x</button>
+  </span>
+  <span class="tts-hint">화면 잠금·무음 스위치 상태에서는 음성이 멈출 수 있습니다.</span>
+ </div>
+</div>
 <script>
 /* ── PR #9: 📋 프롬프트 복사 + "복사됨" 토스트 ── */
 (function(){
@@ -8614,6 +8671,343 @@ document.querySelectorAll('table').forEach(function(tbl){var hs=[].map.call(tbl.
   });
   document.querySelectorAll('#tab-auto details.acc').forEach(function(d){ d.addEventListener('toggle', sync); });
   sync();
+})();
+</script>
+<script>
+/* ── PR #18: 블록별 🔊 듣기 — 브라우저 내장 음성 읽기(Web Speech API · ko-KR · 0원) + 미니 재생 바 ── */
+(function(){
+  var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  var Utter = (typeof window.SpeechSynthesisUtterance !== 'undefined') ? window.SpeechSynthesisUtterance : null;
+  var supported = !!(synth && Utter);
+  var state = { sec:null, block:null, title:'', chunks:[], idx:0, rate:1, token:0, active:false };
+  var blockMap = {};
+  var bar = null, titleEl = null, rateBtns = [];
+
+  function toast(msg){
+    var el = document.getElementById('maToast');
+    if(!el){ el = document.createElement('div'); el.id = 'maToast'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add('show');
+    if(toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+
+  /* 이모지 · URL · 잡음 제거 */
+  function isEmojiCp(cp){
+    return (cp >= 0x1F000 && cp <= 0x1FAFF) || (cp >= 0x2600 && cp <= 0x27BF) || (cp >= 0x2500 && cp <= 0x25FF) ||
+           (cp >= 0x1F1E6 && cp <= 0x1F1FF) || (cp >= 0x1F3FB && cp <= 0x1F3FF) ||
+           cp === 0xFE0F || cp === 0x200D || cp === 0x20E3;
+  }
+  function stripEmoji(s){
+    var out = '';
+    for(var i=0; i<s.length; i++){
+      var cp = s.codePointAt(i);
+      if(cp > 0xFFFF) i++;
+      out += (!isEmojiCp(cp) ? String.fromCodePoint(cp) : ' ');
+    }
+    return out;
+  }
+  function clean(s){
+    s = String(s == null ? '' : s);
+    s = s.replace(/https?:\/\/[^\s]+/gi, ' ').replace(/\bwww\.[^\s]+/gi, ' ');
+    s = stripEmoji(s);
+    s = s.replace(/[\u200B-\u200D\uFEFF]/g, '');
+    s = s.replace(/[ \t\u00a0]+/g, ' ').trim();
+    return s;
+  }
+
+  var SKIP_SEL = 'button,script,style,noscript,svg,canvas,iframe,[hidden],.nbadge,.s-act,.sec-act,.fc-top,.memo-btn,.tts-btn,.jump-btn,.copy-btn,.back-fc,.fcx-more,.ap-more,.fcx-thumb,.fcx-link';
+  var BLOCK_TAGS = /^(P|DIV|LI|UL|OL|DL|DT|DD|H[1-6]|SECTION|ARTICLE|BLOCKQUOTE|PRE|FIGCAPTION|TR|TD|TH|SUMMARY|DETAILS|TABLE)$/;
+  var SPACE_AROUND = /(^|\s)(fcx-badge|fcx-tag|bench-tag|badge|tag|chip|step|arrow|apply-badge|cn-slot)(\s|$)/;
+  var LABEL_COLON = /(^|\s)(fcx-lab|ap-lab|ap-stp|ap-vs-tag|ap-now-tag)(\s|$)/;
+  var BOX_LABEL = /(^|\s)(example|we|caution)(\s|$)/;
+
+  function clsTest(el, re){ var c = (el.getAttribute && el.getAttribute('class')) || ''; return re.test(c); }
+  function walkText(root, sep){
+    var out = '';
+    function add(s){ out += s; }
+    function walk(node){
+      if(node.nodeType === 3){ add(node.nodeValue); return; }
+      if(node.nodeType !== 1) return;
+      var tag = node.tagName;
+      if(tag === 'BR'){ add(sep); return; }
+      var isBlock = BLOCK_TAGS.test(tag);
+      if(isBlock) add(sep);
+      if(clsTest(node, LABEL_COLON)){
+        add(' ');
+        for(var c=node.firstChild; c; c=c.nextSibling) walk(c);
+        add(': ');
+        return;
+      }
+      if(clsTest(node, BOX_LABEL) && node.getAttribute('data-label')){
+        add(node.getAttribute('data-label') + ': ');
+        for(var c1=node.firstChild; c1; c1=c1.nextSibling) walk(c1);
+        add(sep);
+        return;
+      }
+      if(node.classList && node.classList.contains('kv')){
+        var first = node.firstElementChild;
+        if(first && first.tagName === 'B'){
+          add(' ');
+          add(first.textContent.trim() + ': ');
+          for(var c2=first.nextSibling; c2; c2=c2.nextSibling) walk(c2);
+          add(sep);
+          return;
+        }
+      }
+      var spaced = clsTest(node, SPACE_AROUND);
+      if(spaced) add(' ');
+      for(var c3=node.firstChild; c3; c3=c3.nextSibling) walk(c3);
+      if(spaced) add(' ');
+      if(isBlock) add(sep);
+    }
+    walk(root);
+    return out;
+  }
+
+  /* 표 → "라벨: 값" 줄 (헤더 행 또는 data-label 사용) */
+  function tableToText(tbl){
+    var rows = Array.prototype.slice.call(tbl.querySelectorAll('tr'));
+    if(!rows.length) return '';
+    var heads = null, start = 0;
+    var firstCells = Array.prototype.slice.call(rows[0].children);
+    if(firstCells.some(function(c){ return c.tagName === 'TH'; })){
+      heads = firstCells.map(function(c){ return clean(walkText(c, ' ')); });
+      start = 1;
+    }
+    var out = [];
+    for(var r=start; r<rows.length; r++){
+      var cells = Array.prototype.slice.call(rows[r].children);
+      if(!cells.length) continue;
+      var parts = [];
+      for(var i=0; i<cells.length; i++){
+        var cell = cells[i];
+        var val = clean(walkText(cell, ' '));
+        if(!val) continue;
+        var lab = cell.getAttribute('data-label');
+        if(lab == null) lab = (heads && heads[i]) ? heads[i] : '';
+        lab = clean(lab);
+        if(lab && lab !== val) parts.push(lab + ': ' + val);
+        else parts.push(val);
+      }
+      if(parts.length) out.push(parts.join('. ') + '.');
+    }
+    return out.join('\n');
+  }
+
+  function blockTitle(block){
+    var t = null;
+    if(block.tagName === 'DETAILS'){ t = block.querySelector(':scope > summary .s-title') || block.querySelector('summary .s-title') || block.querySelector('summary'); }
+    else { t = block.querySelector(':scope > .sec-head h3') || block.querySelector('.sec-head h3') || block.querySelector('h3'); }
+    return clean(t ? t.textContent : '');
+  }
+
+  function joinParts(parts){
+    var out = '';
+    for(var i=0; i<parts.length; i++){
+      var p = String(parts[i]).trim().replace(/[.\s]+$/,'');
+      if(!p) continue;
+      if(!out) out = p;
+      else if(/[.!?~:;]$/.test(out)) out += ' ' + p;
+      else out += '. ' + p;
+    }
+    if(out && !/[.!?~]$/.test(out)) out += '.';
+    return out;
+  }
+  function blockText(block){
+    var title = blockTitle(block);
+    var clone = block.cloneNode(true);
+    var summary = clone.querySelector('summary');
+    if(summary && summary.parentNode) summary.parentNode.removeChild(summary);
+    var secHead = clone.querySelector('.sec-head');
+    if(secHead && secHead.parentNode) secHead.parentNode.removeChild(secHead);
+    var skip = clone.querySelectorAll(SKIP_SEL);
+    for(var i=0; i<skip.length; i++){ if(skip[i].parentNode) skip[i].parentNode.removeChild(skip[i]); }
+    var tbls = clone.querySelectorAll('table');
+    for(var j=0; j<tbls.length; j++){
+      var tbl = tbls[j]; if(!tbl.parentNode) continue;
+      var d = document.createElement('div'); d.textContent = tableToText(tbl);
+      tbl.parentNode.replaceChild(d, tbl);
+    }
+    var raw = walkText(clone, '\n');
+    var lines = raw.split('\n').map(clean).filter(Boolean);
+    var parts = [];
+    if(title) parts.push(title);
+    for(var k=0; k<lines.length; k++){ if(lines[k] && lines[k] !== title) parts.push(lines[k]); }
+    return joinParts(parts).replace(/\s+/g,' ').trim();
+  }
+
+  /* 문장 단위 청크 분할 (Chrome 장문 컷오프 방지 + 배속 변경 시 이어읽기) */
+  function splitSentences(text){
+    var out = [], cur = '';
+    for(var i=0; i<text.length; i++){
+      var ch = text.charAt(i);
+      cur += ch;
+      if(ch === '\n'){ out.push(cur); cur = ''; continue; }
+      if('.!?。！？'.indexOf(ch) >= 0){
+        var next = (i + 1 < text.length) ? text.charAt(i + 1) : '';
+        // 마침표 뒤에 공백·끝일 때만 문장 끝 (1.15배속·P.A.S.T.O.R 같은 점은 자르지 않음)
+        if(next === '' || /\s/.test(next)){ out.push(cur); cur = ''; }
+      }
+    }
+    if(cur) out.push(cur);
+    return out;
+  }
+  function splitChunks(text, maxLen){
+    maxLen = maxLen || 170;
+    var sentences = splitSentences(text);
+    var out = [], cur = '';
+    function pushLong(s){
+      s = s.trim();
+      while(s.length > maxLen){
+        var cut = s.lastIndexOf(', ', maxLen);
+        if(cut < maxLen * 0.4) cut = s.lastIndexOf(' ', maxLen);
+        if(cut < maxLen * 0.4) cut = maxLen;
+        var head = s.slice(0, cut + 1).trim();
+        if(head) out.push(head);
+        s = s.slice(cut + 1).trim();
+      }
+      if(s) out.push(s);
+    }
+    for(var i=0; i<sentences.length; i++){
+      var s2 = sentences[i].trim(); if(!s2) continue;
+      if(s2.length > maxLen){ if(cur){ out.push(cur); cur = ''; } pushLong(s2); continue; }
+      if((cur + ' ' + s2).trim().length > maxLen){ if(cur) out.push(cur); cur = s2; }
+      else cur = cur ? cur + ' ' + s2 : s2;
+    }
+    if(cur) out.push(cur);
+    return out;
+  }
+
+  function pickVoice(){
+    if(!synth || !synth.getVoices) return null;
+    var vs = []; try{ vs = synth.getVoices() || []; }catch(e){}
+    for(var i=0;i<vs.length;i++){ if(String(vs[i].lang||'').toLowerCase().replace('_','-') === 'ko-kr') return vs[i]; }
+    for(var j=0;j<vs.length;j++){ if(String(vs[j].lang||'').toLowerCase().indexOf('ko') === 0) return vs[j]; }
+    return null;
+  }
+  function setRow(sec, on){
+    var btn = document.querySelector('.tts-btn[data-tts-sec="' + sec + '"]');
+    if(!btn) return;
+    btn.classList.toggle('playing', !!on);
+    btn.textContent = on ? '⏹ 정지' : '🔊 듣기';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '이 블록 음성 읽기 정지' : '이 블록 음성으로 듣기');
+  }
+  function syncRateButtons(){
+    for(var i=0; i<rateBtns.length; i++){
+      var b = rateBtns[i];
+      b.setAttribute('aria-pressed', parseFloat(b.getAttribute('data-tts-rate')) === state.rate ? 'true' : 'false');
+    }
+  }
+  function showBar(title){
+    if(!bar) return;
+    bar.hidden = false; document.body.classList.add('tts-bar-on');
+    if(titleEl){ titleEl.textContent = title || '이 블록'; titleEl.setAttribute('title', title || ''); }
+  }
+  function hideBar(){
+    if(bar) bar.hidden = true;
+    document.body.classList.remove('tts-bar-on');
+  }
+  function stopTTS(){
+    state.token++; state.active = false;
+    if(synth){ try{ synth.cancel(); }catch(e){} }
+    if(state.sec) setRow(state.sec, false);
+    state.sec = null; state.block = null; state.title = ''; state.chunks = []; state.idx = 0;
+    hideBar();
+  }
+  function finishTTS(){
+    var sec = state.sec;
+    state.active = false; state.sec = null; state.block = null; state.title = ''; state.chunks = []; state.idx = 0;
+    if(sec) setRow(sec, false);
+    hideBar();
+  }
+  function speakNext(token){
+    if(!state.active || token !== state.token) return;
+    if(state.idx >= state.chunks.length){ finishTTS(); return; }
+    var u;
+    try{ u = new Utter(state.chunks[state.idx]); }catch(e){ finishTTS(); toast('음성 읽기를 시작하지 못했습니다.'); return; }
+    u.lang = 'ko-KR';
+    u.rate = state.rate;
+    var v = pickVoice(); if(v){ try{ u.voice = v; }catch(e){} }
+    u.onend = function(){
+      if(token !== state.token) return;
+      state.idx++;
+      if(state.idx >= state.chunks.length) finishTTS(); else speakNext(token);
+    };
+    u.onerror = function(ev){
+      if(token !== state.token) return;
+      var er = (ev && ev.error) || '';
+      if(er === 'canceled' || er === 'interrupted') return;
+      state.idx++;
+      if(state.idx < state.chunks.length) speakNext(token);
+      else { finishTTS(); toast('음성 재생을 마치지 못했습니다.'); }
+    };
+    try{ synth.speak(u); }catch(e){ finishTTS(); toast('음성 읽기를 시작하지 못했습니다.'); }
+  }
+  function startChunks(idx, delayed){
+    var token = ++state.token;
+    state.idx = idx || 0; state.active = true;
+    if(delayed){ setTimeout(function(){ if(token === state.token && state.active) speakNext(token); }, 60); }
+    else { speakNext(token); }
+  }
+  function handleBlockClick(btn){
+    var sec = btn.getAttribute('data-tts-sec');
+    if(state.active && state.sec === sec){ stopTTS(); return; }
+    if(!supported){ toast('이 브라우저는 음성 읽기를 지원하지 않습니다.'); return; }
+    var block = blockMap[sec];
+    if(!block){ toast('읽을 블록을 찾지 못했습니다.'); return; }
+    var text = blockText(block);
+    if(!text){ toast('읽을 내용이 없습니다.'); return; }
+    var prevSec = state.sec, wasActive = state.active;
+    state.token++; state.active = false;
+    if(wasActive){ try{ synth.cancel(); }catch(e){} }
+    if(prevSec && prevSec !== sec) setRow(prevSec, false);
+    state.sec = sec; state.block = block; state.title = blockTitle(block) || '이 블록';
+    state.chunks = splitChunks(text, 170);
+    if(!state.chunks.length){ stopTTS(); toast('읽을 내용이 없습니다.'); return; }
+    showBar(state.title);
+    syncRateButtons();
+    setRow(sec, true);
+    startChunks(0, wasActive);
+  }
+  function changeRate(rate){
+    rate = Number(rate) || 1;
+    if(rate === state.rate) return;
+    state.rate = rate; syncRateButtons();
+    if(state.active && state.sec){
+      state.token++; state.active = false;
+      if(synth){ try{ synth.cancel(); }catch(e){} }
+      startChunks(state.idx, true);
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target; if(!t || !t.closest) return;
+    var b = t.closest('.tts-btn');
+    if(b){ e.preventDefault(); e.stopPropagation(); handleBlockClick(b); return; }
+    if(t.closest('#ttsStop')){ e.preventDefault(); stopTTS(); return; }
+    var rb = t.closest('[data-tts-rate]');
+    if(rb){ e.preventDefault(); changeRate(parseFloat(rb.getAttribute('data-tts-rate'))); return; }
+  });
+
+  try{
+    bar = document.getElementById('ttsBar'); titleEl = document.getElementById('ttsTitle');
+    rateBtns = Array.prototype.slice.call(document.querySelectorAll('.tts-rate-btn'));
+    var blocks = document.querySelectorAll('details[data-sec], .card[data-sec]');
+    for(var i=0; i<blocks.length; i++){ blockMap[blocks[i].getAttribute('data-sec')] = blocks[i]; }
+    var memos = document.querySelectorAll('.memo-btn[data-sec]');
+    for(var m=0; m<memos.length; m++){
+      var mb = memos[m], sec = mb.getAttribute('data-sec'), parent = mb.parentNode;
+      if(!sec || !parent) continue;
+      if(parent.querySelector('.tts-btn[data-tts-sec="' + sec + '"]')) continue;
+      var tb = document.createElement('button');
+      tb.type = 'button'; tb.className = 'tts-btn'; tb.setAttribute('data-tts-sec', sec);
+      tb.setAttribute('aria-label', '이 블록 음성으로 듣기'); tb.setAttribute('aria-pressed', 'false');
+      tb.textContent = '🔊 듣기';
+      parent.insertBefore(tb, mb.nextSibling);
+    }
+    syncRateButtons();
+  }catch(err){}
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'))}</script>
