@@ -642,6 +642,93 @@ body.tts-bar-on #maToast{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 .ap-role .ap-txt{line-height:1.52}
 #tab-auto .ap-block code{overflow-wrap:anywhere;word-break:break-word}
 #tab-auto .auto-v3-tbl td small{white-space:normal}
+
+/* ── PR #23: 📡 전2 인텔 — 5개 카테고리 필터·검색 카드 ── */
+#tab-intel{min-width:0;max-width:100%}
+#tab-intel .card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#tab-intel .intel-card{margin:0;padding:12px}
+#tab-intel .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tab-intel .kv{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.intel-tools{position:relative;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:10px 12px;margin:12px 0 10px;box-shadow:var(--card-shadow);min-width:0}
+.intel-filters{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.intel-filter{min-height:40px;padding:6px 11px;border:1px solid var(--btn-border);border-radius:999px;background:var(--btn-bg);color:var(--btn-text);font-size:12.5px;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;touch-action:manipulation}
+.intel-filter[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.intel-filter:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.intel-fcnt{font-size:11px;font-weight:800;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--soft);border:1px solid var(--soft-border);color:var(--soft-fg);text-align:center;line-height:1.35}
+.intel-filter[aria-pressed="true"] .intel-fcnt{background:rgba(255,255,255,.22);border-color:transparent;color:var(--on-accent)}
+.intel-filter.is-zero{opacity:.55}
+.intel-searchrow{display:flex;gap:6px;margin-top:8px;min-width:0}
+#intelSearch{flex:1 1 auto;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--btn-border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:14px}
+#intelSearch::placeholder{color:var(--muted);opacity:.9}
+#intelSearch:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.intel-clear{flex:0 0 auto;min-height:44px;padding:8px 12px;border:1px solid var(--btn-border);border-radius:12px;background:var(--btn-bg);color:var(--btn-text);font-size:12.5px;font-weight:800;cursor:pointer}
+.intel-clear:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.intel-count{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.intel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:10px 0 14px;align-items:start;min-width:0}
+.intel-card{display:flex;flex-direction:column;gap:7px;min-width:0;max-width:100%;border-left:4px solid var(--in-c,var(--accent));border-radius:14px;box-shadow:var(--card-shadow)}
+.intel-card[hidden]{display:none!important}
+.intel-card[data-intel-cat="money"]{--in-c:var(--ap3);--in-bg:var(--ap3-bg);--in-bd:var(--ap3-bd);--in-fg:var(--ap3-fg)}
+.intel-card[data-intel-cat="video"]{--in-c:var(--ap1);--in-bg:var(--ap1-bg);--in-bd:var(--ap1-bd);--in-fg:var(--ap1-fg)}
+.intel-card[data-intel-cat="ai"]{--in-c:var(--ap4);--in-bg:var(--ap4-bg);--in-bd:var(--ap4-bd);--in-fg:var(--ap4-fg)}
+.intel-card[data-intel-cat="auto"]{--in-c:var(--ap6);--in-bg:var(--ap6-bg);--in-bd:var(--ap6-bd);--in-fg:var(--ap6-fg)}
+.intel-card[data-intel-cat="caution"]{--in-c:#b42318;--in-bg:var(--bad-bg);--in-bd:#e7b0b0;--in-fg:var(--bad-fg)}
+html[data-theme="night"] .intel-card[data-intel-cat="caution"]{--in-c:#f87171;--in-bd:#6e2f2f}
+.intel-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-width:0}
+.intel-no{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:1px 7px;border-radius:999px;background:var(--in-c,var(--accent));color:#fff;font-size:11.5px;font-weight:800;line-height:1.5;white-space:nowrap}
+html[data-theme="night"] .intel-no{color:#08141a}
+html[data-theme="night"] .intel-card[data-intel-cat="caution"] .intel-no{color:#fff}
+.intel-cat{display:inline-block;font-size:11.5px;font-weight:800;line-height:1.4;padding:1px 8px;border-radius:999px;background:var(--in-bg,var(--soft));border:1px solid var(--in-bd,var(--soft-border));color:var(--in-fg,var(--soft-fg));white-space:nowrap}
+.intel-verdict{font-size:11.5px;margin-left:auto}
+.intel-title{margin:0;font-size:14px;line-height:1.42;font-weight:800;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.intel-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:11.8px;line-height:1.4;color:var(--muted);min-width:0}
+.intel-ch{font-weight:800;color:var(--text)}
+.intel-date{font-weight:600}
+.intel-rc{display:inline-block;font-size:11px;font-weight:800;line-height:1.45;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.intel-rc--done{background:var(--ok-bg);color:var(--ok-fg)}
+.intel-rc--part{background:var(--warn-bg);color:var(--warn-fg)}
+.intel-rc--todo{background:var(--unk-bg);color:var(--unk-fg)}
+.intel-links{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.intel-link{display:inline-flex;align-items:center;max-width:100%;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--btn-text);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.intel-link:hover{filter:brightness(.97)}
+.intel-link:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.intel-row{min-width:0;border:1px solid;border-radius:10px;padding:7px 10px;font-size:12.8px;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere}
+.intel-row--claim{background:var(--fcx-claim-bg);border-color:var(--fcx-claim-bd);color:var(--fcx-claim-fg)}
+.intel-row--check{background:var(--fcx-fact-bg);border-color:var(--fcx-fact-bd);color:var(--fcx-fact-fg)}
+.intel-row--reason{background:var(--bad-bg);border-color:var(--in-bd,#e7b0b0);color:var(--bad-fg);font-weight:700}
+.intel-lab{display:inline-block;font-size:11px;font-weight:800;line-height:1.45;padding:0 7px;border-radius:999px;color:#fff;margin-right:5px;vertical-align:1px;white-space:nowrap}
+.intel-row--claim .intel-lab{background:var(--fcx-claim-pill)}
+.intel-row--check .intel-lab{background:var(--fcx-fact-pill)}
+.intel-row--reason .intel-lab{background:#b42318}
+html[data-theme="night"] .intel-row--reason .intel-lab{background:#dc2626}
+.intel-row code{background:rgba(127,127,127,.14);border-radius:5px;padding:0 4px;font-size:.95em;word-break:break-all}
+.intel-row a,.intel-extra-body a{color:inherit;text-decoration:underline;word-break:break-all}
+details.intel-extra{margin:0;background:var(--soft);border:1px solid var(--soft-border);border-radius:10px;box-shadow:none;overflow:hidden}
+details.intel-extra>summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:38px;padding:7px 10px;font-size:12.3px;font-weight:800;color:var(--soft-fg);cursor:pointer}
+details.intel-extra>summary::-webkit-details-marker{display:none}
+details.intel-extra>summary::before{content:"▸";color:var(--acc-text);font-size:13px;flex:0 0 auto;transition:transform .15s ease}
+details.intel-extra[open]>summary::before{transform:rotate(90deg)}
+details.intel-extra>summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.intel-extra-n{font-size:11px;font-weight:800;padding:0 6px;border-radius:999px;background:var(--card);border:1px solid var(--soft-border);color:var(--muted)}
+.intel-extra-body{padding:2px 12px 10px;border-top:1px solid var(--soft-border);color:var(--soft-fg)}
+.intel-extra-body ul{margin:6px 0 0;padding-left:18px}
+.intel-extra-body li{margin:4px 0;font-size:12.4px;line-height:1.55;overflow-wrap:anywhere;word-break:keep-all}
+.intel-extra-body code{background:var(--card);border:1px solid var(--soft-border);border-radius:5px;padding:0 4px;font-size:.95em;word-break:break-all}
+.intel-foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:auto;padding-top:2px}
+.intel-foot .part-n{margin-left:0}
+.intel-empty{padding:16px 14px;border:1px dashed var(--card-border);border-radius:12px;background:var(--soft);color:var(--soft-fg);font-size:13.5px;text-align:center}
+@media(max-width:640px){
+  #tab-intel .card{padding:13px 11px}
+  #tab-intel .glance{grid-template-columns:minmax(0,1fr)}
+  .intel-tools{padding:9px 9px 8px}
+  .intel-filters{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:3px}
+  .intel-filter{flex:0 0 auto;min-height:38px;padding:5px 10px;font-size:12px}
+  .intel-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .intel-title{font-size:13.5px}
+  .intel-row{padding:7px 9px;font-size:12.5px}
+  .intel-link{min-height:30px}
+  .intel-verdict{margin-left:0}
+}
+
 </style><link rel="manifest" href="./manifest.json?v=20261222-pr20">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261222-pr20">
 <meta name="theme-color" content="#eafaf2">
@@ -7764,6 +7851,310 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
 </div></details>
 
 </section>
+<section id="tab-intel" class="panel" role="tabpanel" data-tab="intel"><h2>📡 전2 인텔 — 수신 영상·링크 22항목 5개 카테고리 정리</h2>
+<div class="card" data-sec="intel__intro" data-tab="intel">
+<div class="sec-head"><h3>이 탭이 뭔지 한눈에</h3><button type="button" class="nbadge part-n" data-nsec="intel__intro" hidden aria-label="이 파트 미확인 메모 보기" title="이 파트 미확인 메모">0</button><span class="sec-act"><button type="button" class="memo-btn" data-sec="intel__intro" aria-label="이 파트 메모 열기">💬 메모</button></span></div>
+<p><b>한 줄로:</b> 전2(<code>@jeonyeongu92</code>)에게 수신한 영상·링크 분석 백로그(2026-12-22 정리본 + 12-23 추가분) <b>22항목</b>을 <b>5개 카테고리</b>로 나눠 카드 <b>27장</b>으로 정리했습니다. 카드마다 <b>제목 · 채널/날짜 · 원문 링크 · 핵심 주장 1줄 · 판정 배지 · 검증·주의점 1줄</b>을 달고, 위 <b>카테고리 필터 버튼(실시간 건수 배지)</b>과 <b>검색창</b>으로 바로 좁혀 봅니다.</p>
+<div class="glance">
+ <div class="kv"><b>판정 배지</b><span class="badge ok">적용 권장</span> 5건 (1순위 바로 활용) · <span class="badge warn">참고</span> 19건 (검증·소량 테스트·구조 참고) · <span class="badge bad">보류·제외</span> 3건 (⚠️ 보류·주의)</div>
+ <div class="kv"><b>원문 재검토 상태</b><span class="intel-rc intel-rc--done">원문 재검토 완료</span> 15건(피클이 12-23 원문 자막·URL·GitHub 직접 확인) · <span class="intel-rc intel-rc--part">부분 검증</span> 2건(6단계 자막·앞부분) · <span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span> 10건(전2 요약만)</div>
+ <div class="kv"><b>카테고리 분류 규칙</b>카드당 대표 카테고리 1개. <b>⚠️ 보류·주의</b>는 판정이 보류·제외인 항목을 정책·보안·유료 종속 사유 1줄과 함께 모은 곳입니다. #14 브리핑 6건은 출처별로 나눠 <code>14-1</code>~<code>14-6</code>으로 표기했습니다.</div>
+ <div class="kv"><b>원본·수치 원칙</b>원본은 전2 인텔 백로그(22항목)입니다. 모든 영상 수치는 전2·영상 인용·주장이며, 원문 재검토 전에는 <b>미검증</b>으로 봅니다. 영상 제목·채널·날짜 표기는 백로그 기준이고, 일부 영상은 YouTube oEmbed로 채널·제목을 보강했습니다.</div>
+</div>
+<div class="caution" data-label="표시 원칙 — 그대로 사실로 옮기지 않습니다"><b>원문 재검토 완료</b> 카드는 피클이 원문 자막·GitHub·논문을 다시 확인해 핵심 주장과 사실·주의점을 구분해 적은 것이고, <b>1차 정리 · 원문 재검토 전</b> 카드는 전2 정리 그대로이므로 적용 전 원문 확인이 필요합니다. 수익·성과 수치는 인용·주장(미검증)으로 다루고, 채택 금지·정책 위험 항목은 카드 안에 사유를 함께 표시합니다.</div>
+</div>
+<div class="intel-tools" id="intelTools">
+  <div class="intel-filters" role="group" aria-label="전2 인텔 카테고리 필터">
+      <button type="button" class="intel-filter" data-intel-filter="all" aria-pressed="true">전체 <span class="intel-fcnt">27</span></button>
+      <button type="button" class="intel-filter" data-intel-filter="money" aria-pressed="false">💰 수익화 · 부업 <span class="intel-fcnt">6</span></button>
+      <button type="button" class="intel-filter" data-intel-filter="video" aria-pressed="false">🎬 영상 · 콘텐츠 <span class="intel-fcnt">5</span></button>
+      <button type="button" class="intel-filter" data-intel-filter="ai" aria-pressed="false">🤖 AI 도구 · 스킬 <span class="intel-fcnt">8</span></button>
+      <button type="button" class="intel-filter" data-intel-filter="auto" aria-pressed="false">⚙️ 자동화 · 보안 · SEO <span class="intel-fcnt">5</span></button>
+      <button type="button" class="intel-filter" data-intel-filter="caution" aria-pressed="false">⚠️ 보류 · 주의 <span class="intel-fcnt">3</span></button>
+  </div>
+  <div class="intel-searchrow">
+    <input type="search" id="intelSearch" autocomplete="off" placeholder="검색: 제목·채널·핵심 주장·주의점 (예: GEO, Higgsfield, 애드포스트)" aria-label="전2 인텔 카드 검색">
+    <button type="button" class="intel-clear" id="intelClear" hidden>초기화</button>
+  </div>
+  <div class="intel-count" id="intelCount" role="status" aria-live="polite">27건 표시 중</div>
+</div>
+<div class="intel-grid" id="intelGrid">
+<article class="card intel-card" id="intel-card-1" data-sec="intel__1" data-tab="intel" data-intel-cat="video" data-intel-verdict="apply" data-intel-no="1">
+  <div class="intel-top"><span class="intel-no">#1</span><span class="intel-cat">🎬 영상 · 콘텐츠</span><span class="badge ok intel-verdict">적용 권장</span></div>
+  <h3 class="intel-title">유튜브 한국어 실전 키트 2종 (<code>youtube-agent-skill</code> 추출본)</h3>
+  <div class="intel-meta"><span class="intel-ch">GitHub · Jakeschincariol</span><span class="intel-date">MIT · 무료 · API 키 불필요</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://github.com/Jakeschincariol/youtube-agent-skill" target="_blank" rel="noopener">💻 저장소 확인 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>대본용 한국어 보이스 1장(4단 대본 구조·금지선)과 훅 공식 1장(21개 훅·2.0배+ 선별 기준·뮤즈 프롬프트)을 MIT·API 키 없이 바로 쓸 수 있다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>1순위 [통과] — 원본 압축본(35KB)과 추출본 2종이 로컬에 있고 <code>blog-to-video-pipeline.md</code> 5단 검수 게이트와 정합. 원문 재검토 표기 없음.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">4</span></summary><div class="intel-extra-body"><ul><li><code>0-voice-ko.md</code> (43줄) — 타깃·브랜드 전제·4단 대본 구조·금지선</li><li><code>1-hooks-viral-ko.md</code> (60줄) — 21개 훅 공식·<code>2.0배+</code> 선별 기준·뮤즈 복붙 프롬프트</li><li>원본 압축본 <code>0-youtube-agent-skill.zip</code> (35KB)</li><li>활용: 메타 뮤즈 대본 지시 시 그대로 첨부</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__1" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__1" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-2" data-sec="intel__2" data-tab="intel" data-intel-cat="money" data-intel-verdict="apply" data-intel-no="2">
+  <div class="intel-top"><span class="intel-no">#2</span><span class="intel-cat">💰 수익화 · 부업</span><span class="badge ok intel-verdict">적용 권장</span></div>
+  <h3 class="intel-title">AI/바이브 코딩으로 만들다 막힌 앱·사이트 수습 &amp; 마무리</h3>
+  <div class="intel-meta"><span class="intel-ch">내일자 AI</span><span class="intel-date">2026-12-18</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/UbPr507a-ao" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>클로드 부업 16개 중 1위는 새 앱 양산이나 AI 지갑 위임이 아니라, 이미 수요가 있는 작업의 마무리·수습(로그인·결제 오류, 도메인/배포 연결, 스토어 심사 반려 해결)이다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>판매율 2.4%·AI 지갑 위임 0승 4패 등 수치는 영상 주장(미검증) — 국내 수요는 별도 검증 예정. 숨고·크몽 신규 상품 후보.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「클로드 부업 16개, 진짜 돈 되는 1위는 이것」</li><li>활용: 숨고·크몽 신규 상품 후보 — 로그인·결제 오류, 도메인/배포 연결, 스토어 심사 반려 해결</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__2" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__2" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-3" data-sec="intel__3" data-tab="intel" data-intel-cat="auto" data-intel-verdict="apply" data-intel-no="3">
+  <div class="intel-top"><span class="intel-no">#3</span><span class="intel-cat">⚙️ 자동화 · 보안 · SEO</span><span class="badge ok intel-verdict">적용 권장</span></div>
+  <h3 class="intel-title">GEO(AI 검색 최적화) · 메타 뮤즈 대응</h3>
+  <div class="intel-meta"><span class="intel-ch">기자 김연지</span><span class="intel-date">2026-12-19</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/nfk0yNRRYXQ" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>홍보형 제목 대신 &quot;작은 매장 단골 지인 소개 늘리는 법&quot; 같은 질문답변형 정보 자산과 실제 후기·사례 데이터를 쌓아야 AI가 고른다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>1순위 [통과] — 「메타 뮤즈, 이제 AI가 고른 것만 팔립니다」에서 뽑은 기준을 블로그·팬덤링크 연재·스레드·홈페이지 작성 기준에 반영(원문 재검토 표기 없음).</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「메타 뮤즈, 이제 AI가 고른 것만 팔립니다」 (2026-12-19)</li><li>활용: 블로그·팬덤링크 연재·스레드·홈페이지 작성 기준에 반영</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__3" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__3" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-4" data-sec="intel__4" data-tab="intel" data-intel-cat="ai" data-intel-verdict="apply" data-intel-no="4">
+  <div class="intel-top"><span class="intel-no">#4</span><span class="intel-cat">🤖 AI 도구 · 스킬</span><span class="badge ok intel-verdict">적용 권장</span></div>
+  <h3 class="intel-title"><code>coreyhaines31/marketingskills</code> — 52개 마케팅 스킬 (MIT)</h3>
+  <div class="intel-meta"><span class="intel-ch">GitHub · MIT</span><span class="intel-date">한글 가이드(노션) · 쇼츠 동봉</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">💻 GitHub 저장소 ↗</a><a class="intel-link" href="https://tuemarz.notion.site/405137c926d581fdb91ded99dfba60c8" target="_blank" rel="noopener">📝 한글 가이드(노션) ↗</a><a class="intel-link" href="https://www.youtube.com/shorts/1z-owuX4TGU" target="_blank" rel="noopener">▶ 쇼츠 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>MIT 라이선스로 공개된 마케팅 스킬 52개 묶음 — <code>product-marketing</code> 1장에 서비스·고객을 정의한 뒤 <code>ai-seo</code>(GEO)·<code>referrals</code>·<code>cro</code>·<code>copywriting</code>·<code>offers</code>/<code>pricing</code>으로 연동한다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>1순위 [통과] — 저장소·한글 가이드·쇼츠 링크를 전2가 정리(원문 재검토 표기 없음).</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">1</span></summary><div class="intel-extra-body"><ul><li>연동 순서: <code>product-marketing</code>(서비스·고객 정의) → <code>ai-seo</code>(GEO) · <code>referrals</code> · <code>cro</code> · <code>copywriting</code> · <code>offers</code>/<code>pricing</code></li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__4" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__4" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-5" data-sec="intel__5" data-tab="intel" data-intel-cat="ai" data-intel-verdict="apply" data-intel-no="5">
+  <div class="intel-top"><span class="intel-no">#5</span><span class="intel-cat">🤖 AI 도구 · 스킬</span><span class="badge ok intel-verdict">적용 권장</span></div>
+  <h3 class="intel-title">Chrome DevTools MCP — 구글 공식 오픈소스</h3>
+  <div class="intel-meta"><span class="intel-ch">GitHub · ChromeDevTools</span><span class="intel-date">쇼츠 동봉</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">💻 GitHub 저장소 ↗</a><a class="intel-link" href="https://youtube.com/shorts/rQpT829l-To" target="_blank" rel="noopener">▶ 쇼츠 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>Claude Code 등 로컬 MCP 지원 툴에서 크롬 화면·콘솔·네트워크·목업 응답을 직접 디버깅한다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>1순위 [통과] — 구글 공식 오픈소스. 은행·개인정보 창은 반드시 별도 프로필로 분리해야 한다(원문 재검토 표기 없음).</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">1</span></summary><div class="intel-extra-body"><ul><li>주의: 은행·개인정보 창 별도 프로필 분리 필수</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__5" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__5" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-6" data-sec="intel__6" data-tab="intel" data-intel-cat="money" data-intel-verdict="ref" data-intel-no="6">
+  <div class="intel-top"><span class="intel-no">#6</span><span class="intel-cat">💰 수익화 · 부업</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">수강생 하루 1~3만 원 입문 트랙</h3>
+  <div class="intel-meta"><span class="intel-ch">네이버 블로그 오리나</span><span class="intel-date">날짜 미확인</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/kHNQumfr4_o" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>연예인 이슈 복제는 배제하고 리빙·생활정보·지원금·제철 상품 소재로 애드포스트·커넥트를 1일 1~2개, 폰 1탭 최종 발행으로 운영하는 입문 트랙이다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>2순위 [통과 · 실측 필요] — 하루 1~3만 원은 실측 전 수치(미검증), 수강생 안내 전 실측이 필요하다.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「&quot;기존 계정 탈퇴하세요&quot; 네이버가 신규 블로그 밀어주고 있는 이유 ㄷㄷ | 네이버 블로그 오리나」</li><li>핵심: 연예인 이슈 복제 배제 → 리빙·생활정보·지원금·제철 상품 + 애드포스트/커넥트(1일 1~2개, 폰 1탭 최종 발행)</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__6" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__6" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-7" data-sec="intel__7" data-tab="intel" data-intel-cat="video" data-intel-verdict="ref" data-intel-no="7">
+  <div class="intel-top"><span class="intel-no">#7</span><span class="intel-cat">🎬 영상 · 콘텐츠</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">유튜브 첫 세팅·조회수 100 진단 4칸 &amp; 실촬영 1클립 + AI 편집</h3>
+  <div class="intel-meta"><span class="intel-ch">바코드랩 · 머니무어</span><span class="intel-date">날짜 미확인</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/6P4BQTeYncc" target="_blank" rel="noopener">▶ 바코드랩 원문 ↗</a><a class="intel-link" href="https://youtu.be/V7hszurQbcQ" target="_blank" rel="noopener">▶ 머니무어 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>노출수 → 클릭률(CTR) → 시청 유지율 → 연속 시청 4칸으로 진단하고, 저작권 0 폰 실촬영 1클립에 PC <code>ffmpeg</code> 자동 편집을 붙인다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>2순위 참고 — &quot;2027-03 한국 틱톡샵 출시&quot; 언급은 공식 원문 교차검증이 필요한 미검증 메모.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 바코드랩 「유튜브 성장법, 영상 100개보다 중요한 한 가지 | 무료 스킬 제공」 · 머니무어 「유튜브로 돈버는 방법 확 바뀌었습니다. 앞으로 이렇게 해야합니다.」</li><li>미검증 메모: 2027-03 한국 틱톡샵 출시 언급은 공식 원문 교차검증 필요</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__7" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__7" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-8" data-sec="intel__8" data-tab="intel" data-intel-cat="auto" data-intel-verdict="ref" data-intel-no="8">
+  <div class="intel-top"><span class="intel-no">#8</span><span class="intel-cat">⚙️ 자동화 · 보안 · SEO</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">네이버 블로그 8단계 자동화 가설</h3>
+  <div class="intel-meta"><span class="intel-ch">AI 자동화 공장장</span><span class="intel-date">날짜 미확인</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/df1AY_2Q_dE" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>6시간 이내 커뮤니티 결핍 소재를 역산해 소재 찾기부터 백링크·라운지 유입까지 블로그 8단계를 자동화하는 가설.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>2순위 [가설 · 소량 테스트] — 소량 테스트 전 가설로만 취급. 카페 직접 영업 금지, 스레드 답글 1링크 분리 유지.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「네이버 블로그, 글만 써두면 안 들어옵니다 | 소재 찾기부터 백링크·라운지 유입까지 8단계」</li><li>네이버 라운지 소량 테스트 후보</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__8" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__8" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-9" data-sec="intel__9" data-tab="intel" data-intel-cat="caution" data-intel-verdict="hold" data-intel-no="9">
+  <div class="intel-top"><span class="intel-no">#9</span><span class="intel-cat">⚠️ 보류 · 주의</span><span class="badge bad intel-verdict">보류·제외</span></div>
+  <h3 class="intel-title">앱인토스(토스 미니앱)</h3>
+  <div class="intel-meta"><span class="intel-ch">내일자 AI</span><span class="intel-date">날짜 미확인</span><span class="intel-rc intel-rc--todo">1차 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/QCBGvexCEUg" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>토스 미니앱(앱인토스) 진입 채널 — 단순 양산보다 진입 미니앱·강의 소재로만 검토한다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span><code>2026-12-26</code>부터 자연 유입 방문자 500명 이상 미달 시 기존 광고가 중단된다 — 단순 양산 비추천.</div>
+  <div class="intel-row intel-row--reason"><span class="intel-lab">보류 사유</span><code>2026-12-26</code>부터 자연 유입 방문자 500명 미달 시 기존 광고 중단 — 단순 양산 비추, 진입 미니앱·강의 소재로만 검토.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">1</span></summary><div class="intel-extra-body"><ul><li>3순위 [주의] — 진입 미니앱·강의 소재로만 검토</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__9" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__9" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-10" data-sec="intel__10" data-tab="intel" data-intel-cat="video" data-intel-verdict="ref" data-intel-no="10">
+  <div class="intel-top"><span class="intel-no">#10</span><span class="intel-cat">🎬 영상 · 콘텐츠</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">쇼핑 쇼츠 제작 참고 노하우 — 뮤즈 비디오</h3>
+  <div class="intel-meta"><span class="intel-ch">일상Ai</span><span class="intel-date">2026-12-20</span><span class="intel-rc intel-rc--part">부분 원문 검증 · 6단계 자막</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://www.youtube.com/watch?v=4CBtk1vSgOo" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>비포/애프터가 한눈에 보이고 리뷰가 쌓인 상품을 골라 &quot;결과 먼저(1초 후크) → 공감 → 상품 등장(3번째 컷) → 사용 과정 → 비포/애프터 재비교 → 구매 유도&quot; 6단계로 만든다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span><code>4CBtk1vSgOo</code> 원문 자막으로 6단계 순서를 검증했고, AI가 놓치는 제품 수량·외형 불일치는 최종 사람 육안 검수가 필수. Higgsfield 유료 협찬(편당 44크레딧)·댓글 &quot;자동화&quot; 카페 유입 미끼는 제외.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">8</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「쇼핑 쇼츠도 이제 뮤즈 비디오로 매일 1편씩」 (2026-12-20 · 2026-12-23 02:15 수신 · 유료 협찬/유도 제외, 구조만 참고)</li><li>상품 선정 2기준: ① 비포/애프터 차이가 한눈에 보이는 상품 ② 리뷰가 쌓이고 오래 팔리는 상품(품절·단종·실물 외형 불일치 방지)</li><li>히트 패턴: 얼굴 없이 손만 노출 · 오염/변화 클로즈업 · 마지막 상품 시선 유도 (복제 X)</li><li>프롬프트 4원칙: 실제 촬영 공간 구체 묘사 / 카메라 위치·거리 고정 / 초 단위 행동 지정 / 현장 소리 추가</li><li>크레딧 절약: 전체 씬 동시 생성 대신 첫 씬 1개만 먼저 뽑아 확인 후 나머지 생성</li><li>잘 팔리는 6단계 순서(<code>4CBtk1vSgOo</code> 원문 자막 검증): 결과 먼저(1초 후크) → 공감 → 상품 등장(3번째 컷) → 사용 과정 → 비포/애프터 재비교 → 구매 유도</li><li>AI 검수 한계: AI가 손가락 오류는 잡아도 실물 1개짜리 솔이 2개로 나오는 등 제품 수량/외형 불일치는 놓칠 수 있어 최종 사람 육안 검수 필수</li><li>스폰서/주의: Higgsfield(유료·편당 44크레딧) 지원·할인코드(<code>HIGGSGIFT75</code>) 및 댓글 &quot;자동화&quot; 카페 유입 미끼 영상 — 유료 구독 불필요</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__10" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__10" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-11" data-sec="intel__11" data-tab="intel" data-intel-cat="video" data-intel-verdict="ref" data-intel-no="11">
+  <div class="intel-top"><span class="intel-no">#11</span><span class="intel-cat">🎬 영상 · 콘텐츠</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">해외→한국 유튜브 롱폼 주제 벤치마킹 4조건</h3>
+  <div class="intel-meta"><span class="intel-ch">로다준</span><span class="intel-date">2026-12-22</span><span class="intel-rc intel-rc--todo">전2 정리 · 원문 재검토 전</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://www.youtube.com/watch?v=JulQoTd8VBI" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>① 타깃 연령 명시(장편 롱폼은 40~60대 시청층이 지속시간·수익률에 유리) ② 최근 3개월 필터 ③ 구독자 대비 조회수 폭발 채널 ④ 과포화 장르(AI 야담·사연·드라마) 제외 — 4조건으로 해외 롱폼 주제를 한국에 옮긴다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>전2 정리 기준(원문 재검토 표기 없음) — 휴대폰 5대 자동 업로드는 다계정·스팸 정책 위반 위험으로 채택 금지.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">3</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「시계 하나로 롱폼 자동화」 (2026-12-22 · 2026-12-23 02:18 수신)</li><li>4조건: ① 타깃 연령 명시(장편 롱폼은 40~60대 시청층이 지속시간·수익률에 유리) ② 최근 3개월 필터(정책 제재로 사라진 채널 배제, 살아남은 최신 포맷만 추출) ③ 구독자 대비 조회수 폭발 채널(팬덤이 아닌 아이템·기획 자체의 힘 검증) ④ 과포화 장르 제외(AI 야담 · 사연 · 드라마 제외)</li><li>채택 금지: 휴대폰 5대 자동 업로드 방식은 다계정/스팸 정책 위반 위험으로 채택 금지</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__11" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__11" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-12" data-sec="intel__12" data-tab="intel" data-intel-cat="ai" data-intel-verdict="ref" data-intel-no="12">
+  <div class="intel-top"><span class="intel-no">#12</span><span class="intel-cat">🤖 AI 도구 · 스킬</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">오픈소스 TOP 12 중 실무 적용 핵심 5개</h3>
+  <div class="intel-meta"><span class="intel-ch">AI학과 민둥이</span><span class="intel-date">2026-12-21 (13:57)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 08:12</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://www.youtube.com/watch?v=94yDXF3Ld2M" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>TOP 12 중 바로 볼 5개는 Popost(링크→편집 가능한 HTML 캔버스), Cinetic(Manim+Python+FFmpeg 모션그래픽), ACE Music V1 Flash(무료 음악 AI), Claude Code Best Practices(치트시트 83팁), Decepticon(AI 보안 점검)이다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 자막 전체 확인 — 개별 저장소 링크·라이선스 전문은 영상 고정 댓글 별도 확인 필요. Decepticon은 취약점 유형 힌트 제공 조건(102/104)이고 본인 서비스·사전 승인 환경 전용, ACE Music 상업 무료는 연 매출 $50만 미만(영상 자막 기준).</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">6</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「엔비디아판 &#x27;스카이다이브&#x27; 부터 앤트로픽의 차세대 언어까지.. 오픈소스 TOP 12 (12.21)」 (13:57 · 12-23 08:03 수신 · 08:12 원문 자막 전체 재검토)</li><li>1. Popost(Pop-Post, 8번): 6,000★+ — 인스타·유튜브·틱톡·X·샤오홍슈 링크 하나로 레이아웃·흐름을 편집 가능한 HTML 캔버스 코드로 복원(템플릿 200+, 무료 로컬). 카드뉴스·쇼츠 리메이크용</li><li>2. Cinetic 시네틱(4번): v3 출시 후 이틀 만에 4,000★+ — Manim + Python + FFmpeg 모션그래픽 스킬. 음악 비트·자간·타이밍 자체 검수 후 수정 가능한 코드 프로젝트 출력. 쇼츠·설명영상 퀄리티 업용</li><li>3. ACE Music V1 Flash(6번): 4,000★+ — Suno 대안 무료 오픈소스 음악 AI(한국어 포함 30개 언어, 최대 10분, 8GB VRAM/웹 체험). 연 매출 $50만 미만 상업 무료(영상 자막 기준)</li><li>4. Claude Code Best Practices(9번): 74,000★ — 매일 공식 문서 기준 갱신되는 치트시트(83개 팁, 10+ 워크플로우, <code>CLAUDE.md</code> 60~200줄 유지 권장). 종량제 효율 개선용</li><li>5. Decepticon 디셉티콘(3번): 20,000★+ — 한국 팀(Bitter Security) 오픈소스 AI 보안 점검 도구(격리 Docker, 승인 범위 외 차단). 공개 실험 102/104 해결은 취약점 유형 힌트 제공 조건 · 본인 서비스·사전 승인 환경 전용</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__12" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__12" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-13" data-sec="intel__13" data-tab="intel" data-intel-cat="ai" data-intel-verdict="ref" data-intel-no="13">
+  <div class="intel-top"><span class="intel-no">#13</span><span class="intel-cat">🤖 AI 도구 · 스킬</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">리버스 프롬프팅(<code>/interview-me</code>) — AI에게 의도 정확히 전하기</h3>
+  <div class="intel-meta"><span class="intel-ch">허드 AI</span><span class="intel-date">2026-11-19 (11:58)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 08:12</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://www.youtube.com/watch?v=NDVAXNHUlio" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a><a class="intel-link" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">💻 addyosmani/agent-skills ↗</a><a class="intel-link" href="https://arxiv.org/abs/2605.25284" target="_blank" rel="noopener">📄 arXiv:2605.25284 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>What만 주고 Why를 빼면 AI가 추측으로 코드를 짜 토큰을 낭비하므로, 질문을 1개씩 던지며 AI 추측을 반박하게 하고 &quot;안 할 것&quot;까지 요약한 뒤 95% 확신 전엔 구현을 금지한다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>GitHub <code>addyosmani/agent-skills</code>(126,283★ · MIT, Claude Code·Cursor·Codex·Gemini CLI 공식 지원)와 코넬대 arXiv:2605.25284(참고 자료가 많아질수록 확인 질문 비율이 더 떨어짐)를 실제 확인 완료.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">6</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「AI한테 내 의도를 완벽하게 전하는 기술」 (11:58 · 12-23 08:08 수신 · 08:12 원문·GitHub·논문 재검토)</li><li>GitHub 실제 확인: <code>addyosmani/agent-skills</code> — 126,283★ · MIT 라이선스 · Claude Code·Cursor·Codex·Gemini CLI 공식 지원</li><li>논문 실제 확인: 코넬대 arXiv:2605.25284 (2026-05-24, Jinyan Su &amp; Claire Cardie) — &quot;Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions&quot;</li><li>적용 포인트 ①: <code>CLAUDE.md</code>/<code>AGENTS.md</code>에 &quot;Why·완료 기준 누락 시 <code>/interview-me</code> 선행&quot; 등록</li><li>적용 포인트 ②: 확정 의도만 파일 저장 후 새 세션에서 구현</li><li>적용 포인트 ③: 구현 후 안 얘기한 선택지 1개로 상위 목표 이해도 검증</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__13" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__13" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-14-1" data-sec="intel__14-1" data-tab="intel" data-intel-cat="ai" data-intel-verdict="ref" data-intel-no="14-1">
+  <div class="intel-top"><span class="intel-no">#14-1</span><span class="intel-cat">🤖 AI 도구 · 스킬</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title"><code>digilab-team/marketing-skills</code> — MIT 마케팅 스킬 12종</h3>
+  <div class="intel-meta"><span class="intel-ch">smarketingcloud.com</span><span class="intel-date">전2 일일 브리핑 (2026-12-23)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 08:35</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://www.smarketingcloud.com/marketing-skills/" target="_blank" rel="noopener">🔗 원문 보기 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>과장·가짜 후기 금지, 근거·기간·출처 우선을 요구하는 MIT 마케팅 스킬 12종 — <code>npx skills add digilab-team/marketing-skills</code>로 설치하고 선택형 MCP를 붙인다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 URL 실재 확인 — 12-23 08:35 원문 7개 URL 직접 재검토 완료.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>전2 매일 AI 노하우·부업 브리핑 신규 6건 중 ① (2026-12-23 08:34 수신)</li><li>설치: <code>npx skills add digilab-team/marketing-skills</code> (선택형 MCP)</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__14-1" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__14-1" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-14-2" data-sec="intel__14-2" data-tab="intel" data-intel-cat="ai" data-intel-verdict="ref" data-intel-no="14-2">
+  <div class="intel-top"><span class="intel-no">#14-2</span><span class="intel-cat">🤖 AI 도구 · 스킬</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">마케팅 스킬 저장소 8종 2층 비교</h3>
+  <div class="intel-meta"><span class="intel-ch">hyperfx.ai 블로그</span><span class="intel-date">2026-12-10</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 08:35</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://www.hyperfx.ai/blog/best-marketing-skills-github-repos-2026" target="_blank" rel="noopener">🔗 원문 보기 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>무료 MIT(예: <code>coreyhaines31/marketingskills</code> 53개·<code>AgriciDaniel/claude-seo</code>·<code>mvanhorn/last30days-skill</code>)와 실행 레이어를 2층으로 나눠 비교한다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문(12-10) 실재 확인 — 자사 제품 <code>hyperfx-ai</code> 광고 포함, 7일 무료 후 월 $99 유료 구독 주의.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">3</span></summary><div class="intel-extra-body"><ul><li>전2 매일 브리핑 6건 중 ②</li><li>무료 MIT: <code>coreyhaines31/marketingskills</code>(53개) · <code>AgriciDaniel/claude-seo</code> · <code>mvanhorn/last30days-skill</code></li><li>주의: 자사 제품 <code>hyperfx-ai</code> 광고 포함 · 7일 무료 후 월 $99</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__14-2" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__14-2" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-14-3" data-sec="intel__14-3" data-tab="intel" data-intel-cat="auto" data-intel-verdict="ref" data-intel-no="14-3">
+  <div class="intel-top"><span class="intel-no">#14-3</span><span class="intel-cat">⚙️ 자동화 · 보안 · SEO</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">GEO 36단계 체크리스트</h3>
+  <div class="intel-meta"><span class="intel-ch">llmpulse.ai 블로그</span><span class="intel-date">2026-12-22 수정</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 08:35</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://llmpulse.ai/blog/geo-checklist/" target="_blank" rel="noopener">🔗 원문 보기 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>구매 질문 30~50개 기준선 → 봇별 <code>robots.txt</code> → 단독 완결형 소제목+출처 순으로 GEO를 점검하는 36단계 체크리스트.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문(12-22 수정) 실재 확인 — Google Search는 <code>llms.txt</code>를 무시하고, 한 번에 36개를 다 고치면 효과를 파악할 수 없다.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>전2 매일 브리핑 6건 중 ③</li><li>재검토 핵심: Google Search는 <code>llms.txt</code> 무시 · 한 번에 36개 다 고치면 효과 파악 불가</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__14-3" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__14-3" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-14-4" data-sec="intel__14-4" data-tab="intel" data-intel-cat="money" data-intel-verdict="ref" data-intel-no="14-4">
+  <div class="intel-top"><span class="intel-no">#14-4</span><span class="intel-cat">💰 수익화 · 부업</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">크리에이터 어드바이저 1인 3계정 연결·수익 맵</h3>
+  <div class="intel-meta"><span class="intel-ch">lifeup.kr</span><span class="intel-date">2026-12-11</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 08:35</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://lifeup.kr/naver-creator-advisor-multi-account/" target="_blank" rel="noopener">🔗 원문 보기 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>네이버 크리에이터 어드바이저에서 1인 3계정을 연결해 수익 맵을 보는 방법 — 네이버 고객센터 링크 기반.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문(12-11) 실재 확인 — <code>적용하기</code> 누락 주의, 보관 한계(<code>일간 3개월 · 주간 15주 · 월간 26개월</code>) → 월말 백업 필요.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">3</span></summary><div class="intel-extra-body"><ul><li>전2 매일 브리핑 6건 중 ④</li><li>주의: <code>적용하기</code> 누락 주의</li><li>보관 한계: 일간 3개월 · 주간 15주 · 월간 26개월 → 월말 백업 필요</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__14-4" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__14-4" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-14-5" data-sec="intel__14-5" data-tab="intel" data-intel-cat="money" data-intel-verdict="ref" data-intel-no="14-5">
+  <div class="intel-top"><span class="intel-no">#14-5</span><span class="intel-cat">💰 수익화 · 부업</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">애드포스트 승인·수익 실후기 2건</h3>
+  <div class="intel-meta"><span class="intel-ch">creatorjungbok · teleyeogi</span><span class="intel-date">2026-12-20 · 2026-12-18</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 08:35</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://creatorjungbok.tistory.com/28" target="_blank" rel="noopener">🔗 승인 후기(12-20) ↗</a><a class="intel-link" href="https://teleyeogi.com/post/@kooncrypto/2659" target="_blank" rel="noopener">🔗 수익 후기(12-18) ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>다음 달 1일 신청·단일 카테고리·20~30편으로 승인된 후기(12-20)와, 1개월 승인 대기 후 18일 10만 원 미만 수익(12-18) 사례.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 실재 확인 — 과포화 주의, 브랜드 커넥트 결합 필수.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">3</span></summary><div class="intel-extra-body"><ul><li>전2 매일 브리핑 6건 중 ⑤</li><li>creatorjungbok.tistory.com/28 (12-20): 다음 달 1일 신청·단일 카테고리·20~30편 승인 후기</li><li>teleyeogi.com/post/@kooncrypto/2659 (12-18): 1개월 승인 대기 후 18일 10만 원 미만 — 과포화 주의, 브랜드 커넥트 결합 필수</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__14-5" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__14-5" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-14-6" data-sec="intel__14-6" data-tab="intel" data-intel-cat="money" data-intel-verdict="ref" data-intel-no="14-6">
+  <div class="intel-top"><span class="intel-no">#14-6</span><span class="intel-cat">💰 수익화 · 부업</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">AI 자동화 월간 케어 플랜(Care Plan)</h3>
+  <div class="intel-meta"><span class="intel-ch">investomakers.com</span><span class="intel-date">2026-12-18</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 08:35</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://www.investomakers.com/ai-automation-consulting-steady-income/" target="_blank" rel="noopener">🔗 원문 보기 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>AI 자동화 컨설팅 뒤 월간 케어 플랜으로 반복 수익을 만드는 구조 제안.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문(12-18) 실재 확인 — 미국 Upwork·가상 가정 수치 기반이라 수익 예측으로 쓰지 말고, 「월 2시간 상한 · 오류 수정 vs 신규 변경 경계 · 긴급 지원 단가」 조항만 참고.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">3</span></summary><div class="intel-extra-body"><ul><li>전2 매일 브리핑 6건 중 ⑥</li><li>참고 조항: 월 2시간 상한 · 오류 수정 vs 신규 변경 경계 · 긴급 지원 단가</li><li>주의: 미국 Upwork·가상 가정 수치 기반 — 수익 예측 아님</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__14-6" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__14-6" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-15" data-sec="intel__15" data-tab="intel" data-intel-cat="money" data-intel-verdict="ref" data-intel-no="15">
+  <div class="intel-top"><span class="intel-no">#15</span><span class="intel-cat">💰 수익화 · 부업</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">스레드 부업 — 생활 소비재 테스트 → 쇼츠 확장 → 쿠팡 파트너스</h3>
+  <div class="intel-meta"><span class="intel-ch">머니로드 - 돈 길치 가이드</span><span class="intel-date">2026-08-17 (21:37)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 11:50</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/zn2nB9jNmxU" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>구매 의도가 있는 생활 소비재 소재를 스레드 글로 빠르게 테스트한 뒤 반응이 터진 것만 쇼츠로 확장하고, 쿠팡 파트너스 링크를 댓글에 분리해 수익화한다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 자막 전체 확인 — 해외 사진·영상 그대로 재업로드는 저작권 침해·계정 정지 위험으로 채택 절대 금지, 단톡방 모객·극단 수익 인증·댓글 링크 3개는 미검증·스팸 위험. 알짜 5가지는 가설·참고.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">6</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「&quot;제발 따라만 하세요&quot; 하루 30분 스레드 부업, 20억 번 사람이 싹다 공개 (수익인증)」 (21:37 · 12-23 11:49 수신 · 11:50 원문 자막 전체 확인)</li><li>거를 것(저작권·스팸·모객 위험): 단톡방 모객(<code>m.site.naver.com/2hxk3</code>) · 극단 수익 인증(<code>20억·월 2억·게시물당 50만 원·68년생 어머니 160만 원</code>)</li><li>거를 것: 해외 사진·영상 그대로 다운로드·재업로드 → 저작권 침해·계정 정지 위험 — 채택 절대 금지(카피·구성 패턴만 참고)</li><li>거를 것: 댓글에 링크 3개 필수 주장 — 원문에도 &quot;쓰레드 오류인지 뭔지&quot;로만 언급된 미검증 가설 + 스팸 노출 위험</li><li>거를 것: 쿠팡 파트너스 5% 이벤트 등 일시적 조건은 현재 기준 별도 확인 필요</li><li>쓸 알짜 5가지(가설·참고): ① 본문·댓글 분리 + 법정 대가성 문구 필수 ② 신규 계정 최소 2주 워밍업(광고 없는 일상·정보글) ③ 조회수용 유머보다 구매 의도 카테고리(생활 소비재) ④ 스레드 빠른 검증 → 터진 소재만 쇼츠 확장 ⑤ AI 초안에만 의존하지 않고 반응 좋았던 훅 문구 수동 축적</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__15" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__15" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-16" data-sec="intel__16" data-tab="intel" data-intel-cat="caution" data-intel-verdict="hold" data-intel-no="16">
+  <div class="intel-top"><span class="intel-no">#16</span><span class="intel-cat">⚠️ 보류 · 주의</span><span class="badge bad intel-verdict">보류·제외</span></div>
+  <h3 class="intel-title">TailRemote — 브라우저 초저지연 원격제어 앱</h3>
+  <div class="intel-meta"><span class="intel-ch">코드깎는노인</span><span class="intel-date">2026-12-22 (8:33)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 11:52</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/RIp1QtIywLQ" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>Tailscale P2P 직결 + 무버퍼링 WebRTC(0.2초 밀린 프레임 드랍·로컬 마우스 커서)로 브라우저만으로 초저지연 원격제어를 하는 오픈소스 앱(<code>TailRemote</code>, 12,000★+).</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 자막 확인 — 기본 <code>TailRemote</code>는 접속 비밀번호를 지원하지 않아 같은 Tailscale 망 내 AI 에이전트/타인의 무인증 접속 위험, 보완판 <code>CokacRemote</code>/<code>Viewer</code>는 macOS 전용.</div>
+  <div class="intel-row intel-row--reason"><span class="intel-lab">보류 사유</span>접속 비밀번호 미지원 → 같은 Tailscale 망 내 무인증 접속 위험 · 보완판은 macOS 전용 → Windows(<code>JEONYOUNGWOO-FU</code>)는 이미 온라인인 Chrome 원격 데스크톱 유지가 더 안전·간편.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「컴퓨터 원격제어앱 끝판왕이 등장했습니다」 (8:33 · 12-23 11:51 수신 · 11:52 원문 자막 확인)</li><li>우리 환경 판정(보류): Windows(<code>JEONYOUNGWOO-FU</code>)에서는 Chrome 원격 데스크톱 유지</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__16" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__16" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-17" data-sec="intel__17" data-tab="intel" data-intel-cat="caution" data-intel-verdict="hold" data-intel-no="17">
+  <div class="intel-top"><span class="intel-no">#17</span><span class="intel-cat">⚠️ 보류 · 주의</span><span class="badge bad intel-verdict">보류·제외</span></div>
+  <h3 class="intel-title"><code>affaan-m/ECC</code> — 해커톤 우승자의 클로드 세팅</h3>
+  <div class="intel-meta"><span class="intel-ch">AI 파베르</span><span class="intel-date">2026-12-21 (0:49)</span><span class="intel-rc intel-rc--done">원문·GitHub 재검토 완료 · 12-23 11:55</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtube.com/shorts/976lGL3Jnlc" target="_blank" rel="noopener">▶ 쇼츠 원문 ↗</a><a class="intel-link" href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">💻 GitHub 저장소 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span><code>plan → test → implement → review → verify → remember → improve</code> 개발 파이프라인(에이전트 72개·스킬 329개·AgentShield 보안 스캐닝)을 한 번에 설치해 쓰는 무료 MIT 오픈소스(326,935★, ecc.tools).</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>GitHub 실재 확인 — ECC 자체는 무료지만 최적 환경인 Claude Code는 유료 요금제(Pro+) 필수, 무료 Gemini CLI는 기능 제한 어댑터만 지원하고 전체 호출 시 토큰 폭주 위험. 유사 가짜 저장소/미러 악성코드 주의.</div>
+  <div class="intel-row intel-row--reason"><span class="intel-lab">보류 사유</span>Claude Code 유료(Pro+) 필수 · 무료 Gemini CLI는 제한 어댑터 + 전체 호출 시 토큰 폭주 → 추후 Claude Code 본격 사용 시 <code>plan</code>·<code>code-review</code> 2~3개만 선택 적용 후보.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">3</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「해커톤 우승자의 클로드 세팅, 공짜로 쓰는 법」 (0:49 · 12-23 11:54 수신 · 11:55 원문·GitHub 확인)</li><li>GitHub: <code>affaan-m/ECC</code> — 326,935★ · MIT 라이선스 · ecc.tools</li><li>주의: 유사 가짜 저장소/미러 악성코드 위험</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__17" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__17" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-18" data-sec="intel__18" data-tab="intel" data-intel-cat="ai" data-intel-verdict="ref" data-intel-no="18">
+  <div class="intel-top"><span class="intel-no">#18</span><span class="intel-cat">🤖 AI 도구 · 스킬</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">2026년 12월 결산 GitHub AI 오픈소스 TOP 10</h3>
+  <div class="intel-meta"><span class="intel-ch">깃잔디</span><span class="intel-date">2026-12-04 (3:56)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 12:07</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/RuW2BAtTaa8" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>인기 AI 프로젝트 TOP 5의 공통점은 &quot;더 똑똑한 AI&quot;가 아니라 &quot;AI에게 일하는 규칙·스킬을 가르치는 도구&quot; — 우리 우선 후보는 <code>awesome-design-md</code>, <code>Karpathy Skills</code>, <code>Matt Pocock Skills</code>, <code>HyperFrames</code>/<code>VoiceStudio</code>.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 자막 확인 — 개별 저장소 URL·라이선스는 고정 댓글 미조회로 미검증, 로컬 <code>VoiceStudio</code>는 GPU 없는 사무실 PC 사양 별도 확인 필요.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">6</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「2026년 12월 결산, 깃허브를 뒤집은 AI 오픈소스 TOP10 (1위 별 34만 개)」 (3:56 · 12-23 12:06 수신 · 12:07 원문 자막 확인)</li><li>① <code>awesome-design-md</code> (10위, 13만★): 디자인 규칙 마크다운으로 선시안·외주 AI 티 축소</li><li>② <code>Karpathy Skills</code> (4위, 23.8만★): 임의 가정·과잉 코딩 방지 1장 규칙, 토큰 절약</li><li>③ <code>Matt Pocock Skills</code> (1위, 34만★): 모델 무관 경량 엔지니어링 스킬</li><li>④ 보너스 <code>HyperFrames</code> / <code>VoiceStudio</code> (로컬 VoiceStudio는 GPU 없는 사무실 PC 사양 별도 확인 필요)</li><li>기타 순위: 2위 ECC(#17) · 3위 DeepSeek Harness · 5위 Ponytail · 6위 Claw Code · 7위 Graphify · 8위 Orca · 9위 gstack · 보너스 autoresearch</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__18" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__18" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-19" data-sec="intel__19" data-tab="intel" data-intel-cat="auto" data-intel-verdict="ref" data-intel-no="19">
+  <div class="intel-top"><span class="intel-no">#19</span><span class="intel-cat">⚙️ 자동화 · 보안 · SEO</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">숏폼 광고 자동화 4단계 — <code>.md</code> 시장조사 → 훅 → 다변형 → 자동 갱신</h3>
+  <div class="intel-meta"><span class="intel-ch">투쏠ㅣAI 에이전트</span><span class="intel-date">2026-12-19 (16:31)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 12:09</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/otAEKziuScE" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span><code>.md</code> 기반 4축 시장조사 → 고객 실제 표현 훅 → 소량 다변형 → 주 1회 자동 갱신 구조는 0원으로 우리 콘텐츠 기획에 그대로 쓸 수 있다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 확인 — Higgsfield 유료 협찬 포맷(<code>HIGGSGIFT_75</code>) + 8주 유료 강의 유입 포함, Muse Video 2 실사 생성(720p·초당 1크레딧)도 유료 크레딧 소모 → 당장은 0원 앞단 리서치·훅 공식만 채택.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">3</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「뮤즈가 광고시장을 박살내고 있습니다」 (16:31 · 12-23 12:08 수신 · 12:09 앞부분·설명란 원문 확인)</li><li>주의(직접 확인): 일상Ai(#10)와 동일한 Higgsfield 유료 협찬 포맷(<code>HIGGSGIFT_75</code>) + 8주 유료 강의 유입 포함</li><li>당장은 0원 앞단 리서치·훅 공식만 채택</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__19" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__19" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-20" data-sec="intel__20" data-tab="intel" data-intel-cat="ai" data-intel-verdict="ref" data-intel-no="20">
+  <div class="intel-top"><span class="intel-no">#20</span><span class="intel-cat">🤖 AI 도구 · 스킬</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">바이브 코딩 입문 강의 — 교육 포맷 3가지</h3>
+  <div class="intel-meta"><span class="intel-ch">제이에스플럭스</span><span class="intel-date">2026-12-22 (45:25)</span><span class="intel-rc intel-rc--part">부분 원문 확인 · 12-23 12:20</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/TexN5wHoOWY" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>비개발자용 기초 입문 강의라 새 기술은 없고, <code>제작 조건 vs 완료 기준 분리</code> · <code>요청문 내 개인정보 금지</code> · <code>구체적 표현으로 수정 지시</code> 3가지 교육 포맷만 참고한다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>설명란·앞부분 원문 자막 확인 — 강의 소재로 쓰되 새 기법으로 소개하지 않는다.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「바이브 코딩: AI와 함께 수업용 웹 만들기」 (45:25 · 12-23 12:20 수신 · 같은 시각 원문 앞부분 확인)</li><li>참고 포맷: 제작 조건 vs 완료 기준 분리 · 요청문 내 개인정보 금지 · 구체적 표현으로 수정 지시</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__20" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__20" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-21" data-sec="intel__21" data-tab="intel" data-intel-cat="auto" data-intel-verdict="ref" data-intel-no="21">
+  <div class="intel-top"><span class="intel-no">#21</span><span class="intel-cat">⚙️ 자동화 · 보안 · SEO</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">메타 뮤즈 — 권한·커넥터·Spaces·개인 리눅스 VM으로 말로 만드는 숏폼 툴</h3>
+  <div class="intel-meta"><span class="intel-ch">신영선의 AI탐구</span><span class="intel-date">2026-12-22 (10:54)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 14:56</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/dhWvzpz5YRM" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>메타 뮤즈에 권한·커넥터(인스타·스레드·메타 광고·구글)·Spaces·개인 리눅스 VM을 붙이면 레퍼런스 분석·콘텐츠 캘린더·숏폼 편집 툴까지 말로 만들어 쓸 수 있다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 자막 전체 재검토 완료 — 촬영일 기준 유료 플랜 월 29,000원 언급(우리는 무료 주간 한도 유지), Browser·Computer Use 전체 Always Allow 권장은 보안상 실제 쓰는 작업만 선별 허용이 안전, 설명란 강의·카페·댓글 이벤트는 모객용 제외.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">2</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「&quot;다 필요 없습니다&quot; 메타 뮤즈 이대로만 따라 쓰세요.」 (10:54 · 원문 자막 전체 재검토 2026-12-23 14:56)</li><li>참고 포인트: 인스타/스레드 커넥터 기반 일별·요일별·해시태그별 성과 캘린더, 개인 리눅스 VM + 무료 Gemini CLI 연동 아이디어는 추후 <code>clip-studio</code> 고도화 시 참고</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__21" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__21" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+<article class="card intel-card" id="intel-card-22" data-sec="intel__22" data-tab="intel" data-intel-cat="video" data-intel-verdict="ref" data-intel-no="22">
+  <div class="intel-top"><span class="intel-no">#22</span><span class="intel-cat">🎬 영상 · 콘텐츠</span><span class="badge warn intel-verdict">참고</span></div>
+  <h3 class="intel-title">유튜브 시작할 때 &#x27;채널 세팅 10가지&#x27;</h3>
+  <div class="intel-meta"><span class="intel-ch">AI:ON 에이아이온</span><span class="intel-date">2026-02-24 (13:00)</span><span class="intel-rc intel-rc--done">원문 재검토 완료 · 12-23 14:56</span></div>
+  <div class="intel-links"><a class="intel-link" href="https://youtu.be/QyYJBXShZYo" target="_blank" rel="noopener">▶ 유튜브 원문 ↗</a></div>
+  <div class="intel-row intel-row--claim"><span class="intel-lab">핵심 주장</span>신규 유튜브 채널은 기본 세팅 10가지(인증·시크릿 창 키워드·국가·아동용 해제·카테고리·언어·댓글 필터·구독 비공개·설명 첫 문장·별도 비즈니스 메일·워터마크)를 먼저 맞춰 두면 초반 시행착오를 줄인다.</div>
+  <div class="intel-row intel-row--check"><span class="intel-lab">검증·주의</span>원문 자막 재검토 완료 — 화자 스스로 &quot;구글 공식은 고급 인증 불이익 없음, 체감 경험담&quot;이라고 명시, 설명란 유료 전자책(<code>bit.ly/aion_k7</code>)은 모객용 제외. 수강생 온보딩 체크리스트로 가볍게 쓸 만함.</div>
+  <details class="intel-extra"><summary>세부 포인트 <span class="intel-extra-n">3</span></summary><div class="intel-extra-body"><ul><li>영상 제목: 「유튜브 시작할 때 &#x27;채널 세팅 10가지&#x27; 안 하면 망합니다」 (13:00 · 원문 자막 재검토 2026-12-23 14:56)</li><li>세팅 10가지: 인증 · 시크릿 창 키워드 · 국가 · 아동용 해제 · 카테고리 · 언어 · 댓글 필터 · 구독 비공개 · 설명 첫 문장 · 별도 비즈니스 메일 · 워터마크</li><li>주의: &quot;구글 공식은 고급 인증 불이익 없음, 체감 경험담&quot;(화자 본인 명시) · 설명란 유료 전자책(<code>bit.ly/aion_k7</code>)은 모객용 제외</li></ul></div></details>
+  <div class="intel-foot"><button type="button" class="nbadge part-n" data-nsec="intel__22" hidden aria-label="이 카드 미확인 메모 보기" title="이 카드 미확인 메모">0</button><button type="button" class="memo-btn" data-sec="intel__22" aria-label="이 카드 메모 열기">💬 메모</button></div>
+</article>
+</div>
+<div class="intel-empty" id="intelEmpty" hidden>검색 결과가 없습니다. 다른 검색어를 입력하거나 <b>초기화</b>를 눌러 주세요.</div>
+</section>
 <section id="tab-auto" class="panel" role="tabpanel" data-tab="auto"><h2>🤖 자동화 아이디어</h2>
 
 <div class="card" data-sec="auto__paths6" data-tab="auto">
@@ -8364,7 +8755,7 @@ Photorealistic, 8k, highly detailed, cinematic lighting, (소제목 맥락 영�
    확장: 아래 TAB 배열에 ['nami','나미특강'] 한 줄 추가 +
    <section id="tab-nami" class="panel" role="tabpanel"> 블록 복사 → 끝.
 ──────────────────────────────────────────────────────────────── */
-const TAB=[['summary','5분 요약'],['01','01 스레드 플레이북'],['02','02 상세페이지'],['03','03 메타광고'],['04','04 스레드 강의'],['05','05 가나수 문서'],['06','06 냐미'],['07','07 나미특강'],['08','08 대행·계약·제안서·글감'],['09','09 홈판챌린지 · 블로그/애드포스트'],['alster','10 알스터'],['insta_top','11 인스타 최고수준'],['daangn','12 당근 클래스유'],['ganasu_videos','13 가나수 영상'],['proposals','15 제안서·메타분석'],['ganasu_docs','16 가나수 문서 11건'],['fact','팩트체크 한눈에'],['fc','🎬 영상 팩트체크'],['auto','🤖 자동화 아이디어']].map(([id,label])=>({id,label}));
+const TAB=[['summary','5분 요약'],['01','01 스레드 플레이북'],['02','02 상세페이지'],['03','03 메타광고'],['04','04 스레드 강의'],['05','05 가나수 문서'],['06','06 냐미'],['07','07 나미특강'],['08','08 대행·계약·제안서·글감'],['09','09 홈판챌린지 · 블로그/애드포스트'],['alster','10 알스터'],['insta_top','11 인스타 최고수준'],['daangn','12 당근 클래스유'],['ganasu_videos','13 가나수 영상'],['proposals','15 제안서·메타분석'],['ganasu_docs','16 가나수 문서 11건'],['fact','팩트체크 한눈에'],['fc','🎬 영상 팩트체크'],['intel','📡 전2 인텔'],['auto','🤖 자동화 아이디어']].map(([id,label])=>({id,label}));
 /* ── PR #8: 「돈 버는 6가지 길」 6개 카테고리 (2단 카테고리 바) ── */
 const CATS=[
  {id:'naver-brand',no:'①',label:'① NAVER 브랜드 커넥트',key:'NAVER',name:'브랜드 커넥트',tabs:['06','07'],slot:false,desc:'클립·쇼핑커넥트·쓰레드 제휴 수익화 — 06 냐미 · 07 나미특강'},
@@ -8985,10 +9376,10 @@ document.querySelectorAll('table').forEach(function(tbl){var hs=[].map.call(tbl.
     return s;
   }
 
-  var SKIP_SEL = 'button,script,style,noscript,svg,canvas,iframe,[hidden],.nbadge,.s-act,.sec-act,.fc-top,.memo-btn,.tts-btn,.jump-btn,.copy-btn,.back-fc,.fcx-more,.ap-more,.fcx-thumb,.fcx-link';
+  var SKIP_SEL = 'button,script,style,noscript,svg,canvas,iframe,[hidden],.nbadge,.s-act,.sec-act,.fc-top,.memo-btn,.tts-btn,.jump-btn,.copy-btn,.back-fc,.fcx-more,.ap-more,.fcx-thumb,.fcx-link,.intel-link,.intel-foot';
   var BLOCK_TAGS = /^(P|DIV|LI|UL|OL|DL|DT|DD|H[1-6]|SECTION|ARTICLE|BLOCKQUOTE|PRE|FIGCAPTION|TR|TD|TH|SUMMARY|DETAILS|TABLE)$/;
-  var SPACE_AROUND = /(^|\s)(fcx-badge|fcx-tag|bench-tag|badge|tag|chip|step|arrow|apply-badge|cn-slot)(\s|$)/;
-  var LABEL_COLON = /(^|\s)(fcx-lab|ap-lab|ap-stp|ap-vs-tag|ap-now-tag)(\s|$)/;
+  var SPACE_AROUND = /(^|\s)(fcx-badge|fcx-tag|bench-tag|badge|tag|chip|step|arrow|apply-badge|cn-slot|intel-cat|intel-rc|intel-ch|intel-date|intel-no|intel-verdict)(\s|$)/;
+  var LABEL_COLON = /(^|\s)(fcx-lab|ap-lab|ap-stp|ap-vs-tag|ap-now-tag|intel-lab)(\s|$)/;
   var BOX_LABEL = /(^|\s)(example|we|caution)(\s|$)/;
 
   function clsTest(el, re){ var c = (el.getAttribute && el.getAttribute('class')) || ''; return re.test(c); }
@@ -9278,6 +9669,64 @@ document.querySelectorAll('table').forEach(function(tbl){var hs=[].map.call(tbl.
     }
     syncRateButtons();
   }catch(err){}
+})();
+</script>
+<script>
+/* ── PR #23: 📡 전2 인텔 — 카테고리 필터 + 실시간 건수 배지 + 검색 ── */
+(function(){
+  var root=document.getElementById('tab-intel'); if(!root) return;
+  var grid=document.getElementById('intelGrid'); if(!grid) return;
+  var cards=[].slice.call(grid.querySelectorAll('.intel-card'));
+  var btns=[].slice.call(root.querySelectorAll('.intel-filter'));
+  var input=document.getElementById('intelSearch');
+  var clearBtn=document.getElementById('intelClear');
+  var countEl=document.getElementById('intelCount');
+  var emptyEl=document.getElementById('intelEmpty');
+  var active='all';
+  function norm(s){ return String(s==null?'':s).toLowerCase().replace(/\s+/g,' ').trim(); }
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i];
+    c._intelCat=c.getAttribute('data-intel-cat')||'';
+    c._intelTxt=norm((c.textContent||'')+' '+c._intelCat+' '+c.getAttribute('data-intel-no'));
+  }
+  function catLabel(id){
+    for(var i=0;i<btns.length;i++){ if(btns[i].getAttribute('data-intel-filter')===id){ return btns[i].textContent.replace(/\s*\d+\s*$/,'').trim(); } }
+    return id;
+  }
+  function apply(){
+    var raw=(input && input.value) ? input.value : '';
+    var q=norm(raw);
+    var terms=q?q.split(' '):[];
+    var matchByCat={}, allMatch=0, shown=0;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i], okQ=terms.length===0;
+      if(!okQ){ okQ=true; for(var t=0;t<terms.length;t++){ if(c._intelTxt.indexOf(terms[t])<0){ okQ=false; break; } } }
+      if(okQ){ allMatch++; matchByCat[c._intelCat]=(matchByCat[c._intelCat]||0)+1; }
+      var on=okQ && (active==='all' || c._intelCat===active);
+      c.hidden=!on;
+      if(on) shown++;
+    }
+    for(var b=0;b<btns.length;b++){
+      var btn=btns[b], id=btn.getAttribute('data-intel-filter');
+      btn.setAttribute('aria-pressed', String(id===active));
+      var n=(id==='all')?allMatch:(matchByCat[id]||0);
+      var badge=btn.querySelector('.intel-fcnt'); if(badge) badge.textContent=String(n);
+      if(id!=='all') btn.classList.toggle('is-zero', n===0);
+    }
+    if(countEl){
+      var msg=shown+'건 표시 중'+(active!=='all'?' · '+catLabel(active):'');
+      if(q) msg+=' · 검색 "'+raw.trim()+'"';
+      countEl.textContent=msg;
+    }
+    if(emptyEl) emptyEl.hidden=(shown>0);
+    if(clearBtn) clearBtn.hidden=!(q || active!=='all');
+  }
+  for(var k=0;k<btns.length;k++){
+    (function(btn){ btn.addEventListener('click', function(){ var id=btn.getAttribute('data-intel-filter'); active=(id && id!=='all')?id:'all'; apply(); }); })(btns[k]);
+  }
+  if(input){ input.addEventListener('input', apply); input.addEventListener('search', apply); }
+  if(clearBtn){ clearBtn.addEventListener('click', function(){ active='all'; if(input) input.value=''; apply(); try{ if(input) input.focus(); }catch(e){} }); }
+  apply();
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'))}</script>
