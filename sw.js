@@ -2,7 +2,7 @@
    · 온라인: 항상 네트워크에서 최신 파일을 받고, 성공하면 캐시에 복사
    · 오프라인: 캐시에 있던 마지막 사본으로 응답
    · 외부 요청·GET 이외 요청은 건드리지 않음 */
-const CACHE = 'marketing-archive-v23';
+const CACHE = 'marketing-archive-v24';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
